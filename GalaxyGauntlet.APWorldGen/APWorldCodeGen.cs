@@ -19,12 +19,15 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
 
         #region Derived Values
 
-        public static int MaximumScore
+        /// <summary>
+        /// Minimum possible score attainable by completing every level.
+        /// This is used to determine the MAXimum value for score goal.
+        /// </summary>
+        public static int MinimumScore
         {
             get
             {
-                int maximumLevelScore = (int)(0.8 * 250 * LevelNames.Count * (LevelNames.Count + 1));
-                return (int)(1.2f * maximumLevelScore); // Conservative score extension
+                return 250 * LevelNames.Count * (LevelNames.Count + 1);
             }
         }
 
@@ -33,7 +36,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
         {
             get
             {
-                return (MaximumScore > 600000);
+                return (MinimumScore > 600000);
             }
         }
 

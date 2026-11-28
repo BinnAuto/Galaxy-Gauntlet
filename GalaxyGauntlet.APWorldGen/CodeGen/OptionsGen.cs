@@ -72,7 +72,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "    \"\"\"",
                 "    display_name = \"Goal Score Requirement\"",
                 "    range_start = 0",
-                $"    range_end = {MaximumScore}",
+                $"    range_end = {MinimumScore}",
                 "    default = 0",
                 "",
                 "class CruelTimeItems(Toggle):",
