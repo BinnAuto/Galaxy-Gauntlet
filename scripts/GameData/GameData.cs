@@ -440,6 +440,16 @@ namespace GalaxyGauntlet.scripts
 					location += " (No Resets)";
 					Archipelago.SendLocationCheck(location);
 				}
+
+				long totalScore = Archipelago.CurrentTotalScore;
+				foreach(int threshold in Archipelago.ScoreThresholds)
+				{
+					if(totalScore >= threshold)
+					{
+						location = $"Score {threshold:N0}";
+						Archipelago.SendLocationCheck(location);
+					}
+				}
 			}
 		}
 

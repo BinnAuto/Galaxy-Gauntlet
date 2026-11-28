@@ -71,7 +71,6 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "            base_levels[level_name] = cc_item",
                 "",
                 "    ## Add key and boot items",
-                "    game_items = [\"Blue Key\", \"Green Key\", \"Red Key\", \"Yellow Key\", \"Fire Boots\", \"Flippers\", \"Ice Skates\", \"Suction Boots\"]",
                 "    for game_item in game_items:",
                 $"        cc_item:{ClassPrefix}Item = {ClassPrefix}Item(game_item, ItemClassification.progression, item_name_to_id[game_item], world.player)",
                 "        all_items[game_item] = cc_item",

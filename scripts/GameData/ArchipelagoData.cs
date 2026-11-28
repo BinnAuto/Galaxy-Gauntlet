@@ -99,6 +99,8 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public string[] LevelFilesToIgnore = [];
 
+		public int[] ScoreThresholds = [];
+
 		/// <summary>
 		/// The list of single-use items the player has received. The player receives
 		/// these items when they are in a level.
@@ -237,6 +239,7 @@ namespace GalaxyGauntlet.scripts
 				BuildFileIgnoreList();
 				GetPlayerSprite();
 				ConfigureDeathLink();
+				LoadScoreThresholds();
 				long cruelTimeItems = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.CruelTimeItems, 0);
 				EnableCruelTimeItems = (cruelTimeItems == 1);
 				ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
@@ -374,6 +377,22 @@ namespace GalaxyGauntlet.scripts
 			DeathLinkReceiveProbability = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.DeathLinkReceiveProbability, 0);
 			DeathLinkSendProbability = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.DeathLinkSendProbability, 0);
 		}
+
+
+		private void LoadScoreThresholds()
+		{
+            ScoreThresholds = [];
+            try
+            {
+                string scoreThresholdsString = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.ScoreThresholds, "[]");
+                string[] values = scoreThresholdsString.Replace("[", string.Empty).Replace("]", string.Empty).Split(",", StringSplitOptions.RemoveEmptyEntries);
+                ScoreThresholds = values.Select(e => int.Parse(e)).ToArray();
+            }
+            catch (Exception e)
+            {
+                FileLogger.LogException("Error loading score thresholds", e);
+            }
+        }
 
 
 		private async Task ScoutAPLocations()

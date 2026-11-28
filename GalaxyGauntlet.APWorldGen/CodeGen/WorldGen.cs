@@ -76,6 +76,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.LevelHash}\"] = \"{stageHash}\"",
                 $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.GameVersion}\"] = \"{GGConstants.GameVersion.ToRawString()}\"",
                 $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles}\"] = \"{string.Join("|", LevelOverrides.IgnoreFiles)}\"",
+                $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.ScoreThresholds}\"] = \"[{string.Join(',', ScoreThresholds)}]\"",
                 "        return slot_data"
             ]);
 

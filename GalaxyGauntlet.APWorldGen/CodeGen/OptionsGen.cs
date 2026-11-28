@@ -72,14 +72,14 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "    \"\"\"",
                 "    display_name = \"Goal Score Requirement\"",
                 "    range_start = 0",
-                $"    range_end = {MaximumScore}",
+                $"    range_end = {MinimumScore}",
                 "    default = 0",
                 "",
-                "class AddExtendedScoreChecks(Toggle):",
+                "class AddExtraScoreLocations(Toggle):",
                 "    \"\"\"",
-                "    Add additional checks for higher score milestones.",
+                "    [UNUSED] Add additional locations for higher score milestones.",
                 "    \"\"\"",
-                "    display_name = \"Include Extended Score Checks\"",
+                "    display_name = \"Include Extra Score Locations\"",
                 "",
                 "class CruelTimeItems(Toggle):",
                 "    \"\"\"",
@@ -137,12 +137,6 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    {GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay}: ChipLocationDisplayOption",
                 $"    {GGConstants.Archipelago.SlotDataKeys.MaximumChipLocationsPerLevel}: MaximumChipLocationsPerLevel"
             ]);
-            if(IncludeExtendedScoreChecks)
-            {
-                fileLines.Add(
-                "    include_extended_score_checks: AddExtendedScoreChecks"
-                );
-            }
 
             WriteFileContents("options.py", fileLines);
             FileLogger.QuietLogMessage("File created");

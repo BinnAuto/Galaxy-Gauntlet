@@ -19,21 +19,15 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
 
         #region Derived Values
 
-        public static int MaximumScore
+        /*
+        * Equal to 500 * (sum from 1 to LevelNames.Count), which
+        * is the base score from completing every level in the set.
+        */
+        public static int MinimumScore
         {
             get
             {
-                int maximumLevelScore = (int)(0.8 * 250 * LevelNames.Count * (LevelNames.Count + 1));
-                return (int)(1.2f * maximumLevelScore); // Conservative score extension
-            }
-        }
-
-
-        public static bool IncludeExtendedScoreChecks
-        {
-            get
-            {
-                return (MaximumScore > 600000);
+                return 250 * LevelNames.Count * (LevelNames.Count + 1);
             }
         }
 
