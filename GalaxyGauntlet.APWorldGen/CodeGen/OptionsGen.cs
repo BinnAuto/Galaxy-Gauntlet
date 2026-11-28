@@ -75,12 +75,6 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    range_end = {MaximumScore}",
                 "    default = 0",
                 "",
-                "class AddExtendedScoreChecks(Toggle):",
-                "    \"\"\"",
-                "    Add additional checks for higher score milestones.",
-                "    \"\"\"",
-                "    display_name = \"Include Extended Score Checks\"",
-                "",
                 "class CruelTimeItems(Toggle):",
                 "    \"\"\"",
                 "    If active, untimed levels will be affected by Time Bonus and Time Penalty items",
@@ -137,12 +131,6 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    {GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay}: ChipLocationDisplayOption",
                 $"    {GGConstants.Archipelago.SlotDataKeys.MaximumChipLocationsPerLevel}: MaximumChipLocationsPerLevel"
             ]);
-            if(IncludeExtendedScoreChecks)
-            {
-                fileLines.Add(
-                "    include_extended_score_checks: AddExtendedScoreChecks"
-                );
-            }
 
             WriteFileContents("options.py", fileLines);
             FileLogger.QuietLogMessage("File created");
