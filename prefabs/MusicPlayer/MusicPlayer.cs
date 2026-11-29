@@ -54,16 +54,28 @@ public partial class MusicPlayer : Node
 	private string GetRandomMusicFile()
 	{
 		GGLogger.DebugLogToFile("Searching for audio file to play...");
-		// TODO: Add support for WAV and OGG file types
-		List<string> files = Directory.GetFiles(SourceFolder, "*.mp3").ToList();
-		if (IncludeSharedFiles)
+
+		List<string> files = [];
+		string[] acceptedFileExtensions = [".mp3"];//, ".wav", ".ogg"];
+		foreach(string extension in acceptedFileExtensions)
 		{
-			var sharedFiles = Directory.GetFiles("./custom/music", "*.mp3");
-			files.AddRange(sharedFiles);
+			var audioFiles = Directory.GetFiles(SourceFolder, $"*{extension}").ToList();
+			if(IncludeSharedFiles)
+			{
+				var sharedFiles = Directory.GetFiles("./custom/music", $"*{extension}");
+				audioFiles.AddRange(sharedFiles);
+			}
+			files.AddRange(audioFiles);
 		}
-		if (files.Count == 0)
+
+		if(files.Count == 0)
 		{
-			GGLogger.DebugLogToFile($"No music files found in {SourceFolder}");
+			string logMessage = $"No audio files found in {SourceFolder}";
+			if(IncludeSharedFiles)
+			{
+				logMessage += $" or ./custom/music";
+			}
+			GGLogger.DebugLogToFile(logMessage + ".");
 			return string.Empty;
 		}
 
@@ -77,21 +89,34 @@ public partial class MusicPlayer : Node
 
 	private static AudioStream BuildAudioStream(string filePath)
 	{
-		string extension = Path.GetExtension(filePath).ToLower();
-		byte[] fileBytes = File.ReadAllBytes(filePath);
-		switch(extension)
+		try
 		{
-			case ".mp3":
-				return new AudioStreamMP3() { Data = fileBytes };
+			GGLogger.DebugLogToFile($"Building audio stream from file {filePath}...");
+			string extension = Path.GetExtension(filePath).ToLower();
+			byte[] fileBytes = File.ReadAllBytes(filePath);
+			switch(extension)
+			{
+				case ".mp3":
+                    GGLogger.DebugLogToFile("Building MP3 stream");
+                    return new AudioStreamMP3() { Data = fileBytes };
 
-			case ".wav":
-				return new AudioStreamWav() { Data = fileBytes };
+				case ".wav":
+                    GGLogger.DebugLogToFile("Building WAV stream");
+                    return new AudioStreamWav() { Data = fileBytes };
 
-			case ".ogg":
-				return new AudioStreamOggVorbis() { ResourcePath = filePath };
+				case ".ogg":
+					GGLogger.DebugLogToFile("Building Ogg Vorbis stream");
+					return new AudioStreamOggVorbis() { ResourcePath = filePath };
 
-			default:
-				return null;
+				default:
+					GGLogger.DebugLogToFile($"File extension {extension} is not supported.");
+					return null;
+			}
+		}
+		catch(Exception error)
+		{
+			GGLogger.LogException($"Error occurred while building audio stream", error);
+			return null;
 		}
 	}
 }
