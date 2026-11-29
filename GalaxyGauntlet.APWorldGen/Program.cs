@@ -199,7 +199,7 @@ namespace GalaxyGauntlet.APWorldGen
         private static string GetFileHash(List<byte> combinedFileData)
         {
             SHA256 sha256 = SHA256.Create();
-            var hash = SHA256.HashData([..combinedFileData]);
+            var hash = SHA256.HashData(combinedFileData.ToArray());
             return hash.Select(e => $"{e:x2}").ToArray().Join("");
         }
     }

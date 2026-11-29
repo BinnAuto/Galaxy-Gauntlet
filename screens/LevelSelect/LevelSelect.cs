@@ -31,7 +31,7 @@ public partial class LevelSelect : Node2D
 	{
 		try
 		{
-			GGLogger.DebugLogToFile($"Readying {nameof(LevelSelect)} scene...");
+			GGLogger.LogToFile($"Readying {nameof(LevelSelect)} scene...");
 			Node Control = GetNode(nameof(Control));
 			ScrollContainer ScrollContainer = (ScrollContainer)Control.GetNode(nameof(ScrollContainer));
 			GridContainer = (GridContainer)ScrollContainer.GetNode(nameof(GridContainer));
@@ -104,7 +104,10 @@ public partial class LevelSelect : Node2D
 			if (GameData.GameMode == GameMode.Archipelago)
 			{
 				string[] levelIgnores = GameData.Archipelago.GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles, string.Empty).Split('|');
-				GameData.Level.LevelSet = GameData.Level.LevelSet.Where(e => false == levelIgnores.Any(f => e.EndsWith(f, StringComparison.InvariantCultureIgnoreCase))).ToArray();
+				GameData.Level.LevelSet = GameData.Level.LevelSet
+					.Where(e => false == levelIgnores
+						.Any(f => e.EndsWith(f, StringComparison.InvariantCultureIgnoreCase)))
+					.ToArray();
 			}
 			GGLogger.LogToFile($"{GameData.Level.LevelSet.Length} level file(s) found");
 			int levelIndex = 0;

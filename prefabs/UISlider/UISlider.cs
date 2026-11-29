@@ -23,6 +23,7 @@ public partial class UISlider : Node
 
 	#endregion
 
+
 	#region Child Nodes
 
 	private Label TitleLabel;
@@ -32,6 +33,7 @@ public partial class UISlider : Node
 	private Label ValueLabel;
 
 	#endregion
+
 
 	#region Delegates and Events
 
@@ -78,20 +80,29 @@ public partial class UISlider : Node
 
 	public override void _Ready()
 	{
-		TitleLabel = (Label)GetNode(nameof(TitleLabel));
-		TitleLabel.Text = LabelText;
+		try
+		{
+			GGLogger.DebugLogToFile($"Readying {nameof(UISlider)} prefab...");
+			TitleLabel = (Label)GetNode(nameof(TitleLabel));
+			TitleLabel.Text = LabelText;
 
-		Slider = (HSlider)GetNode(nameof(Slider));
-		Slider.MinValue = Minimum;
-		Slider.MaxValue = Maximum;
-		Slider.Step = Step;
-		Slider.Value = Mathf.Min(Maximum, Mathf.Max(InitialValue, Minimum));
-		Slider.DragStarted += OnDragStart;
-		Slider.DragEnded += OnDragEnded;
+			Slider = (HSlider)GetNode(nameof(Slider));
+			Slider.MinValue = Minimum;
+			Slider.MaxValue = Maximum;
+			Slider.Step = Step;
+			Slider.Value = Mathf.Min(Maximum, Mathf.Max(InitialValue, Minimum));
+			Slider.DragStarted += OnDragStart;
+			Slider.DragEnded += OnDragEnded;
 
-		ValueLabel = (Label)GetNode(nameof(ValueLabel));
-		ValueLabel.Text = $"{Slider.Value}";
-	}
+			ValueLabel = (Label)GetNode(nameof(ValueLabel));
+			ValueLabel.Text = $"{Slider.Value}";
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(UISlider)} prefab.");
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(UISlider)} prefab", error);
+        }
+    }
 
 	
 	public override void _Process(double delta)
@@ -133,7 +144,7 @@ public partial class UISlider : Node
 	}
 
 
-	private void OnSliderChange(double value)
+	private void OnSliderChange(double _)
 	{
 		ValueLabel.Text = $"{Slider.Value}{ValueLabelSuffix}";
 	}

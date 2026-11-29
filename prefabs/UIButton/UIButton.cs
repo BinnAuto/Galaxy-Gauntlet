@@ -45,15 +45,17 @@ public partial class UIButton : Control
 	{
 		try
 		{
+			GGLogger.DebugLogToFile($"Readying {nameof(UIButton)} prefab...");
 			Button = (Button)GetNode(nameof(Button));
 			SetButtonText(ButtonText);
 			Button.Pressed += OnButtonPressed;
 			Button.MouseEntered += OnButtonHovered;
 			Button.AddThemeFontSizeOverride("font_size", FontSize);
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(UIButton)} prefab.");
 		}
 		catch(Exception e)
 		{
-			GalaxyGauntlet.Common.GGLogger.LogException("Error readying UI Button", e);
+			GGLogger.LogException("Error readying UI Button", e);
 		}
 	}
 
@@ -94,8 +96,10 @@ public partial class UIButton : Control
 
 	private void OnButtonPressed()
 	{
+		GGLogger.DebugLogToFile($"Button {Name} pressed.");
 		if(false == Enabled)
 		{
+			GGLogger.DebugLogToFile("Button is not enabled.");
 			return;
 		}
 
@@ -104,10 +108,12 @@ public partial class UIButton : Control
 
 
 	private void OnButtonHovered()
-	{
-		if (false == Enabled)
-		{
-			return;
+    {
+        GGLogger.DebugLogToFile($"Button {Name} hovered.");
+        if (false == Enabled)
+        {
+            GGLogger.DebugLogToFile("Button is not enabled.");
+            return;
 		}
 
 		Hovered.Invoke();

@@ -150,7 +150,6 @@ public partial class MapDisplay2 : Node2D
 		if(PutWall.X != -1)
 		{
 			// TODO
-			GD.Print($"Setting wall at {PutWall}");
 			GameData.Map.SetTile(new WallTile2(PutWall));
 			PutWall = new(-1, -1);
 		}

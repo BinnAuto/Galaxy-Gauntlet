@@ -38,8 +38,9 @@ public partial class GameplayScreen : Node
 	public override void _Ready()
 	{
 		try
-		{
-			MapDisplay2 = (MapDisplay2)GetNode(nameof(MapDisplay2));
+        {
+            GGLogger.LogToFile($"Readying {nameof(GameplayScreen)} scene...");
+            MapDisplay2 = (MapDisplay2)GetNode(nameof(MapDisplay2));
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
@@ -67,10 +68,11 @@ public partial class GameplayScreen : Node
 			ChipTick = (Label)DebugDisplay.GetNode(nameof(ChipTick));
 			GameTick = (Label)DebugDisplay.GetNode(nameof(GameTick));
 			AcceptingInput = (Sprite2D)DebugDisplay.GetNode(nameof(AcceptingInput));
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(GameplayScreen)} scene.");
 		}
 		catch (Exception e)
 		{
-			GalaxyGauntlet.Common.GGLogger.LogException("Error readying Gameplay screen", e);
+			GGLogger.LogException("Error readying Gameplay screen", e);
 		}
 	}
 
@@ -188,21 +190,21 @@ public partial class GameplayScreen : Node
 		if(Input.IsActionJustPressed("step_increment"))
 		{
 			GameData.Level.SteppingOffset = (GameData.Level.SteppingOffset + 1) % 8;
+			GGLogger.DebugLogToFile($"Stepping offset incremented to {GameData.Level.SteppingOffset}.");
 		}
 		else if(Input.IsActionJustPressed("step_toggle"))
 		{
 			GameData.Level.SteppingOffset = GameData.Level.SteppingOffset >= 4
 				? 0 : 4;
-		}
+            GGLogger.DebugLogToFile($"Stepping offset changed to {GameData.Level.SteppingOffset}.");
+        }
 
 		Vector2I input = GameData.GetPlayerInput();
 		if(input != Vector2.Zero)
 		{
+			GGLogger.DebugLogToFile("First input detected. Level has begun.");
 			GameData.Level.ProcessMobs = true;
 			GameData.Level.TimerEnabled = true;
-
-			// The player gets a free starting move
-			DateTime now = DateTime.Now;
 		}
 	}
 
@@ -228,6 +230,7 @@ public partial class GameplayScreen : Node
 
 	private void OnPlayerDeath()
 	{
+		GGLogger.LogToAll("Player has died.");
 		GameData.OnPlayerDeath();
 		DialogWindow2.ClearAllButtonEvents();
 		DialogWindow2.ShowDialog(GameData.Level.DeathMessage, DialogButtonType.OK);
@@ -260,6 +263,7 @@ public partial class GameplayScreen : Node
 
 	private void OnGameComplete()
 	{
+		GGLogger.LogToAll("Campaign has been completed.");
 		DialogWindow2.ClearAllButtonEvents();
 		DialogWindow2.ShowDialog("Complete!", DialogButtonType.OK);
 		SaveData.DeleteSaveSlot(GGConstants.SaveSlotNames.Autosave);
@@ -268,8 +272,9 @@ public partial class GameplayScreen : Node
 
 
 	private void RestartLevel()
-	{
-		DialogWindow2.HideDialog();
+    {
+        GGLogger.LogToFile("Restarting level.");
+        DialogWindow2.HideDialog();
 		MapDisplay2.ClearChildren();
 		GameData.Level.RestartCount++;
 		GameData.LoadCurrentLevel();

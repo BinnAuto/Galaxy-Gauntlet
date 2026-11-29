@@ -30,50 +30,59 @@ public partial class DialogWindow2 : Node2D
 
 	public override void _Ready()
 	{
-		InputBlocker = (Button)GetNode(nameof(InputBlocker));
+		try
+		{
 
-		OKDialog = (AcceptDialog)GetNode(nameof(OKDialog));
+			GGLogger.DebugLogToFile($"Readying {nameof(DialogWindow2)} prefab.");
+			InputBlocker = (Button)GetNode(nameof(InputBlocker));
 
-		YesNoDialog = (ConfirmationDialog)GetNode(nameof(YesNoDialog));
+			OKDialog = (AcceptDialog)GetNode(nameof(OKDialog));
 
-		var normalButtonStyle = (StyleBox)GD.Load("res://styles/button_style.tres");
-		var hoveredButtonStyle = (StyleBox)GD.Load("res://styles/button_hover_style.tres");
-		var pressedButtonStyle = (StyleBox)GD.Load("res://styles/button_pressed_style.tres");
-		var windowStyle = (StyleBox)GD.Load("res://styles/dialog_window_content_style.tres");
+			YesNoDialog = (ConfirmationDialog)GetNode(nameof(YesNoDialog));
 
-		OKDialog.Confirmed += OnOKButtonPressed;
-		OKDialog.CloseRequested += OnOKButtonPressed;
-		OKDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
-		OKDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
-		var okLabel = OKDialog.GetLabel();
-		okLabel.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
-		okLabel.HorizontalAlignment = HorizontalAlignment.Center;
-		var okButton = OKDialog.GetOkButton();
-		okButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
-		okButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
-		okButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
-		okButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			var normalButtonStyle = (StyleBox)GD.Load("res://styles/button_style.tres");
+			var hoveredButtonStyle = (StyleBox)GD.Load("res://styles/button_hover_style.tres");
+			var pressedButtonStyle = (StyleBox)GD.Load("res://styles/button_pressed_style.tres");
+			var windowStyle = (StyleBox)GD.Load("res://styles/dialog_window_content_style.tres");
 
-		YesNoDialog.Confirmed += OnYesButtonPressed;
-		YesNoDialog.Canceled += OnNoButtonPressed;
-		YesNoDialog.CloseRequested += OnNoButtonPressed;
-		YesNoDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
-		YesNoDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
-		YesNoDialog.AddThemeStyleboxOverride("panel", windowStyle);
-		var yesNoText = YesNoDialog.GetLabel();
-		yesNoText.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
-		yesNoText.HorizontalAlignment = HorizontalAlignment.Center;
-		var yesButton = YesNoDialog.GetOkButton();
-		yesButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
-		yesButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
-		yesButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
-		yesButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
-		var noButton = YesNoDialog.GetCancelButton();
-		noButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
-		noButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
-		noButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
-		noButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
-	}
+			OKDialog.Confirmed += OnOKButtonPressed;
+			OKDialog.CloseRequested += OnOKButtonPressed;
+			OKDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
+			OKDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
+			var okLabel = OKDialog.GetLabel();
+			okLabel.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			okLabel.HorizontalAlignment = HorizontalAlignment.Center;
+			var okButton = OKDialog.GetOkButton();
+			okButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
+			okButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
+			okButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
+			okButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+
+			YesNoDialog.Confirmed += OnYesButtonPressed;
+			YesNoDialog.Canceled += OnNoButtonPressed;
+			YesNoDialog.CloseRequested += OnNoButtonPressed;
+			YesNoDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
+			YesNoDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
+			YesNoDialog.AddThemeStyleboxOverride("panel", windowStyle);
+			var yesNoText = YesNoDialog.GetLabel();
+			yesNoText.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			yesNoText.HorizontalAlignment = HorizontalAlignment.Center;
+			var yesButton = YesNoDialog.GetOkButton();
+			yesButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
+			yesButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
+			yesButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
+			yesButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			var noButton = YesNoDialog.GetCancelButton();
+			noButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
+			noButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
+			noButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
+			noButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(DialogWindow2)} scene", error);
+        }
+    }
 
 
 	public override void _Process(double delta)
@@ -154,6 +163,7 @@ public partial class DialogWindow2 : Node2D
 
 	public void ClearAllButtonEvents()
 	{
+		GGLogger.DebugLogToFile("Clearing dialog button events");
 		ClearOKButtonEvents();
 		ClearYesButtonPressedEvents();
 		ClearNoButtonPressedEvents();
@@ -211,19 +221,22 @@ public partial class DialogWindow2 : Node2D
 
 	private void OnOKButtonPressed()
 	{
+		GGLogger.DebugLogToFile("OK button pressed.");
 		OKButtonPressed.Invoke();
 	}
 
 
 	private void OnYesButtonPressed()
-	{
-		YesButtonPressed.Invoke();
+    {
+        GGLogger.DebugLogToFile("Yes button pressed.");
+        YesButtonPressed.Invoke();
 	}
 
 
 	private void OnNoButtonPressed()
-	{
-		NoButtonPressed.Invoke();
+    {
+        GGLogger.DebugLogToFile("No button pressed.");
+        NoButtonPressed.Invoke();
 	}
 
 	#endregion

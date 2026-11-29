@@ -392,7 +392,7 @@ namespace GalaxyGauntlet.scripts
 
 		private async Task ScoutAPLocations()
 		{
-			long[] locationIDs = [.. Session.Locations.AllLocations];
+			long[] locationIDs = Session.Locations.AllLocations.ToArray();
 			ScoutedItems = await Session.Locations.ScoutLocationsAsync(locationIDs);
 		}
 

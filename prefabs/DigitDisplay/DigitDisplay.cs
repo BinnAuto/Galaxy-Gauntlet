@@ -12,10 +12,19 @@ public partial class DigitDisplay : Node2D
 	
 	public override void _Ready()
 	{
-		Digits[0] = (AnimatedSprite2D)GetNode("Hundreds");
-		Digits[1] = (AnimatedSprite2D)GetNode("Tens");
-		Digits[2] = (AnimatedSprite2D)GetNode("Ones");	
-	}
+		try
+		{
+			GGLogger.DebugLogToFile($"Readying {nameof(DigitDisplay)} prefab...");
+			Digits[0] = (AnimatedSprite2D)GetNode("Hundreds");
+			Digits[1] = (AnimatedSprite2D)GetNode("Tens");
+			Digits[2] = (AnimatedSprite2D)GetNode("Ones");
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(DigitDisplay)} prefab.");
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(DigitDisplay)} prefab", error);
+        }
+    }
 	
 	#endregion
 	

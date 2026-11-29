@@ -35,7 +35,7 @@ public partial class TitleMenu : Node
 	{
 		try
 		{
-			GGLogger.DebugLogToFile($"Readying {nameof(TitleMenu)} scene...");
+			GGLogger.LogToFile($"Readying {nameof(TitleMenu)} scene...");
 			GGLogger.Initialize();
 			BuildLocalDirectories();
 			GameData.Initialize(DefaultScreenSize);
@@ -286,7 +286,7 @@ public partial class TitleMenu : Node
 		}
 
 		SHA256 sha256 = SHA256.Create();
-		var hash = SHA256.HashData([..combinedFileData]);
+		var hash = SHA256.HashData(combinedFileData.ToArray());
 		return hash.Select(e => $"{e:x2}").ToArray().Join("");
 	}
 
@@ -314,7 +314,7 @@ public partial class TitleMenu : Node
 			}
 		}
 		SHA256 sha256 = SHA256.Create();
-		var hash = SHA256.HashData([.. combinedFileData]);
+		var hash = SHA256.HashData(combinedFileData.ToArray());
 		string localLevelHash =  hash.Select(e => $"{e:x2}").ToArray().Join("");
 		string apLevelHash = GameData.Archipelago.GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.LevelHash, string.Empty);
 		return isValid && (apLevelHash == localLevelHash);

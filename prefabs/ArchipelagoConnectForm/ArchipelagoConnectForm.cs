@@ -41,6 +41,7 @@ public partial class ArchipelagoConnectForm : Node2D
 	{
 		try
 		{
+			GGLogger.LogToFile($"Readying {nameof(ArchipelagoConnectForm)} prefab...");
 			GameName = (LineEdit)GetNode(nameof(GameName) + "/" + nameof(GameName));
 			Server = (LineEdit)GetNode(nameof(Server) + "/" + nameof(Server));
 			Port = (LineEdit)GetNode(nameof(Port) + "/" + nameof(Port));
@@ -61,12 +62,13 @@ public partial class ArchipelagoConnectForm : Node2D
 			CancelButton.Pressed += OnCancel;
 
 			ErrorText = (Label)GetNode(nameof(ErrorText));
-		}
-		catch(Exception e)
-		{
-            GalaxyGauntlet.Common.GGLogger.LogException("Error readying Archipelago connect form", e);
-		}
-	}
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(ArchipelagoConnectForm)} prefab.");
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(ArchipelagoConnectForm)} prefab", error);
+        }
+    }
 
 
 	#region Event Handlers
@@ -75,6 +77,7 @@ public partial class ArchipelagoConnectForm : Node2D
 	{
 		try
 		{
+			GGLogger.DebugLogToFile("Connecting to Archipelago server...");
 			ErrorText.Text = string.Empty;
 			ValidateForm();
 			string gameName = GameName.Text;
@@ -85,9 +88,10 @@ public partial class ArchipelagoConnectForm : Node2D
 			await GameData.Archipelago.ConnectToServer(gameName, server, port, slotName, password);
 			Connected.Invoke();
 		}
-		catch(Exception e)
+		catch(Exception error)
 		{
-			ErrorText.Text = e.Message;
+			GGLogger.LogException("Error occurred while connecting to Archipelago server", error);
+			ErrorText.Text = error.Message;
 		}
 	}
 

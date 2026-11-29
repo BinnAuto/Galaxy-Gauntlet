@@ -31,7 +31,7 @@ public partial class SettingsMenu : Node
 	{
 		try
 		{
-			GGLogger.DebugLogToFile($"Readying {nameof(SettingsMenu)} scene...");
+			GGLogger.LogToFile($"Readying {nameof(SettingsMenu)} scene...");
 			GameData.LoadSettings();
 
 			MasterVolume = (UISlider)GetNode(nameof(MasterVolume));

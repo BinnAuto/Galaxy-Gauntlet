@@ -237,7 +237,7 @@ namespace GalaxyGauntlet.Common
                         break;
                 }
             }
-            Revisions = [.. revisions];
+            Revisions = revisions.ToArray();
             if (Major is null)
             {
                 throw new InvalidVersionNumberException("Major version number is missing");

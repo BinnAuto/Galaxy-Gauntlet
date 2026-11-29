@@ -466,6 +466,7 @@ namespace GalaxyGauntlet.scripts
 
 		public static void OnLevelComplete()
 		{
+			GGLogger.LogToAll("Level completed.");
 			Level.ProcessMobs = false;
 			Level.AcceptingPlayerInput = false;
 			Level.TimerEnabled = false;
