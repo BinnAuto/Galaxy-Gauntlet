@@ -11,7 +11,7 @@ namespace GalaxyGauntlet.Common
         private static DateTime DebugModeStart = DateTime.MinValue;
 
 
-        public static bool DebugMode
+        public static bool IsInDebugMode
         {
             get
             {
@@ -92,10 +92,22 @@ namespace GalaxyGauntlet.Common
         #endregion
 
 
-        public static void SetDebugMode()
+        public static void EnableDebugLogging()
         {
             LogToFile("Debug logging enabled for the next 10 minutes");
             DebugModeStart = DateTime.Now;
+        }
+
+
+        public static void DisableDebugLogging()
+        {
+            if(false == IsInDebugMode)
+            {
+                return;
+            }
+
+            LogToFile("Debug logging cancelled.");
+            DebugModeStart = DateTime.MinValue;
         }
 
 
@@ -154,7 +166,7 @@ namespace GalaxyGauntlet.Common
 
         public static void DebugLogToAll(object? message)
         {
-            if (false == DebugMode)
+            if (false == IsInDebugMode)
             {
                 return;
             }
@@ -165,7 +177,7 @@ namespace GalaxyGauntlet.Common
 
         public static void DebugLogToConsole(object message)
         {
-            if(false == DebugMode)
+            if(false == IsInDebugMode)
             {
                 return;
             }
@@ -176,7 +188,7 @@ namespace GalaxyGauntlet.Common
 
         public static void DebugLogToFile(object message)
         {
-            if(false == DebugMode)
+            if(false == IsInDebugMode)
             {
                 return;
             }

@@ -76,21 +76,30 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 	public override void _Ready()
 	{
-		base._Ready();
-		ZIndex = GGConstants.ZIndexes.Creature;
-
-		FocusButton = new()
+		try
 		{
-			Position = -16 * Vector2.One,
-			Size = 32 * Vector2.One,
-			Modulate = Godot.Color.Color8(0, 0, 0, 0)
-		};
-		FocusButton.Pressed += () => {
-			GD.Print($"Logging events from creature {CreatureID}");
-			CreatureOfFocus = CreatureID;
-		};
-		AddChild(FocusButton);
-	}
+			GGLogger.DebugLogToFile($"Readying {nameof(MapLynxCreature2)} prefab... ({MapObjectName} at {Coordinate})");
+			base._Ready();
+			ZIndex = GGConstants.ZIndexes.Creature;
+
+			FocusButton = new()
+			{
+				Position = -16 * Vector2.One,
+				Size = 32 * Vector2.One,
+				Modulate = Godot.Color.Color8(0, 0, 0, 0)
+			};
+			FocusButton.Pressed += () => {
+				GGLogger.DebugLogToFile($"Logging events from creature {CreatureID} ({MapObjectName})");
+				CreatureOfFocus = CreatureID;
+			};
+			AddChild(FocusButton);
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(MapLynxCreature2)} prefab. ({MapObjectName} at {Coordinate})");
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(MapLynxCreature2)} prefab", error);
+        }
+    }
 
 	#endregion
 
@@ -140,24 +149,37 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 	public void PickUpItem(MapItem2 item)
 	{
-		if(false == GameData.Archipelago.IsItemUnlocked(item.EntityID))
+		try
 		{
-			return;
-		}
+			GGLogger.DebugLogToFile($"{MapObjectName} picking up {item.MapObjectName}...");
+			Global.AssertEqual(item.Coordinate, Coordinate, "Uh oh! The creature is picking up an item at a coordinate they aren't at!");
+			if(false == GameData.Archipelago.IsItemUnlocked(item.EntityID))
+			{
+				GGLogger.DebugLogToFile($"Item {item.MapObjectName} is not yet unlocked.");
+				return;
+			}
 
-		GameData.Map.RemoveItem2(item.Coordinate);
-		Inventory.Add(item);
-		if(IsThePlayer)
+			GameData.Map.RemoveItem2(item.Coordinate);
+			Inventory.Add(item);
+			if(IsThePlayer)
+			{
+				GameData.Level.UpdatePlayerItems(Inventory);
+			}
+			GGLogger.DebugLogToFile($"Successfully picked up {item.MapObjectName}.");
+		}
+		catch(Exception error)
 		{
-			GameData.Level.UpdatePlayerItems(Inventory);
+			GGLogger.LogException($"Error occurred while picking up item {item.MapObjectName}", error);
 		}
 	}
 
 
 	public void StealKeys()
 	{
+		GGLogger.DebugLogToFile($"Stealing keys from {MapObjectName}...");
 		if(ConsumeItem(GGConstants.ByteCodes.Entities.Bribe))
 		{
+			GGLogger.DebugLogToFile("Thief has been bribed instead.");
 			return;
 		}
 
@@ -167,10 +189,12 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 
 	public void StealTools()
-	{
-		if (ConsumeItem(GGConstants.ByteCodes.Entities.Bribe))
-		{
-			return;
+    {
+        GGLogger.DebugLogToFile($"Stealing tools from {MapObjectName}...");
+        if (ConsumeItem(GGConstants.ByteCodes.Entities.Bribe))
+        {
+            GGLogger.DebugLogToFile("Thief has been bribed instead.");
+            return;
 		}
 
 		Inventory = Inventory.Where(e => e is KeyItem2).ToList();
@@ -414,7 +438,6 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 	public int AdvanceCreature(bool isReleasing)
 	{
-		// FocusCreatureLog("Advancing creature");
 		Vector2I tDir = Vector2I.Zero;
 
 		if (Moving <= 0 /* && false == IsAnimation() */)
@@ -473,7 +496,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 	private int StartMovement(bool isReleasing)
 	{
 		FocusCreatureLog("Starting movement");
-		Global.AssertTrue(Moving <= 0, "Wuh oh! Moving value is positive");
+		Global.AssertTrue(Moving <= 0, "Uh oh! Moving value is positive");
 
 		Vector2I direction = Vector2I.Zero;
 		if(TDir != Vector2I.Zero)
@@ -543,7 +566,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 		if(currentTile is CloneMachineTile2 || currentTile is TrapTile2)
 		{
-			Global.AssertTrue(isReleasing, $"Wuh oh! Creature is on a {currentTile.MapObjectName} but is not released!");
+			Global.AssertTrue(isReleasing, $"Uh oh! Creature is on a {currentTile.MapObjectName} but is not released!");
 		}
 
 		if(false == IsThePlayer)
@@ -572,6 +595,8 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 		if(false == IsThePlayer && Coordinate == GameData.Level.PlayerCoordinate /* && false == Player.IsHidden */)
 		{
+			GGLogger.DebugLogToFile($"Player has died at {GameData.Level.PlayerCoordinate} by a {MapObjectName} that was already at {Coordinate}.");
+			Global.AssertEqual(Coordinate, GameData.Level.PlayerCoordinate, "Uh oh! The player died from a monster that wasn't even there!");
 			GameData.Level.DeathMessage = (EntityID == GGConstants.ByteCodes.Entities.DirtBlock)
 				? GGConstants.DeathMessages.MovingBlocks
 				: GGConstants.DeathMessages.Monsters;
@@ -584,6 +609,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			var otherCreature = GameData.Map.GetLynxCreature(Coordinate);
 			if(otherCreature is not null && otherCreature.CreatureID != CreatureID)
 			{
+				GGLogger.DebugLogToFile($"Player has died by walking into a {otherCreature.MapObjectName}");
 				GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 				return -1;
 			}
@@ -604,7 +630,8 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				case GGConstants.ByteCodes.Entities.RedBomb:
 					if (IsThePlayer)
 					{
-						GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
+						GGLogger.DebugLogToFile($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
+                        GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
 					}
 					else
 					{
@@ -622,6 +649,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					{
 						if (destinationCreature.IsThePlayer && false == destinationCreature.HasItem(GGConstants.ByteCodes.Entities.Helmet))
 						{
+							GGLogger.DebugLogToFile($"Player has died from a {MapObjectName} at {Coordinate} walking into them.");
 							GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 						}
 					}
@@ -632,6 +660,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 						&& false == HasItem(GGConstants.ByteCodes.Entities.Helmet)
 						&& destinationCreature is not LynxDirtBlockCreature2)
 					{
+						GGLogger.DebugLogToFile($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 					}
 					break;
@@ -652,7 +681,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			return true;
 		}
 
-		Global.AssertTrue(Moving > 0, "Wuh oh! This creature is not moving while in Continue Movement!");
+		Global.AssertTrue(Moving > 0, "Uh oh! This creature is not moving while in Continue Movement!");
 
 		if(IsThePlayer && ((LynxPlayer2)this).PlayerIsStuck)
 		{
@@ -681,11 +710,11 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		FocusCreatureLog("Ending movement");
 		bool survived = true;
 
-		Global.AssertTrue(false == isStationary || GameData.LynxPedantic, "Wuh oh! Can't be pedantic and nonstationary!");
+		Global.AssertTrue(false == isStationary || GameData.LynxPedantic, "Uh oh! Can't be pedantic and nonstationary!");
 
 		// TODO: If animation return true
 
-		Global.AssertTrue(Moving <= 0, "Wuh oh! We're in EndMovement but the creature is still moving!");
+		Global.AssertTrue(Moving <= 0, "Uh oh! We're in EndMovement but the creature is still moving!");
 
 		var currentTile = GameData.Map.GetTile2(Coordinate);
 		var currentItem = GameData.Map.GetItem2(Coordinate);
@@ -722,6 +751,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				case GGConstants.ByteCodes.Entities.Water:
 					if(false == HasItem(GGConstants.ByteCodes.Entities.Flippers))
 					{
+						GGLogger.DebugLogToFile("Player has died from water.");
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Water;
 						survived = false;
 					}
@@ -730,8 +760,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				case GGConstants.ByteCodes.Entities.Fire:
 					if(false == isStationary
 						&& false == HasItem(GGConstants.ByteCodes.Entities.FireBoots))
-					{
-						GameData.Level.DeathMessage = GGConstants.DeathMessages.Fire;
+                    {
+                        GGLogger.DebugLogToFile("Player has died from fire.");
+                        GameData.Level.DeathMessage = GGConstants.DeathMessages.Fire;
 						survived = false;
 					}
 					break;
@@ -798,6 +829,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			}
 			if(currentCreature is not null && currentCreature.EntityID != EntityID)
 			{
+				GGLogger.DebugLogToFile($"Player has died by walking into a {currentCreature.MapObjectName} at {Coordinate}.");
 				switch (currentCreature.EntityID)
 				{
 					case GGConstants.ByteCodes.Entities.RedBomb:
@@ -807,8 +839,8 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 					default:
 						if (false == thisPlayer.HasItem(GGConstants.ByteCodes.Entities.Helmet))
-						{
-							GameData.Level.DeathMessage = (currentCreature is LynxDirtBlockCreature2)
+                        {
+                            GameData.Level.DeathMessage = (currentCreature is LynxDirtBlockCreature2)
 								? GGConstants.DeathMessages.MovingBlocks
 								: GGConstants.DeathMessages.Monsters;
 							survived = false;
@@ -908,7 +940,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 	public bool CanMakeMove(Vector2I direction, int flags)
 	{
-		Global.AssertTrue(direction != Vector2I.Zero, $"{MapObjectName} {CreatureID}: Wuh oh! Running CanMakeMove with zero direction!");
+		Global.AssertTrue(direction != Vector2I.Zero, $"{MapObjectName} {CreatureID}: Uh oh! Running CanMakeMove with zero direction!");
 		var destinationCoordinate = Coordinate + direction;
 		FocusCreatureLog($"Can {MapObjectName} move from {Coordinate} to {destinationCoordinate}?");
 
@@ -1323,7 +1355,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 	{
 		FocusCreatureLog($"Encountered blue teleporter at {Coordinate}");
 		var currentTile = GameData.Map.GetTile2(Coordinate);
-		Global.AssertTrue(currentTile is BlueTeleporterTile2, $"Wuh oh! This tile is a {currentTile.MapObjectName}, not a blue teleporter!");
+		Global.AssertTrue(currentTile is BlueTeleporterTile2, $"Uh oh! This tile is a {currentTile.MapObjectName}, not a blue teleporter!");
 
 		Vector2I originalCoordinate = Coordinate.Clone();
 		Vector2I searchCoordinate = Coordinate.Clone();
@@ -1439,6 +1471,8 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			return;
 		}
 
-		GD.Print($"Creature {CreatureID}: {message}");
+		message = $"Creature {CreatureID}: {message}";
+		GD.Print(message);
+		GGLogger.DebugLogToFile(message);
 	}
 }

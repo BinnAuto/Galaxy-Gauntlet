@@ -27,22 +27,31 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public override void _Ready()
 	{
-		// Construct Sprite object
-		Name = $"GG_{MapObjectName}";
-		var spriteFrames = GameData.SpriteFrames 
-			?? (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
-		Sprite = new()
+		try
 		{
-			SpriteFrames = spriteFrames,
-			TextureFilter = TextureFilterEnum.Nearest,
-			Frame = SpriteFrameIndex,
-			ZAsRelative = true
-		};
-		AddChild(Sprite);
+			GGLogger.DebugLogToFile($"Readying {nameof(MapObject2)} prefab. ({MapObjectName} at {Coordinate})");
+			// Construct Sprite object
+			Name = $"GG_{MapObjectName}";
+			var spriteFrames = GameData.SpriteFrames 
+				?? (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
+			Sprite = new()
+			{
+				SpriteFrames = spriteFrames,
+				TextureFilter = TextureFilterEnum.Nearest,
+				Frame = SpriteFrameIndex,
+				ZAsRelative = true
+			};
+			AddChild(Sprite);
 
-		Audio = new();
-		AddChild(Audio);
-	}
+			Audio = new();
+			AddChild(Audio);
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(MapObject2)} prefab.");
+		}
+		catch(Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(MapObject2)} prefab ({MapObjectName} at {Coordinate})", error);
+        }
+    }
 
 
 	public override void _Process(double delta)
@@ -57,39 +66,47 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public virtual void Kill()
 	{
-		Visible = false;
-		IsDead = true;
-		var parent = GetParent();
-		if(parent is null)
+		try
 		{
-			GD.Print($"!!! No parent for {MapObjectName} at {Coordinate}");
-		}
-		if(this is MapCreature2 creature)
-		{
-			GameData.Map.RemoveCreatureFromProcessList(creature.CreatureID);
-			if (GameData.Map.Creatures2[Coordinate.X, Coordinate.Y].CreatureID == creature.CreatureID)
+			GGLogger.DebugLogToFile($"Killing {MapObjectName} at {Coordinate}...");
+			Visible = false;
+			IsDead = true;
+			var parent = GetParent();
+			if(parent is null)
 			{
-				GameData.Map.Creatures2[Coordinate.X, Coordinate.Y] = null;
+				GGLogger.DebugLogToFile($"!!! No parent for {MapObjectName} at {Coordinate}");
 			}
-		}
-		if(this is MapLynxCreature2 lynxCreature)
-		{
-			lynxCreature.Moving = 0;
-			lynxCreature.ReleaseTileClaim();
-			GameData.Map.RemoveLynxCreatureFromProcessList(lynxCreature.CreatureID);
-			if (GameData.Map.LynxCreatures2[Coordinate.X, Coordinate.Y].CreatureID == lynxCreature.CreatureID)
+			if(this is MapCreature2 creature)
 			{
-				GameData.Map.LynxCreatures2[Coordinate.X, Coordinate.Y] = null;
+				GameData.Map.RemoveCreatureFromProcessList(creature.CreatureID);
+				if (GameData.Map.Creatures2[Coordinate.X, Coordinate.Y].CreatureID == creature.CreatureID)
+				{
+					GameData.Map.Creatures2[Coordinate.X, Coordinate.Y] = null;
+				}
 			}
-		}
-		parent?.RemoveChild(this);
-		QueueFree();
-	}
+			if(this is MapLynxCreature2 lynxCreature)
+			{
+				lynxCreature.Moving = 0;
+				lynxCreature.ReleaseTileClaim();
+				GameData.Map.RemoveLynxCreatureFromProcessList(lynxCreature.CreatureID);
+				if (GameData.Map.LynxCreatures2[Coordinate.X, Coordinate.Y].CreatureID == lynxCreature.CreatureID)
+				{
+					GameData.Map.LynxCreatures2[Coordinate.X, Coordinate.Y] = null;
+				}
+			}
+			parent?.RemoveChild(this);
+			QueueFree();
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while killing {MapObjectName} at {Coordinate}", error);
+        }
+    }
 
 
 	public virtual void AcceptModifier(byte[] modifierValues)
 	{
-		GD.Print($"Modifier logic not implemented for {MapObjectName}");
+		GGLogger.DebugLogToFile($"AcceptModifier method not implemented for {MapObjectName}");
 	}
 
 
@@ -228,44 +245,7 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	private static MapObject2 LogUnknownObject(int byteCode, Vector2I coordinate)
 	{
-        GalaxyGauntlet.Common.GGLogger.LogToFile($"Entity with code 0x{byteCode:X2} not recognized");
+        GGLogger.LogToFile($"Map entity with code 0x{byteCode:X2} not recognized");
 		return new(coordinate);
 	}
-
-
-	private static SpriteFrames BuildSpriteFrames()
-	{
-        SpriteFrames result = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
-        string customSpritePath = "./custom/images/sprites.png";
-        if (File.Exists(customSpritePath))
-        {
-            try
-            {
-                var image = Image.LoadFromFile(customSpritePath);
-                var spriteSheet = ImageTexture.CreateFromImage(image);
-                result = new();
-                result.AddAnimation("default");
-                result.SetAnimationSpeed("default", 0);
-                result.SetAnimationLoop("default", false);
-                for (int y = 0; y < 32; y++)
-                {
-                    for (int x = 0; x < 16; x++)
-                    {
-                        AtlasTexture atlas = new()
-                        {
-                            Atlas = spriteSheet,
-                            Region = new(32 * x, 32 * y, 32, 32)
-                        };
-                        result.AddFrame("default", atlas);
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                GalaxyGauntlet.Common.GGLogger.LogException("Failed to load custom sprite sheet", e);
-                result = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
-            }
-        }
-		return result;
-    }
 }

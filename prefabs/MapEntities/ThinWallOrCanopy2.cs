@@ -68,65 +68,19 @@ public partial class ThinWallOrCanopy2 : MapObject2
 
 	public override void _Ready()
 	{
-		base._Ready();
-		CanopySprite = new();
-
-		#region Build wall sprites
-
-		if(IsNorth)
+		try
 		{
-			var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.North_West);
-			AddChild(sprite);
-			sprite.Position = new(-16, -16);
-
-			sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.North_East);
-			AddChild(sprite);
-			sprite.Position = new(0, -16);
-		}
-		if(IsEast)
-		{
-			var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.East_North);
-			AddChild(sprite);
-			sprite.Position = new(0, -16);
-
-            sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.East_South);
-            AddChild(sprite);
-            sprite.Position = new(0, 0);
+			GGLogger.DebugLogToFile($"Readying {nameof(ThinWallOrCanopy2)} prefab...");
+			base._Ready();
+			CanopySprite = new();
+			BuildWallSprites();
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(ThinWallOrCanopy2)} prefab.");
         }
-		if(IsSouth)
-		{
-			var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.South_West);
-			AddChild(sprite);
-			sprite.Position = new(-16, 0);
-
-			sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.South_East);
-			AddChild(sprite);
-			sprite.Position = new(0, 0);
-		}
-		if(IsWest)
-		{
-			var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.West_North);
-			AddChild(sprite);
-			sprite.Position = new(-16, -16);
-
-            sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.West_South);
-            AddChild(sprite);
-            sprite.Position = new(-16, 0);
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(ThinWallOrCanopy2)} prefab", error);
         }
-		if(IsCanopy)
-		{
-			CanopySprite = new()
-			{
-				SpriteFrames = GameData.SpriteFrames,
-				TextureFilter = TextureFilterEnum.Nearest,
-				Frame = GGConstants.SpriteFrameIndexes.Canopy,
-				ZIndex = GGConstants.ZIndexes.Canopy
-			};
-			AddChild(CanopySprite);
-        }
-
-		#endregion
-	}
+    }
 
 
     public override void _Process(double delta)
@@ -192,6 +146,62 @@ public partial class ThinWallOrCanopy2 : MapObject2
         }
 
 		return true;
+    }
+
+
+	private void BuildWallSprites()
+	{
+        if (IsNorth)
+        {
+            var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.North_West);
+            AddChild(sprite);
+            sprite.Position = new(-16, -16);
+
+            sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.North_East);
+            AddChild(sprite);
+            sprite.Position = new(0, -16);
+        }
+        if (IsEast)
+        {
+            var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.East_North);
+            AddChild(sprite);
+            sprite.Position = new(0, -16);
+
+            sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.East_South);
+            AddChild(sprite);
+            sprite.Position = new(0, 0);
+        }
+        if (IsSouth)
+        {
+            var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.South_West);
+            AddChild(sprite);
+            sprite.Position = new(-16, 0);
+
+            sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.South_East);
+            AddChild(sprite);
+            sprite.Position = new(0, 0);
+        }
+        if (IsWest)
+        {
+            var sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.West_North);
+            AddChild(sprite);
+            sprite.Position = new(-16, -16);
+
+            sprite = BuildWallSprite(GGConstants.ThinWallSpriteFrameIndexes.West_South);
+            AddChild(sprite);
+            sprite.Position = new(-16, 0);
+        }
+        if (IsCanopy)
+        {
+            CanopySprite = new()
+            {
+                SpriteFrames = GameData.SpriteFrames,
+                TextureFilter = TextureFilterEnum.Nearest,
+                Frame = GGConstants.SpriteFrameIndexes.Canopy,
+                ZIndex = GGConstants.ZIndexes.Canopy
+            };
+            AddChild(CanopySprite);
+        }
     }
 
 

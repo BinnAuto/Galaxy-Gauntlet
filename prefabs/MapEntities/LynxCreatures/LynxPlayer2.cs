@@ -70,7 +70,7 @@ public partial class LynxPlayer2(bool isRealPlayer, Vector2I coordinate) : MapLy
 
 	public void CheckMovingTo()
 	{
-		Global.AssertEqual(true, IsRealPlayer, "Wuh oh! We don't care about CheckMovingTo on non-players!");
+		Global.AssertEqual(true, IsRealPlayer, "Uh oh! We don't care about CheckMovingTo on non-players!");
 		Vector2I direction = TDir;
 		bool isDiagonal = (direction.X != 0 && direction.Y != 0);
 		if(direction == Vector2I.Zero || isDiagonal)

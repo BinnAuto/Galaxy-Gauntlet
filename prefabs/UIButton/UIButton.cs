@@ -108,12 +108,12 @@ public partial class UIButton : Control
 
 
 	private void OnButtonHovered()
-    {
-        GGLogger.DebugLogToFile($"Button {Name} hovered.");
-        if (false == Enabled)
-        {
-            GGLogger.DebugLogToFile("Button is not enabled.");
-            return;
+	{
+		GGLogger.DebugLogToFile($"Button {Name} hovered.");
+		if (false == Enabled)
+		{
+			GGLogger.DebugLogToFile("Button is not enabled.");
+			return;
 		}
 
 		Hovered.Invoke();

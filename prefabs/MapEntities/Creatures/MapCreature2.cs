@@ -133,17 +133,26 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 
 	public override void _Ready()
 	{
-		base._Ready();
-		ZIndex = GGConstants.ZIndexes.Creature;
-
-		FocusButton = new()
+		try
 		{
-			Position = -16 * Vector2.One,
-			Size = 32 * Vector2.One,
-			Modulate = Godot.Color.Color8(0, 0, 0, 0)
-		};
-		FocusButton.Pressed += () => { CreatureOfFocus = CreatureID; GD.Print(CreatureID); };
-        AddChild(FocusButton);
+			GGLogger.DebugLogToFile($"Readying {nameof(MapCreature2)} prefab... ({MapObjectName} at {Coordinate})");
+			base._Ready();
+			ZIndex = GGConstants.ZIndexes.Creature;
+
+			FocusButton = new()
+			{
+				Position = -16 * Vector2.One,
+				Size = 32 * Vector2.One,
+				Modulate = Godot.Color.Color8(0, 0, 0, 0)
+			};
+			FocusButton.Pressed += () => { CreatureOfFocus = CreatureID; GD.Print(CreatureID); };
+			AddChild(FocusButton);
+            GGLogger.DebugLogToFile($"Successfully readied {nameof(MapCreature2)}. ({MapObjectName} at {Coordinate})");
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(MapCreature2)} prefab", error);
+        }
     }
 
 	#region Movement logic methods
@@ -1460,6 +1469,8 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 			return;
 		}
 
-		GD.Print($"Creature {CreatureID}: {message}");
-	}
+        message = $"Creature {CreatureID}: {message}";
+        GD.Print(message);
+        GGLogger.DebugLogToFile(message);
+    }
 }

@@ -628,6 +628,11 @@ namespace GalaxyGauntlet.scripts
 		{
 			try
 			{
+				if(GameData.GameMode != GameMode.Archipelago)
+				{
+					return;
+				}
+
                 GGLogger.LogToFile("Processing player death through death link system...");
 				if(DeathLinkSendProbability == 0)
 				{

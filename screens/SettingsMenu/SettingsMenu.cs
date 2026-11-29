@@ -50,7 +50,7 @@ public partial class SettingsMenu : Node
 			WindowSize.Value = GameData.WindowMagnifier;
 
 			DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
-			DebugLogging.ButtonPressed = GGLogger.DebugMode;
+			DebugLogging.ButtonPressed = GGLogger.IsInDebugMode;
 
 			CancelButton = (UIButton)GetNode(nameof(CancelButton));
 			CancelButton.Pressed += OnCancelPressed;
@@ -117,7 +117,11 @@ public partial class SettingsMenu : Node
 		GameData.WindowMagnifier = WindowSize.Value;
 		if(DebugLogging.ButtonPressed)
 		{
-			GGLogger.SetDebugMode();
+			GGLogger.EnableDebugLogging();
+		}
+		else
+		{
+			GGLogger.DisableDebugLogging();
 		}
 		GameData.SaveSettings();
 		ExitSettingsMenu();

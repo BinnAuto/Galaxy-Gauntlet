@@ -38,9 +38,9 @@ public partial class GameplayScreen : Node
 	public override void _Ready()
 	{
 		try
-        {
-            GGLogger.LogToFile($"Readying {nameof(GameplayScreen)} scene...");
-            MapDisplay2 = (MapDisplay2)GetNode(nameof(MapDisplay2));
+		{
+			GGLogger.LogToFile($"Readying {nameof(GameplayScreen)} scene...");
+			MapDisplay2 = (MapDisplay2)GetNode(nameof(MapDisplay2));
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
@@ -91,6 +91,10 @@ public partial class GameplayScreen : Node
 			GameData.Level.AcceptingPlayerInput = false;
 			// TODO: Proper pause processing
 			OnExit();
+		}
+		if(Input.IsActionJustPressed("debug_logging"))
+		{
+			GGLogger.EnableDebugLogging();
 		}
 
 		GameData.Level.ConfusionTimer = Mathf.Max(GameData.Level.ConfusionTimer - delta, 0);
@@ -196,8 +200,8 @@ public partial class GameplayScreen : Node
 		{
 			GameData.Level.SteppingOffset = GameData.Level.SteppingOffset >= 4
 				? 0 : 4;
-            GGLogger.DebugLogToFile($"Stepping offset changed to {GameData.Level.SteppingOffset}.");
-        }
+			GGLogger.DebugLogToFile($"Stepping offset changed to {GameData.Level.SteppingOffset}.");
+		}
 
 		Vector2I input = GameData.GetPlayerInput();
 		if(input != Vector2.Zero)
@@ -272,9 +276,9 @@ public partial class GameplayScreen : Node
 
 
 	private void RestartLevel()
-    {
-        GGLogger.LogToFile("Restarting level.");
-        DialogWindow2.HideDialog();
+	{
+		GGLogger.LogToFile("Restarting level.");
+		DialogWindow2.HideDialog();
 		MapDisplay2.ClearChildren();
 		GameData.Level.RestartCount++;
 		GameData.LoadCurrentLevel();
@@ -294,8 +298,8 @@ public partial class GameplayScreen : Node
 
 			case GameMode.QuickPlay:
 			case GameMode.Archipelago:
-                GGLogger.LogToFile("Loading level select screen.");
-                GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
+				GGLogger.LogToFile("Loading level select screen.");
+				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
 				break;
 		}
 	}

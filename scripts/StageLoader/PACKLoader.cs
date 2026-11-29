@@ -6,48 +6,55 @@ namespace GalaxyGauntlet.scripts
     {
         public static void LoadPACKStage()
         {
-            GGLogger.LogToFile("Processing level PACK segment...");
-            int sectionLength = GetSectionLength();
-            byte[] packBytes = _fileBytes.SkipAndTake(_currentIndex, sectionLength);
-            int currentPackIndex = 0;
-
-            // Get list size
-            byte[] uncompressedListSizeBytes = packBytes.SkipAndTake(0, 2);
-            currentPackIndex += 2;
-            int uncompressedListSize = ConvertToInt(uncompressedListSizeBytes);
-            int firstDataBlockLength = packBytes[currentPackIndex++];
-            if(firstDataBlockLength < 2)
+            try
             {
-                GGLogger.LogToFile($"Unexpected first data block length {firstDataBlockLength}");
-                return;
-            }
+                GGLogger.LogToFile("Processing level PACK segment...");
+                int sectionLength = GetSectionLength();
+                byte[] packBytes = _fileBytes.SkipAndTake(_currentIndex, sectionLength);
+                int currentPackIndex = 0;
 
-            // Get map size
-            int mapSizeX = packBytes[currentPackIndex++];
-            int mapSizeY = packBytes[currentPackIndex++];
-            GameData.Map.SetDimensions(mapSizeX, mapSizeY);
-
-            byte[] uncompressedMap = PACKDecoder.Decode(packBytes);
-            GameData.Map.FileBytes = uncompressedMap;
-            DebugPrintMap(uncompressedMap);
-
-            // Required chip count is derived from map data
-            int requiredChips = 0;
-            foreach(var data in uncompressedMap)
-            {
-                if(data == GGConstants.ByteCodes.Entities.Chip)
+                // Get list size
+                byte[] uncompressedListSizeBytes = packBytes.SkipAndTake(0, 2);
+                currentPackIndex += 2;
+                int uncompressedListSize = ConvertToInt(uncompressedListSizeBytes);
+                int firstDataBlockLength = packBytes[currentPackIndex++];
+                if (firstDataBlockLength < 2)
                 {
-                    requiredChips++;
+                    GGLogger.LogToFile($"Unexpected first data block length {firstDataBlockLength}");
+                    return;
                 }
+
+                // Get map size
+                int mapSizeX = packBytes[currentPackIndex++];
+                int mapSizeY = packBytes[currentPackIndex++];
+                GameData.Map.SetDimensions(mapSizeX, mapSizeY);
+
+                byte[] uncompressedMap = PACKDecoder.Decode(packBytes);
+                GameData.Map.FileBytes = uncompressedMap;
+                DebugPrintMap(uncompressedMap);
+
+                // Required chip count is derived from map data
+                int requiredChips = 0;
+                foreach (var data in uncompressedMap)
+                {
+                    if (data == GGConstants.ByteCodes.Entities.Chip)
+                    {
+                        requiredChips++;
+                    }
+                }
+                GameData.Level.ChipsRequired = requiredChips;
+                GGLogger.LogToFile("Successfully processed PACK segment.");
             }
-            GameData.Level.ChipsRequired = requiredChips;
-            GGLogger.LogToFile("Successfully processed PACK segment.");
+            catch(Exception error)
+            {
+                GGLogger.LogException("Error occurred while processing PACK segment", error);
+            }
         }
 
 
         private static void DebugPrintMap(byte[] uncompressedMap)
         {
-            if(false == GGLogger.DebugMode)
+            if(false == GGLogger.IsInDebugMode)
             {
                 return;
             }

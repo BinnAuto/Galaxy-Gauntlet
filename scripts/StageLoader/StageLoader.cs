@@ -195,7 +195,7 @@ namespace GalaxyGauntlet.scripts
 
         private static void DebugPrintArray(byte[] input)
         {
-            if(false == GGLogger.DebugMode)
+            if(false == GGLogger.IsInDebugMode)
             {
                 return;
             }

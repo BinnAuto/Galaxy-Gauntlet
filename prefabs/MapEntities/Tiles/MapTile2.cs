@@ -27,8 +27,17 @@ public partial class MapTile2(Vector2I coordinate) : MapObject2(coordinate)
 
     public override void _Ready()
     {
-        base._Ready();
-        ZIndex = GGConstants.ZIndexes.Tile;
+        try
+        {
+            GGLogger.DebugLogToFile($"Readying {nameof(MapTile2)} prefab... ({MapObjectName} at {Coordinate})");
+            base._Ready();
+            ZIndex = GGConstants.ZIndexes.Tile;
+            GGLogger.DebugLogToFile($"Successfully readied {nameof(MapTile2)}. ({MapObjectName} at {Coordinate})");
+        }
+        catch (Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(MapTile2)} prefab", error);
+        }
     }
 
 
