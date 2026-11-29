@@ -10,12 +10,14 @@ namespace GalaxyGauntlet.Common
 
         private static DateTime DebugModeStart = DateTime.MinValue;
 
+        private const int DebugModeDurationMinutes = 5;
+
 
         public static bool IsInDebugMode
         {
             get
             {
-                return (DateTime.Now - DebugModeStart).TotalMinutes < 10;
+                return (DateTime.Now - DebugModeStart).TotalMinutes < DebugModeDurationMinutes;
             }
         }
 
@@ -94,7 +96,7 @@ namespace GalaxyGauntlet.Common
 
         public static void EnableDebugLogging()
         {
-            LogToFile("Debug logging enabled for the next 10 minutes");
+            LogToFile($"Debug logging enabled for the next {DebugModeDurationMinutes} minutes");
             DebugModeStart = DateTime.Now;
         }
 
