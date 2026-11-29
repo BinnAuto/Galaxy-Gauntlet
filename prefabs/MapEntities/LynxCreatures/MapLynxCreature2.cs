@@ -595,7 +595,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 		if(false == IsThePlayer && Coordinate == GameData.Level.PlayerCoordinate /* && false == Player.IsHidden */)
 		{
-			GGLogger.DebugLogToFile($"Player has died at {GameData.Level.PlayerCoordinate} by a {MapObjectName} that was already at {Coordinate}.");
+			GGLogger.LogToAll($"Player has died at {GameData.Level.PlayerCoordinate} by a {MapObjectName} that was already at {Coordinate}.");
 			Global.AssertEqual(Coordinate, GameData.Level.PlayerCoordinate, "Uh oh! The player died from a monster that wasn't even there!");
 			GameData.Level.DeathMessage = (EntityID == GGConstants.ByteCodes.Entities.DirtBlock)
 				? GGConstants.DeathMessages.MovingBlocks
@@ -609,7 +609,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			var otherCreature = GameData.Map.GetLynxCreature(Coordinate);
 			if(otherCreature is not null && otherCreature.CreatureID != CreatureID)
 			{
-				GGLogger.DebugLogToFile($"Player has died by walking into a {otherCreature.MapObjectName}");
+				GGLogger.LogToAll($"Player has died by walking into a {otherCreature.MapObjectName}");
 				GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 				return -1;
 			}
@@ -630,7 +630,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				case GGConstants.ByteCodes.Entities.RedBomb:
 					if (IsThePlayer)
 					{
-						GGLogger.DebugLogToFile($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
+						GGLogger.LogToAll($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
                         GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
 					}
 					else
@@ -649,7 +649,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					{
 						if (destinationCreature.IsThePlayer && false == destinationCreature.HasItem(GGConstants.ByteCodes.Entities.Helmet))
 						{
-							GGLogger.DebugLogToFile($"Player has died from a {MapObjectName} at {Coordinate} walking into them.");
+							GGLogger.LogToAll($"Player has died from a {MapObjectName} at {Coordinate} walking into them.");
 							GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 						}
 					}
@@ -660,7 +660,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 						&& false == HasItem(GGConstants.ByteCodes.Entities.Helmet)
 						&& destinationCreature is not LynxDirtBlockCreature2)
 					{
-						GGLogger.DebugLogToFile($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
+						GGLogger.LogToAll($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 					}
 					break;
@@ -751,7 +751,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				case GGConstants.ByteCodes.Entities.Water:
 					if(false == HasItem(GGConstants.ByteCodes.Entities.Flippers))
 					{
-						GGLogger.DebugLogToFile("Player has died from water.");
+						GGLogger.LogToAll("Player has died from water.");
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Water;
 						survived = false;
 					}
@@ -761,7 +761,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					if(false == isStationary
 						&& false == HasItem(GGConstants.ByteCodes.Entities.FireBoots))
                     {
-                        GGLogger.DebugLogToFile("Player has died from fire.");
+                        GGLogger.LogToAll("Player has died from fire.");
                         GameData.Level.DeathMessage = GGConstants.DeathMessages.Fire;
 						survived = false;
 					}
