@@ -1,6 +1,5 @@
 using GalaxyGauntlet.scripts;
 using GalaxyGauntlet.scripts.SaveData;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -78,7 +77,7 @@ public partial class TitleMenu : Node
 		}
 		catch (Exception error)
 		{
-			GGLogger.LogException("Error occurred while readying Title Menu screen", error);
+			GGLogger.LogException($"Error occurred while readying {nameof(TitleMenu)} scene", error);
 		}
 	}
 
@@ -233,7 +232,8 @@ public partial class TitleMenu : Node
 	private void ToLevelSelect(GameMode gameMode)
 	{
 		GameData.GameMode = gameMode;
-		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
+        GGLogger.DebugLogToFile("Loading level select screen.");
+        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
 	}
 
 
@@ -247,12 +247,14 @@ public partial class TitleMenu : Node
 	{
 		GameData.Level.LevelSet = GalaxyGauntlet.Common.Global.GetLevelList(GameData.GameMode);
 		GameData.GameMode = gameMode;
-		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.GameplayScreen);
+        GGLogger.DebugLogToFile("Loading gameplay screen.");
+        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.GameplayScreen);
 	}
 
 
 	private void OnSettingsButtonPressed()
 	{
+		GGLogger.DebugLogToFile("Loading settings menu screen.");
 		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.SettingsMenu);
 	}
 

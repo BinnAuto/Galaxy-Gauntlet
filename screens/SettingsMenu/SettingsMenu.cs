@@ -29,33 +29,42 @@ public partial class SettingsMenu : Node
 
 	public override void _Ready()
 	{
-		GameData.LoadSettings();
+		try
+		{
+			GGLogger.DebugLogToFile($"Readying {nameof(SettingsMenu)} scene...");
+			GameData.LoadSettings();
 
-		MasterVolume = (UISlider)GetNode(nameof(MasterVolume));
-		MasterVolume.Value = GameData.MasterVolume;
-		MasterVolume.DragStarted += () => { _processMasterVolume = true; };
-		MasterVolume.DragEnded += () => { _processMasterVolume = false; };
-		MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, MasterVolume.Value); };
+			MasterVolume = (UISlider)GetNode(nameof(MasterVolume));
+			MasterVolume.Value = GameData.MasterVolume;
+			MasterVolume.DragStarted += () => { _processMasterVolume = true; };
+			MasterVolume.DragEnded += () => { _processMasterVolume = false; };
+			MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, MasterVolume.Value); };
 
-		MusicVolume = (UISlider)GetNode(nameof(MusicVolume));
-		MusicVolume.Value = GameData.MusicVolume;
-		MusicVolume.DragStarted += () => { _processMusicVolume = true; };
-		MusicVolume.DragEnded += () => { _processMusicVolume = false; };
-		MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume.Value); };
+			MusicVolume = (UISlider)GetNode(nameof(MusicVolume));
+			MusicVolume.Value = GameData.MusicVolume;
+			MusicVolume.DragStarted += () => { _processMusicVolume = true; };
+			MusicVolume.DragEnded += () => { _processMusicVolume = false; };
+			MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume.Value); };
 
-		WindowSize = (UISlider)GetNode(nameof(WindowSize));
-		WindowSize.Value = GameData.WindowMagnifier;
+			WindowSize = (UISlider)GetNode(nameof(WindowSize));
+			WindowSize.Value = GameData.WindowMagnifier;
 
-		DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
-		DebugLogging.ButtonPressed = GGLogger.DebugMode;
+			DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
+			DebugLogging.ButtonPressed = GGLogger.DebugMode;
 
-        CancelButton = (UIButton)GetNode(nameof(CancelButton));
-		CancelButton.Pressed += OnCancelPressed;
+			CancelButton = (UIButton)GetNode(nameof(CancelButton));
+			CancelButton.Pressed += OnCancelPressed;
 
-		SaveButton = (UIButton)GetNode(nameof(SaveButton));
-		SaveButton.Pressed += OnSavePressed;
+			SaveButton = (UIButton)GetNode(nameof(SaveButton));
+			SaveButton.Pressed += OnSavePressed;
 
-		DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
+			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(SettingsMenu)} scene.");
+		}
+		catch(Exception error)
+		{
+			GGLogger.LogException($"Error occurred while readying {nameof(SettingsMenu)} scene", error);
+		}
 	}
 
 
@@ -78,14 +87,16 @@ public partial class SettingsMenu : Node
 
 	private void OnCancelPressed()
 	{
+		GGLogger.DebugLogToFile("Cancelling changes in settings menu.");
 		GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, GameData.MasterVolume);
 		GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, GameData.MusicVolume);
-		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
+		ExitSettingsMenu();
 	}
 
 
 	private void OnSavePressed()
 	{
+		GGLogger.DebugLogToFile("Saving settings");
 		// Verify new screen size does not exceed monitor size
 		var newWindowResolution = (int)WindowSize.Value * GameData.InitialWindowResolution;
 		var size = DisplayServer.ScreenGetSize((int)DisplayServer.ScreenOfMainWindow);
@@ -109,7 +120,14 @@ public partial class SettingsMenu : Node
 			GGLogger.SetDebugMode();
 		}
 		GameData.SaveSettings();
-		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
+		ExitSettingsMenu();
+	}
+
+
+	private void ExitSettingsMenu()
+    {
+        GGLogger.DebugLogToFile("Exiting Settings menu, loading title menu screen.");
+        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
 	}
 
 	#endregion

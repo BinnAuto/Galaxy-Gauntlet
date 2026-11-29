@@ -1,5 +1,4 @@
 using GalaxyGauntlet.scripts;
-using System;
 
 public partial class ForceFloorTile2(int entityId, Vector2I coordinate) : MapTile2(coordinate)
 {

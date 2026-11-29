@@ -24,14 +24,11 @@ namespace GalaxyGauntlet.Common
 
         public static string[] GetLevelList(GameMode gameMode)
         {
-            switch (gameMode)
+            return gameMode switch
             {
-                case GameMode.Archipelago:
-                    return GetLevelList("archipelago");
-
-                default:
-                    return GetLevelList();
-            }
+                GameMode.Archipelago => GetLevelList("archipelago"),
+                _ => GetLevelList(),
+            };
         }
 
 
@@ -49,11 +46,19 @@ namespace GalaxyGauntlet.Common
             if(false == string.IsNullOrEmpty(subDirectoryOverride))
             {
                 string subDirectory = $"{localLevelPath}/{subDirectoryOverride}";
+                GGLogger.DebugLogToFile($"Searching for override folder {subDirectory}");
                 if(Directory.Exists(subDirectory))
                 {
+                    GGLogger.DebugLogToFile("Override folder found.");
                     fileSourcePath = subDirectory;
                 }
+                else
+                {
+                    GGLogger.DebugLogToFile("Override folder not found.");
+                }
             }
+            fileSourcePath = Path.GetFullPath(fileSourcePath);
+            GGLogger.DebugLogToFile($"Searching for C2M map files in {fileSourcePath}");
             string[] files = Directory.GetFiles(fileSourcePath, "*.c2m", SearchOption.AllDirectories);
             return files;
         }
@@ -61,14 +66,17 @@ namespace GalaxyGauntlet.Common
 
         public static void SetBusVolume(string busName, double value)
         {
+            GGLogger.DebugLogToFile($"Setting volume of audio bus \"{busName}\" to {value}.");
             int busIndex = AudioServer.GetBusIndex(busName);
             if(busIndex < 0)
             {
+                GGLogger.DebugLogToFile($"Audio bus not found.");
                 return;
             }
 
             value *= VolumeMultiplier;
             AudioServer.SetBusVolumeLinear(busIndex, (float)value);
+            GGLogger.DebugLogToFile("Successfully set audio bus volume.");
         }
     }
 }

@@ -1,5 +1,6 @@
 global using Godot;
 global using GalaxyGauntlet.Common;
+global using System;
 global using System.IO;
 using GalaxyGauntlet.scripts;
 

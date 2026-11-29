@@ -1,5 +1,4 @@
 using GalaxyGauntlet.scripts;
-using System;
 using System.Threading.Tasks;
 
 public partial class ArchipelagoConnectForm : Node2D

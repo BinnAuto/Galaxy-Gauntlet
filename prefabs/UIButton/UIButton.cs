@@ -1,5 +1,3 @@
-using System;
-
 [Tool]
 public partial class UIButton : Control
 {

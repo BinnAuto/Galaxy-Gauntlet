@@ -4,7 +4,6 @@ using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.Models;
 using GalaxyGauntlet.scripts.SaveData;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -262,6 +261,7 @@ namespace GalaxyGauntlet.scripts
 		{
 			try
 			{
+				GGLogger.DebugLogToFile("Disconnecting from Archipelago server...");
 				await Session.Socket.DisconnectAsync();
 				Reset();
 				GGLogger.LogToFile("Successfully disconnected from Archipelago server.");

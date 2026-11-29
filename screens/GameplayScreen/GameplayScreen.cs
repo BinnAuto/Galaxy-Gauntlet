@@ -1,6 +1,5 @@
 using GalaxyGauntlet.scripts;
 using GalaxyGauntlet.scripts.SaveData;
-using System;
 using System.Linq;
 using System.Text.Json;
 
@@ -251,10 +250,8 @@ public partial class GameplayScreen : Node
 				break;
 
 			case GameMode.QuickPlay:
-				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
-				break;
-
 			case GameMode.Archipelago:
+				GGLogger.LogToFile("Loading level select screen.");
 				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
 				break;
 		}
@@ -286,12 +283,14 @@ public partial class GameplayScreen : Node
 		switch (GameData.GameMode)
 		{
 			case GameMode.Campaign:
+				GGLogger.LogToFile("Loading title menu screen.");
 				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
 				break;
 
 			case GameMode.QuickPlay:
 			case GameMode.Archipelago:
-				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
+                GGLogger.LogToFile("Loading level select screen.");
+                GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);
 				break;
 		}
 	}

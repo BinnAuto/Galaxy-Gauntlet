@@ -1,5 +1,4 @@
 using GalaxyGauntlet.scripts;
-using System;
 
 public partial class MapObject2(Vector2I coordinate) : Node2D
 {

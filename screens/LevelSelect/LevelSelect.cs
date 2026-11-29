@@ -1,5 +1,4 @@
 using GalaxyGauntlet.scripts;
-using System;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -32,6 +31,7 @@ public partial class LevelSelect : Node2D
 	{
 		try
 		{
+			GGLogger.DebugLogToFile($"Readying {nameof(LevelSelect)} scene...");
 			Node Control = GetNode(nameof(Control));
 			ScrollContainer ScrollContainer = (ScrollContainer)Control.GetNode(nameof(ScrollContainer));
 			GridContainer = (GridContainer)ScrollContainer.GetNode(nameof(GridContainer));
@@ -78,11 +78,12 @@ public partial class LevelSelect : Node2D
 					LevelsCompleted.Text += $" ({GameData.Archipelago.LevelCompletionGoal:N0})";
 				}
 			}
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(LevelSelect)} scene.");
 		}
-		catch(Exception e)
-		{
-            GalaxyGauntlet.Common.GGLogger.LogException("Error readying Level Select screen", e);
-		}
+		catch(Exception error)
+        {
+            GGLogger.LogException($"Error occurred while readying {nameof(LevelSelect)} scene", error);
+        }
 	}
 
 	#endregion
@@ -90,91 +91,101 @@ public partial class LevelSelect : Node2D
 
 	private void BuildButtonList()
 	{
-		foreach(var child in GridContainer.GetChildren())
+		try
 		{
-			GridContainer.RemoveChild(child);
-			child.QueueFree();
-		}
-		GameData.Archipelago.NumLevelsCompleted = 0;
-        GameData.Level.LevelSet = GalaxyGauntlet.Common.Global.GetLevelList(GameData.GameMode);
-		if(GameData.GameMode == GameMode.Archipelago)
-		{
-			string[] levelIgnores = GameData.Archipelago.GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles, string.Empty).Split('|');
-			GameData.Level.LevelSet = GameData.Level.LevelSet.Where(e => false == levelIgnores.Any(f => e.EndsWith(f, StringComparison.InvariantCultureIgnoreCase))).ToArray();
-		}
-		GD.Print($"{GameData.Level.LevelSet.Length} level files found");
-		int levelIndex = 0;
-		foreach(string file in GameData.Level.LevelSet)
-		{
-			int tempLevel = levelIndex;
-			string levelName = LevelLoader.GetLevelName(file);
-			if(string.IsNullOrEmpty(levelName))
+			GGLogger.DebugLogToFile("Loading level list...");
+			foreach (var child in GridContainer.GetChildren())
 			{
-				continue;
+				GridContainer.RemoveChild(child);
+				child.QueueFree();
 			}
-
-			levelIndex++;
-			Button button = (Button)ButtonRef.Duplicate();
-			if(GameData.GameMode == GameMode.QuickPlay)
-			{
-				button.Text = levelName;
-				button.Pressed += () => OnLevelSelect(tempLevel);
-				GridContainer.AddChild(button);
-				continue;
-			}
-
+			GameData.Archipelago.NumLevelsCompleted = 0;
+			GameData.Level.LevelSet = GalaxyGauntlet.Common.Global.GetLevelList(GameData.GameMode);
 			if (GameData.GameMode == GameMode.Archipelago)
 			{
-				string mapName = $"Map {levelIndex} - {levelName}";
-				string completeLocation = $"Complete {mapName}";
-				string noResetsLocation = $"{completeLocation} (No Resets)";
-				if (false == GameData.Archipelago.PlayerReceivedItem(mapName))
+				string[] levelIgnores = GameData.Archipelago.GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles, string.Empty).Split('|');
+				GameData.Level.LevelSet = GameData.Level.LevelSet.Where(e => false == levelIgnores.Any(f => e.EndsWith(f, StringComparison.InvariantCultureIgnoreCase))).ToArray();
+			}
+			GGLogger.LogToFile($"{GameData.Level.LevelSet.Length} level file(s) found");
+			int levelIndex = 0;
+			foreach (string file in GameData.Level.LevelSet)
+			{
+				int tempLevel = levelIndex;
+				string levelName = LevelLoader.GetLevelName(file);
+				if (string.IsNullOrEmpty(levelName))
 				{
 					continue;
 				}
 
-				button.Text = levelName;
-				button.Pressed += () => OnLevelSelect(tempLevel);
-				GridContainer.AddChild(button);
-
-				// Complete label
-				Label levelComplete = new()
+				levelIndex++;
+				Button button = (Button)ButtonRef.Duplicate();
+				if (GameData.GameMode == GameMode.QuickPlay)
 				{
-					Text = string.Empty
-				};
-				if (GameData.Archipelago.HasLocationBeenChecked(completeLocation))
-				{
-					levelComplete.Text = "Complete";
-					GameData.Archipelago.NumLevelsCompleted++;
-                }
-				GridContainer.AddChild(levelComplete);
-
-				// No Resets label
-				Label levelFirstTryComplete = new()
-				{
-					Text = string.Empty
-				};
-				if (GameData.Archipelago.HasLocationBeenChecked(noResetsLocation))
-				{
-					levelFirstTryComplete.Text = " (No Resets)";
+					button.Text = levelName;
+					button.Pressed += () => OnLevelSelect(tempLevel);
+					GridContainer.AddChild(button);
+					continue;
 				}
-				GridContainer.AddChild(levelFirstTryComplete);
+
+				if (GameData.GameMode == GameMode.Archipelago)
+				{
+					string mapName = $"Map {levelIndex} - {levelName}";
+					string completeLocation = $"Complete {mapName}";
+					string noResetsLocation = $"{completeLocation} (No Resets)";
+					if (false == GameData.Archipelago.PlayerReceivedItem(mapName))
+					{
+						continue;
+					}
+
+					button.Text = levelName;
+					button.Pressed += () => OnLevelSelect(tempLevel);
+					GridContainer.AddChild(button);
+
+					// Complete label
+					Label levelComplete = new()
+					{
+						Text = string.Empty
+					};
+					if (GameData.Archipelago.HasLocationBeenChecked(completeLocation))
+					{
+						levelComplete.Text = "Complete";
+						GameData.Archipelago.NumLevelsCompleted++;
+					}
+					GridContainer.AddChild(levelComplete);
+
+					// No Resets label
+					Label levelFirstTryComplete = new()
+					{
+						Text = string.Empty
+					};
+					if (GameData.Archipelago.HasLocationBeenChecked(noResetsLocation))
+					{
+						levelFirstTryComplete.Text = " (No Resets)";
+					}
+					GridContainer.AddChild(levelFirstTryComplete);
+				}
 			}
+			if (GameData.GameMode == GameMode.Archipelago)
+			{
+				GameData.Archipelago.CheckForGoal();
+			}
+			FilterLevels();
 		}
-		if(GameData.GameMode == GameMode.Archipelago)
+		catch(Exception error)
 		{
-			GameData.Archipelago.CheckForGoal();
+			GGLogger.LogException("Error occurred while loading level list", error);
 		}
-		FilterLevels();
 	}
 
 
 	private void OnLevelSelect(int levelIndex)
 	{
+		GGLogger.DebugLogToFile($"Level index {levelIndex} selected.");
 		GameData.Level.CurrentLevelIndex = levelIndex;
 		GameData.Level.RestartCount = 0;
 		GameData.Level.Reset();
-		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.GameplayScreen);
+        GGLogger.LogToFile("Loading gameplay screen.");
+        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.GameplayScreen);
 	}
 
 
@@ -232,8 +243,9 @@ public partial class LevelSelect : Node2D
 	private async Task ToTitleScreen()
 	{
 		if(GameData.GameMode == GameMode.QuickPlay)
-		{
-			GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
+        {
+            GGLogger.LogToFile("Loading title menu screen.");
+            GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
 			return;
 		}
 
@@ -243,6 +255,7 @@ public partial class LevelSelect : Node2D
 		DialogWindow2.YesButtonPressed += async () =>
 		{
 			await GameData.Archipelago.DisconnectFromServer();
+			GGLogger.LogToFile("Loading title menu screen.");
 			GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
 		};
 		DialogWindow2.NoButtonPressed += DialogWindow2.HideDialog;
