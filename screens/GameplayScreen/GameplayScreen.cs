@@ -71,7 +71,7 @@ public partial class GameplayScreen : Node
 		}
 		catch (Exception e)
 		{
-			FileLogger.LogException("Error readying Gameplay screen", e);
+			GalaxyGauntlet.Common.GGLogger.LogException("Error readying Gameplay screen", e);
 		}
 	}
 

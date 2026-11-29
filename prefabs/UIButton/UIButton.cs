@@ -55,7 +55,7 @@ public partial class UIButton : Control
 		}
 		catch(Exception e)
 		{
-			FileLogger.LogException("Error readying UI Button", e);
+			GalaxyGauntlet.Common.GGLogger.LogException("Error readying UI Button", e);
 		}
 	}
 

@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateRulesClass()
         {
-            FileLogger.QuietLogMessage("Creating rules.py...");
+            GGLogger.LogToFile("Creating rules.py...");
             string firstLevelName = $"Map 1 - {LevelNames[0]}";
             List<string> fileLines = [
                 "from __future__ import annotations",
@@ -44,7 +44,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             ];
 
             WriteFileContents("rules.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }

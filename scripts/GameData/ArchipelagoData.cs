@@ -190,6 +190,7 @@ namespace GalaxyGauntlet.scripts
         /// </summary>
         private void Reset()
 		{
+			GGLogger.DebugLogToFile("Resetting Archipelago data.");
 			Session = null;
 			GameName = string.Empty;
 			Server = string.Empty;
@@ -221,6 +222,7 @@ namespace GalaxyGauntlet.scripts
 		{
 			try
 			{
+				GGLogger.DebugLogToFile("Connecting to Archipelago server...");
 				Reset();
 				BuildSession(server, port);
 				ConnectToServer(gameName, slotName, password);
@@ -241,12 +243,12 @@ namespace GalaxyGauntlet.scripts
 				EnableCruelTimeItems = (cruelTimeItems == 1);
 				ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
                 await ScoutAPLocations();
-				FileLogger.QuietLogMessage("Successfully connected to Archipelago server");
 				InitialProcessingComplete = true;
+                GGLogger.LogToFile("Successfully connected to Archipelago server");
 			}
 			catch (Exception e)
 			{
-				FileLogger.LogException("Error attempting to connect to Archipelago server", e);
+                GGLogger.LogException("Error occurred while connecting to Archipelago server", e);
 				Session = null;
 				throw;
 			}
@@ -262,10 +264,11 @@ namespace GalaxyGauntlet.scripts
 			{
 				await Session.Socket.DisconnectAsync();
 				Reset();
+				GGLogger.LogToFile("Successfully disconnected from Archipelago server.");
 			}
 			catch (Exception e)
 			{
-				FileLogger.LogException("Error disconnecting from Archipelago server", e);
+                GGLogger.LogException("Error occurred while disconnecting from Archipelago server", e);
 			}
 		}
 
@@ -274,19 +277,19 @@ namespace GalaxyGauntlet.scripts
 
 		private void OnSocketOpened()
 		{
-			FileLogger.QuietLogMessage("Socket opened");
+            GGLogger.LogToFile("Socket opened");
 		}
 
 
 		private void OnSocketClosed(string reason)
 		{
-			FileLogger.QuietLogMessage($"Socket closed with reason {reason}");
+            GGLogger.LogToFile($"Socket closed with reason {reason}");
 		}
 
 
-		private void OnSocketError(Exception e, string message)
+		private void OnSocketError(Exception error, string message)
 		{
-			FileLogger.LogException($"Socket error occurred: {message}", e);
+            GGLogger.LogException($"Socket error occurred: {message}", error);
 		}
 
 		#endregion
@@ -296,17 +299,23 @@ namespace GalaxyGauntlet.scripts
 
 		private void BuildSession(string server, int port)
 		{
+			GGLogger.DebugLogToFile($"Creating Archipelago session to {server}:{port}...");
 			Session = ArchipelagoSessionFactory.CreateSession(server, port);
 			Session.Socket.SocketOpened += OnSocketOpened;
 			Session.Socket.SocketClosed += OnSocketClosed;
 			Session.Socket.ErrorReceived += OnSocketError;
 			Session.Locations.CheckedLocationsUpdated += OnLocationChecked;
 			Session.Items.ItemReceived += OnItemAddedToQueue;
+			GGLogger.LogToFile("Successfully created Archipelago session.");
 		}
 
 
 		private void ConnectToServer(string gameName, string slotName, string password)
 		{
+			GGLogger.DebugLogToFile("Connecting to Archipelago server...");
+			GGLogger.DebugLogToFile($"Game name: {gameName}");
+			GGLogger.DebugLogToFile($"Slot name: {slotName}");
+			GGLogger.DebugLogToFile($"Password: {new string('*', password?.Length ?? 0)}");
 			var loginResult = Session.TryConnectAndLogin(gameName, slotName, ItemsHandlingFlags.AllItems, password: password, tags: ["AP"]);
 			if (false == loginResult.Successful)
 			{
@@ -315,7 +324,7 @@ namespace GalaxyGauntlet.scripts
 				if (loginFailure.Errors.Length > 0)
 				{
 					exceptionMessage += $"\r\n{loginFailure.Errors.Join("\r\n")}";
-					FileLogger.LogException("Error connecting to Archipelago server", new(exceptionMessage));
+                    GGLogger.LogException("Error occurred while connecting to Archipelago server", new(exceptionMessage));
 
 					throw new(loginFailure.Errors[0]);
 				}
@@ -324,11 +333,13 @@ namespace GalaxyGauntlet.scripts
 			}
 
 			SlotData = ((LoginSuccessful)loginResult).SlotData;
+			GGLogger.LogToFile("Successfully connected to Archipelago server.");
 		}
 
 
 		private async Task LoadGameSaveFromSlotData()
 		{
+			GGLogger.DebugLogToFile("Loading Archipelago save from server slot data...");
 			SaveSlot apSaveSlot = new(GGConstants.SaveSlotNames.Archipelago);
 			var saveData = Session.DataStorage[GGConstants.Archipelago.SlotDataKeys.SaveData];
 			string saveDataJson = $"{await saveData.GetAsync()}";
@@ -337,6 +348,7 @@ namespace GalaxyGauntlet.scripts
 				apSaveSlot = JsonSerializer.Deserialize<SaveSlot>(saveDataJson);
 			}
 			SaveData.SaveData.WriteSaveSlot(apSaveSlot);
+			GGLogger.LogToFile("Successfully loaded Archipelago save data.");
 		}
 
 
@@ -355,13 +367,15 @@ namespace GalaxyGauntlet.scripts
 		{
 			try
 			{
+				GGLogger.DebugLogToFile("Loading player sprite from Archipelago settings...");
 				PlayerSpriteIndex = (long)SlotData[GGConstants.Archipelago.SlotDataKeys.PlayerSprite];
 			}
-			catch (Exception e)
+			catch (Exception error)
 			{
-				GD.Print(e.Message);
+				GGLogger.LogException("Error occurred while determining player sprite", error);
 				PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Player;
 			}
+			GGLogger.DebugLogToFile($"Player sprite index set to {PlayerSpriteIndex}");
 		}
 
 
@@ -401,12 +415,14 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public T GetSlotDataKeyOrDefault<T>(string key, T defaultValue)
 		{
+			GGLogger.DebugLogToFile($"Getting slot data key \"{key}\"...");
 			object value = SlotData.GetValueOrDefault(key);
 			if(value is null)
 			{
-				FileLogger.QuietLogMessage($"Key \"{key}\" not found in Archipelago slot data.");
+                GGLogger.LogToFile($"Key \"{key}\" not found in Archipelago slot data. Returning default {defaultValue}");
 				return defaultValue;
 			}
+			GGLogger.DebugLogToFile($"Returning slot data value {value}");
 			return (T)value;
 		}
 
@@ -449,6 +465,7 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public void ReleaseGame()
 		{
+			GGLogger.LogToAll("Releasing Archipelago game.");
 			Session.SetGoalAchieved();
 		}
 
@@ -482,14 +499,16 @@ namespace GalaxyGauntlet.scripts
 
 		public void SendLocationCheck(string locationName)
 		{
+			GGLogger.DebugLogToFile($"Sending location \"{locationName}\" to Archipelago server...");
 			long locationId = GetLocationIdByName(locationName);
 			if (locationId == -1)
 			{
-				FileLogger.QuietLogMessage($"Location \"{locationName}\" not recognized");
+                GGLogger.LogToFile($"Location \"{locationName}\" not recognized by server.");
 				return;
 			}
 
 			Session.Locations.CompleteLocationChecks(locationId);
+			GGLogger.DebugLogToFile("Successfully sent location to Archipelago server.");
 		}
 
 		private void OnLocationChecked(ReadOnlyCollection<long> newLocations)
@@ -609,16 +628,16 @@ namespace GalaxyGauntlet.scripts
 		{
 			try
 			{
-				FileLogger.QuietLogMessage("Processing player death through death link system...");
+                GGLogger.LogToFile("Processing player death through death link system...");
 				if(DeathLinkSendProbability == 0)
 				{
-					FileLogger.QuietLogMessage("death_link_send_probability is set to 0, no action done.");
+                    GGLogger.LogToFile("death_link_send_probability is set to 0, no action done.");
 					return;
 				}
 
 				if (IsProcessingDeathLink)
 				{
-					FileLogger.QuietLogMessage("Current death was caused by an incoming death link message, no action done.");
+                    GGLogger.LogToFile("Current death was caused by an incoming death link message, no action done.");
 					return;
 				}
 
@@ -626,42 +645,50 @@ namespace GalaxyGauntlet.scripts
 				double randomValue = 100 * rng.Randf();
 				if(randomValue > DeathLinkSendProbability)
                 {
-                    FileLogger.QuietLogMessage($"Outgoing message not sent. Generated value {randomValue} is greater than the set probability {DeathLinkSendProbability}.");
+                    GGLogger.LogToFile($"Outgoing message not sent. Generated value {randomValue} is greater than the set probability {DeathLinkSendProbability}.");
                     return;
 				}
 
-                FileLogger.QuietLogMessage($"Sending death link message. Generated value {randomValue} is within the set probability {DeathLinkSendProbability}.");
+                GGLogger.LogToFile($"Sending death link message. Generated value {randomValue} is within the set probability {DeathLinkSendProbability}.");
                 DeathLinkData deathLinkData = new(SlotName);
 				DeathLinkService.SendDeathLink(deathLinkData);
 			}
-			catch (Exception e)
+			catch (Exception error)
 			{
-				FileLogger.LogException("Error sending death link message to server", e);
+                GGLogger.LogException("Error occurred while sending death link message to server", error);
 			}
 		}
 
 
 		private void OnDeathLinkReceived(DeathLinkData deathLink)
 		{
-			FileLogger.QuietLogMessage($"Death Link message received from {deathLink.Source}");
-			if(DeathLinkReceiveProbability == 0)
+			try
 			{
-				FileLogger.QuietLogMessage("death_link_receive_probability is set to 0, no action done.");
-				return;
-			}
+				GGLogger.DebugLogToFile("Processing incoming death link message...");
+				GGLogger.LogToFile($"Death Link message received from {deathLink.Source}");
+				if(DeathLinkReceiveProbability == 0)
+				{
+					GGLogger.LogToFile("death_link_receive_probability is set to 0, no action done.");
+					return;
+				}
 
-            RandomNumberGenerator rng = new();
-            double randomValue = 100 * rng.Randf();
-			if(randomValue > DeathLinkReceiveProbability)
+				RandomNumberGenerator rng = new();
+				double randomValue = 100 * rng.Randf();
+				if(randomValue > DeathLinkReceiveProbability)
+				{
+					GGLogger.LogToFile($"Ignoring death link message. Generated value {randomValue} is greater than the set probability {DeathLinkReceiveProbability}.");
+					return;
+				}
+
+				GGLogger.LogToFile($"Processing death link message. Generated value {randomValue} is within the set probability {DeathLinkReceiveProbability}.");
+				IsProcessingDeathLink = true;
+				string deathMessage = $"Ooops! {deathLink.Source} has died!";
+				OnDeathMessage.Invoke(deathMessage);
+			}
+			catch(Exception error)
 			{
-				FileLogger.QuietLogMessage($"Ignoring death link message. Generated value {randomValue} is greater than the set probability {DeathLinkReceiveProbability}.");
-				return;
+				GGLogger.LogException("Error occurred while processing death link message", error);
 			}
-
-			FileLogger.QuietLogMessage($"Processing death link message. Generated value {randomValue} is within the set probability {DeathLinkReceiveProbability}.");
-			IsProcessingDeathLink = true;
-			string deathMessage = $"Ooops! {deathLink.Source} has died!";
-			OnDeathMessage.Invoke(deathMessage);
 		}
 
 

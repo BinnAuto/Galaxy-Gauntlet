@@ -10,6 +10,7 @@ namespace GalaxyGauntlet.scripts.SaveData
 
         public void CreateSaveSlot(string slotName)
         {
+            GGLogger.LogToFile($"Creating save slot \"{slotName}\".");
             int slotIndex = FindSlotIndex(slotName);
             if(slotIndex == -1)
             {
@@ -17,6 +18,7 @@ namespace GalaxyGauntlet.scripts.SaveData
             }
             else
             {
+                GGLogger.DebugLogToFile("Save slot already exists.");
                 SaveSlots[slotIndex] = new(slotName);
             }
             SaveData.Save();
@@ -37,7 +39,7 @@ namespace GalaxyGauntlet.scripts.SaveData
 
         public void WriteSlotData(SaveSlot saveSlot)
         {
-            FileLogger.QuietLogMessage("Writing slot data...");
+            GGLogger.LogToFile("Writing slot data...");
             int slotIndex = FindSlotIndex(saveSlot.SlotName);
             if (slotIndex == -1)
             {

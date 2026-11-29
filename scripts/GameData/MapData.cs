@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -48,6 +47,7 @@ namespace GalaxyGauntlet.scripts
 
 		public void Reset()
 		{
+			GGLogger.DebugLogToFile("Resetting Map data.");
 			TimeLimit = -1;
 			Rerender = false;
 			Dimensions = -Vector2I.One;
@@ -70,12 +70,14 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public void PopulateFromFileBytes2()
 		{
+			GGLogger.LogToFile("Loading map from file bytes");
 			if(FileBytes.Length == 0)
 			{
-				FileLogger.QuietLogMessage("No map data to process");
+                GGLogger.LogToFile("No map data to process");
 				return;
 			}
 
+			GGLogger.DebugLogToFile($"Processing {FileBytes.Length} map bytes.");
 			int x = 0;
 			int y = 0;
 			for(int i = 0; i < FileBytes.Length; i++)
@@ -327,7 +329,7 @@ namespace GalaxyGauntlet.scripts
 		}
 
 
-		#region Map Tile Management
+		#region Map Management
 
 
 		#region Lynx Creatures
@@ -346,7 +348,7 @@ namespace GalaxyGauntlet.scripts
 
 		public void AddLynxCreatureToProcess(MapLynxCreature2 creature)
 		{
-			LynxCreaturesToProcess.Add(creature);
+            LynxCreaturesToProcess.Add(creature);
 		}
 
 
@@ -414,14 +416,14 @@ namespace GalaxyGauntlet.scripts
 			var mapTile = GetTile2(sourceCoordinate);
 			if(mapTile is not CloneMachineTile2 cloneMachine)
 			{
-				FileLogger.QuietLogMessage($"Huh? The tile at {sourceCoordinate} is not a cloning machine! ({mapTile.MapObjectName})");
+                GGLogger.LogToFile($"Huh? The tile at {sourceCoordinate} is not a cloning machine! ({mapTile.MapObjectName})");
 				return false;
 			}
 
 			var creature = GetLynxCreature(sourceCoordinate);
 			if(creature is null)
 			{
-				FileLogger.QuietLogMessage($"Whoops! There is no creature in the cloning machine at {sourceCoordinate}!");
+                GGLogger.LogToFile($"Whoops! There is no creature in the cloning machine at {sourceCoordinate}!");
 				return false;
 			}
 
@@ -449,8 +451,10 @@ namespace GalaxyGauntlet.scripts
 		public void AddCreatureAtRandom(MapLynxCreature2 creature)
 		{
 			int attempts = 0;
-			RandomNumberGenerator rng = new();
-			while(attempts < GameData.Map.Dimensions.X * GameData.Map.Dimensions.Y)
+			int maxAttempts = GameData.Map.Dimensions.X * GameData.Map.Dimensions.Y;
+            RandomNumberGenerator rng = new();
+			GGLogger.DebugLogToFile($"Adding {creature.MapObjectName} to a random map coordinate.");
+			while(attempts < maxAttempts)
 			{
 				attempts++;
 				Vector2I mapCoordinate = new(
@@ -480,19 +484,23 @@ namespace GalaxyGauntlet.scripts
 				}
 
 				creature.Coordinate = mapCoordinate;
+				GGLogger.DebugLogToFile($"Adding creature {creature.MapObjectName} to {mapCoordinate}.");
 				AddLynxCreatureToProcess(creature);
 				LynxCreatures2[mapCoordinate.X, mapCoordinate.Y] = creature;
 				AddMapObject(creature);
-				break;
+				return;
 			}
+			GGLogger.LogToFile($"Failed to add {creature.MapObjectName} after {maxAttempts} attempts.");
 		}
 
 
 		public void AddCreatureAtRandom(MapCreature2 creature)
 		{
 			int attempts = 0;
-			RandomNumberGenerator rng = new();
-			while (attempts < GameData.Map.Dimensions.X * GameData.Map.Dimensions.Y)
+            int maxAttempts = GameData.Map.Dimensions.X * GameData.Map.Dimensions.Y;
+            RandomNumberGenerator rng = new();
+            GGLogger.DebugLogToFile($"Adding {creature.MapObjectName} to a random map coordinate.");
+            while (attempts < maxAttempts)
 			{
 				attempts++;
 				Vector2I mapCoordinate = new(
@@ -525,9 +533,11 @@ namespace GalaxyGauntlet.scripts
 				AddCreatureToProcess(creature);
 				Creatures2[mapCoordinate.X, mapCoordinate.Y] = creature;
 				AddMapObject(creature);
-				break;
-			}
-		}
+                GGLogger.DebugLogToFile($"Adding creature {creature.MapObjectName} to {mapCoordinate}.");
+                return;
+            }
+            GGLogger.LogToFile($"Failed to add {creature.MapObjectName} after {maxAttempts} attempts.");
+        }
 
 		#endregion
 

@@ -10,6 +10,8 @@ public partial class SettingsMenu : Node
 
 	private UISlider WindowSize;
 
+	private CheckButton DebugLogging;
+
 	private UIButton CancelButton;
 
 	private UIButton SaveButton;
@@ -44,7 +46,10 @@ public partial class SettingsMenu : Node
 		WindowSize = (UISlider)GetNode(nameof(WindowSize));
 		WindowSize.Value = GameData.WindowMagnifier;
 
-		CancelButton = (UIButton)GetNode(nameof(CancelButton));
+		DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
+		DebugLogging.ButtonPressed = GGLogger.DebugMode;
+
+        CancelButton = (UIButton)GetNode(nameof(CancelButton));
 		CancelButton.Pressed += OnCancelPressed;
 
 		SaveButton = (UIButton)GetNode(nameof(SaveButton));
@@ -99,6 +104,10 @@ public partial class SettingsMenu : Node
 		GameData.MasterVolume = MasterVolume.Value;
 		GameData.MusicVolume = MusicVolume.Value;
 		GameData.WindowMagnifier = WindowSize.Value;
+		if(DebugLogging.ButtonPressed)
+		{
+			GGLogger.SetDebugMode();
+		}
 		GameData.SaveSettings();
 		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
 	}

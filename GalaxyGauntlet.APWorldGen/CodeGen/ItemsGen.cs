@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateItemClass()
         {
-            FileLogger.QuietLogMessage("Creating items.py...");
+            GGLogger.LogToFile("Creating items.py...");
             List<string> fileLines = [
                 "from __future__ import annotations",
                 "from .game_data import game_data, level_names, game_items",
@@ -120,7 +120,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             ];
 
             WriteFileContents("items.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }

@@ -2,7 +2,6 @@ global using Godot;
 global using GalaxyGauntlet.Common;
 global using System.IO;
 using GalaxyGauntlet.scripts;
-using System.Runtime.CompilerServices;
 
 public static class Global
 {
@@ -49,7 +48,7 @@ public static class Global
 
     public static void OnAssertionFailed(string message)
     {
-        GD.Print($"[ASSERTION FAILED] - {message}");
+        GGLogger.LogToAll($"[ASSERTION FAILED] - {message}");
     }
 
     #endregion

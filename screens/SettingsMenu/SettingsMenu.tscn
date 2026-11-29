@@ -63,3 +63,12 @@ SourceFolder = "./custom/music/menu"
 IncludeSharedFiles = false
 
 [node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("8_2e3er")]
+
+[node name="DebugLogging" type="CheckButton" parent="." unique_id=1282784261]
+offset_left = 18.0
+offset_top = 306.0
+offset_right = 251.0
+offset_bottom = 349.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "Debug Logging"

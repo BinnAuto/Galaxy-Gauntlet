@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateRegionsClass()
         {
-            FileLogger.QuietLogMessage("Creating regions.py...");
+            GGLogger.LogToFile("Creating regions.py...");
             List<string> fileLines = [
                 "from __future__ import annotations",
                 "from typing import TYPE_CHECKING",
@@ -35,7 +35,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             ];
 
             WriteFileContents("regions.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }

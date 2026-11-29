@@ -18,23 +18,24 @@ namespace GalaxyGauntlet.scripts
                 _currentIndex = 0;
                 _fileBytes = File.ReadAllBytes(filePath);
                 bool doContinue = true;
+                string result = Path.GetFileNameWithoutExtension(filePath);
                 while(doContinue)
                 {
                     string sectionHeader = GetSectionHeader();
                     if(sectionHeader == "TITL")
                     {
-                        return GetMapTitle();
+                        result = GetMapTitle();
+                        break;
                     }
 
                     int length = GetSectionLength();
                     _currentIndex += length;
                 }
-
-                return Path.GetFileNameWithoutExtension(filePath);
+                return result;
             }
             catch(Exception e)
             {
-                FileLogger.LogException($"Error getting level name from {filePath}", e);
+                GGLogger.LogException($"Error occurred while getting level name from {filePath}", e);
                 return string.Empty;
             }
         }
@@ -44,7 +45,7 @@ namespace GalaxyGauntlet.scripts
         {
             try
             {
-                FileLogger.QuietLogMessage($"Loading level file {filePath}");
+                GGLogger.LogToFile($"Loading level file {filePath}");
                 InitializeValues();
                 _fileBytes = File.ReadAllBytes(filePath);
                 bool doContinue = true;
@@ -52,6 +53,7 @@ namespace GalaxyGauntlet.scripts
                 {
                     int length = 0;
                     string sectionHeader = GetSectionHeader();
+                    GGLogger.DebugLogToFile($"Section header {sectionHeader} found.");
                     switch (sectionHeader)
                     {
                         // Ignore following strings
@@ -64,13 +66,13 @@ namespace GalaxyGauntlet.scripts
                         case "PRPL": // Packed Replay
                         case "VERS": // Editor version
                             // Ignore
+                            GGLogger.DebugLogToFile($"Ignoring header.");
                             length = GetSectionLength();
                             _currentIndex += length;
                             break;
 
                         case "TITL":
                             GameData.Level.Name = GetMapTitle();
-                            FileLogger.QuietLogMessage($"Level name: {GameData.Level.Name}");
                             break;
 
                         case "CLUE":
@@ -94,7 +96,7 @@ namespace GalaxyGauntlet.scripts
                             break;
 
                         default:
-                            FileLogger.QuietLogMessage($"Unrecognized file header {sectionHeader}");
+                            GGLogger.LogToFile($"Unrecognized file header {sectionHeader}");
                             doContinue = false;
                             break;
                     }
@@ -102,7 +104,7 @@ namespace GalaxyGauntlet.scripts
             }
             catch (Exception e)
             {
-                FileLogger.LogException($"Error processing file at byte {_currentIndex + 1}", e);
+                GGLogger.LogException($"Error processing file at byte {_currentIndex + 1}", e);
             }
         }
 
@@ -151,19 +153,27 @@ namespace GalaxyGauntlet.scripts
             {
                 hint = hint.Replace("\r\n", " ");
             }
+            GGLogger.DebugLogToFile($"Level hint: {hint}");
             GameData.Level.Hint = hint;
         }
 
 
         private static void LoadOptions()
         {
-            FileLogger.QuietLogMessage("Processing level OPTN segment...");
-            int optionLength = GetSectionLength();
-            byte[] optionBytes = GetNextBytes(optionLength);
-            byte[] timeBytes = optionBytes.SkipAndTake(0, 2);
-            GameData.Map.TimeLimit = ConvertToInt(timeBytes);
-            FileLogger.QuietLogMessage($"Level timer: {GameData.Map.TimeLimit}");
-            FileLogger.QuietLogMessage("OPTN segment processed");
+            try
+            {
+                GGLogger.DebugLogToFile("Processing level OPTN segment...");
+                int optionLength = GetSectionLength();
+                byte[] optionBytes = GetNextBytes(optionLength);
+                byte[] timeBytes = optionBytes.SkipAndTake(0, 2);
+                GameData.Map.TimeLimit = ConvertToInt(timeBytes);
+                GGLogger.LogToFile($"Level timer: {GameData.Map.TimeLimit}");
+                GGLogger.DebugLogToFile("Successfully processed map OPTN segment.");
+            }
+            catch(Exception error)
+            {
+                GGLogger.LogException("Error occurred while processing map OPTN segment", error);
+            }
         }
 
         #endregion
@@ -186,8 +196,13 @@ namespace GalaxyGauntlet.scripts
 
         private static void DebugPrintArray(byte[] input)
         {
+            if(false == GGLogger.DebugMode)
+            {
+                return;
+            }
+
             string print = input.Select(e => $"{e:x2}").ToArray().Join(", ");
-            GD.Print(print);
+            GGLogger.DebugLogToFile(print);
         }
 
 

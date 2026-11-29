@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateLevelData()
         {
-            FileLogger.QuietLogMessage("Creating game_data.py...");
+            GGLogger.LogToFile("Creating game_data.py...");
             List<string> levelData = [
                 "game_data = \\"
             ];
@@ -75,7 +75,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             fileLines.AddRange(requiredItems);
             fileLines.AddRange(chipItems);
             WriteFileContents("game_data.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }

@@ -79,6 +79,7 @@ namespace GalaxyGauntlet.scripts
 
         public void Reset()
 		{
+			GGLogger.DebugLogToFile("Resetting Level data.");
 			PlayerAlive = true;
 			DeathMessage = string.Empty;
 			Name = string.Empty;
@@ -100,6 +101,7 @@ namespace GalaxyGauntlet.scripts
 
 		public bool OnNextLevel()
 		{
+			GGLogger.DebugLogToFile("Advancing to next level...");
 			var autosave = SaveData.SaveData.GetSaveSlot(GGConstants.SaveSlotNames.Autosave);
 			RestartCount = 0;
 			CurrentLevelIndex++;
@@ -107,7 +109,7 @@ namespace GalaxyGauntlet.scripts
 			SaveData.SaveData.WriteSaveSlot(autosave);
 			if(CurrentLevelIndex > autosave.LevelCount)
 			{
-				// All levels have been beaten
+				GGLogger.LogToAll("All levels have been beaten.");
 				return true;
 			}
 

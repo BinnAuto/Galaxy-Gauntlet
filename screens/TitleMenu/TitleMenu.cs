@@ -27,6 +27,8 @@ public partial class TitleMenu : Node
 
 	private Label Version;
 
+	private readonly Vector2I DefaultScreenSize = new(1152, 648);
+
 
 	#region Godot Overrides
 
@@ -34,8 +36,10 @@ public partial class TitleMenu : Node
 	{
 		try
 		{
+			GGLogger.DebugLogToFile($"Readying {nameof(TitleMenu)} scene...");
+			GGLogger.Initialize();
 			BuildLocalDirectories();
-			GameData.Initialize(new(1152, 648));
+			GameData.Initialize(DefaultScreenSize);
 			SetWindowSize();
 
 			NewGameButton = (UIButton)GetNode(nameof(NewGameButton));
@@ -70,20 +74,20 @@ public partial class TitleMenu : Node
 
 			SaveData.Load();
 			ContinueButton.Visible = SaveData.SaveSlotExists(GGConstants.SaveSlotNames.Autosave);
-			FileLogger.QuietLogMessage("Title screen _Ready complete");
+            GGLogger.DebugLogToFile($"Successfully readied {nameof(TitleMenu)} scene.");
 		}
-		catch (Exception e)
+		catch (Exception error)
 		{
-			GD.Print(e.Message);
-			GD.Print(e.StackTrace);
-			FileLogger.LogException("Error readying Title Menu screen", e);
+			GGLogger.LogException("Error occurred while readying Title Menu screen", error);
 		}
 	}
 
 	#endregion
 
+
 	private static void BuildLocalDirectories()
 	{
+		GGLogger.DebugLogToFile("Building local directories...");
 		Directory.CreateDirectory("./levels");
 		Directory.CreateDirectory("./logs");
 		Directory.CreateDirectory("./custom");
@@ -91,6 +95,7 @@ public partial class TitleMenu : Node
 		Directory.CreateDirectory("./custom/music/menu");
 		Directory.CreateDirectory("./custom/music/level_select");
 		Directory.CreateDirectory("./custom/music/game");
+		GGLogger.DebugLogToFile("Successfully created local directories.");
 	}
 
 
@@ -98,6 +103,7 @@ public partial class TitleMenu : Node
 	{
 		var initialWindowResolution = GameData.InitialWindowResolution;
 		var newWindowResolution = (int)GameData.WindowMagnifier * initialWindowResolution.Value;
+		GGLogger.DebugLogToFile($"Setting screen size to {newWindowResolution}");
 		DisplayServer.WindowSetSize(newWindowResolution);
 	}
 
@@ -106,8 +112,10 @@ public partial class TitleMenu : Node
 
 	private void OnNewGame()
 	{
+		GGLogger.DebugLogToFile("Starting New Game");
 		if(false == SaveData.SaveSlotExists(GGConstants.SaveSlotNames.Autosave))
 		{
+			GGLogger.DebugLogToFile($"Creating {GGConstants.SaveSlotNames.Autosave} save slot");
 			SaveSlot autosave = new(GGConstants.SaveSlotNames.Autosave);
 			string levelHash = GetLevelSetHash();
 			autosave.LevelHash = levelHash;
@@ -182,7 +190,7 @@ public partial class TitleMenu : Node
 		Archipelago.Visible = false;
 		GameData.GameMode = GameMode.Archipelago;
 		string apLevelHash = GameData.Archipelago.GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.LevelHash, string.Empty);
-		FileLogger.QuietLogMessage($"APWorld level hash: {apLevelHash}");
+        GalaxyGauntlet.Common.GGLogger.LogToFile($"APWorld level hash: {apLevelHash}");
 		if(string.IsNullOrEmpty(apLevelHash))
 		{
 			DialogWindow2.ClearAllButtonEvents();
@@ -200,7 +208,7 @@ public partial class TitleMenu : Node
 			return;
 		}
 		string localLevelHash = GetLevelSetHash();
-		FileLogger.QuietLogMessage($"Local level hash: {localLevelHash}");
+        GalaxyGauntlet.Common.GGLogger.LogToFile($"Local level hash: {localLevelHash}");
 		if (localLevelHash != apLevelHash)
 		{
 			DialogWindow2.ClearAllButtonEvents();

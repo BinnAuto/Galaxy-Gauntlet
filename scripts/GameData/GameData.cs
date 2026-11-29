@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Text;
 
 namespace GalaxyGauntlet.scripts
 {	
@@ -18,7 +19,8 @@ namespace GalaxyGauntlet.scripts
         
 		public static void Initialize(Vector2I windowSize)
 		{
-			InitialWindowResolution = windowSize; 
+			GGLogger.DebugLogToFile($"Initializing {nameof(GameData)}...");
+			InitialWindowResolution = windowSize;
 			Archipelago = new();
 			Archipelago.OnDeathMessage += OnSetDeathMessage;
 			Archipelago.OnItemReceived += OnArchipelagoItemReceived;
@@ -26,6 +28,7 @@ namespace GalaxyGauntlet.scripts
 			Level = new();
 			LoadSettings();
 			LoadSpriteFrames();
+			GGLogger.LogToAll("Successfully initialized GameData.");
 		}
 
 
@@ -46,8 +49,10 @@ namespace GalaxyGauntlet.scripts
 
 		public static Vector2I? InitialWindowResolution;
 
+
 		public static void LoadSettings()
 		{
+			GGLogger.DebugLogToFile("Loading global settings...");
 			var loadResult = ConfigFile.Load(GameConfigFilePath);
 			if (loadResult == Error.Ok)
 			{
@@ -61,23 +66,42 @@ namespace GalaxyGauntlet.scripts
 				WindowMagnifier = (int)ConfigFile.GetValue(GameDataConfigSection, GGConstants.Settings.WindowMagnifier, 1);
 			}
 			SaveSettings();
+			GGLogger.DebugLogToFile("Successfully loaded global settings.");
 		}
 
 
 		public static void SaveSettings()
 		{
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoGameName, Archipelago.GameName);
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoServer, Archipelago.Server);
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoPort, Archipelago.Port.ToString());
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoSlotName, Archipelago.SlotName);
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoPassword, Archipelago.Password);
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.MasterVolume, MasterVolume);
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.MusicVolume, MusicVolume);
-			ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.WindowMagnifier, WindowMagnifier);
-			ConfigFile.Save(GameConfigFilePath);
+			try
+			{
+				GGLogger.DebugLogToFile("Saving global settings...");
+				GGLogger.DebugLogToFile($"Archipelago Game Name: {Archipelago.GameName}");
+				GGLogger.DebugLogToFile($"Archipelago Server Name: {Archipelago.Server}");
+				GGLogger.DebugLogToFile($"Archipelago Port: {Archipelago.Port}");
+				GGLogger.DebugLogToFile($"Archipelago Slot Name: {Archipelago.SlotName}");
+				GGLogger.DebugLogToFile($"Archipelago Password: { new string('*', Archipelago.Password?.Length ?? 0)}");
+				GGLogger.DebugLogToFile($"Master Volume: {MasterVolume}");
+				GGLogger.DebugLogToFile($"Music Volume: {MusicVolume}");
+				GGLogger.DebugLogToFile($"Window Magnifier: {WindowMagnifier}");
 
-			Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, MasterVolume);
-			Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoGameName, Archipelago.GameName);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoServer, Archipelago.Server);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoPort, Archipelago.Port.ToString());
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoSlotName, Archipelago.SlotName);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoPassword, Archipelago.Password);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.MasterVolume, MasterVolume);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.MusicVolume, MusicVolume);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.WindowMagnifier, WindowMagnifier);
+				ConfigFile.Save(GameConfigFilePath);
+
+				Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, MasterVolume);
+				Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume);
+				GGLogger.DebugLogToFile("Successfully saved global settings.");
+			}
+			catch(Exception error)
+			{
+				GGLogger.LogException("Error occurred while saving global settings", error);
+			}
 		}
 
         #endregion
@@ -87,154 +111,185 @@ namespace GalaxyGauntlet.scripts
 
         private static void LoadSpriteFrames()
         {
-            SpriteFrames spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
-            string customSpritePath = "./custom/images/sprites.png";
-            if (File.Exists(customSpritePath))
-            {
-                try
-                {
-					Vector2I minDimensions = new(512, 1024);
-                    var image = Image.LoadFromFile(customSpritePath);
-                    TileTransparentColor = image.GetPixel(0, 0); // TODO: Use shader to convert nontransparent color to transparent.
-					if(image.GetWidth() < minDimensions.X
-						|| image.GetHeight() < minDimensions.Y)
-					{
-						throw new($"The custom sprite sheet is too small. It must be at least {minDimensions.X} pixels wide and {minDimensions.Y} pixels high");
-					}
-
-                    var spriteSheet = ImageTexture.CreateFromImage(image);					
-                    spriteFrames = new();
-
-                    #region Build default tile animation frames
-
-                    if (false == spriteFrames.HasAnimation("default"))
-					{
-						spriteFrames.AddAnimation("default");
-					}
-                    spriteFrames.SetAnimationSpeed("default", 0);
-                    spriteFrames.SetAnimationLoop("default", false);
-                    for (int y = 0; y < 32; y++)
-                    {
-                        for (int x = 0; x < 16; x++)
-                        {
-                            AtlasTexture atlas = new()
-                            {
-                                Atlas = spriteSheet,
-                                Region = new(32 * x, 32 * y, 32, 32)
-                            };
-                            spriteFrames.AddFrame("default", atlas);
-                        }
-                    }
-
-					#endregion
-
-					#region Build Thin Wall animation frames
-
-					if(false == spriteFrames.HasAnimation("thin_wall"))
-					{
-						spriteFrames.AddAnimation("thin_wall");
-                    }
-                    spriteFrames.SetAnimationSpeed("thin_wall", 0);
-                    spriteFrames.SetAnimationLoop("thin_wall", false);
-					Vector2I[] wallCoordinates = [
-						new(32, 320),
-						new(48, 320),
-						new(80, 320),
-						new(80, 336),
-						new(32, 336),
-						new(48, 336),
-						new(64, 320),
-						new(64, 336)
-					];
-					foreach(var coordinate in wallCoordinates)
-                    {
-                        AtlasTexture atlas = new()
-                        {
-                            Atlas = spriteSheet,
-                            Region = new(coordinate.X, coordinate.Y, 16, 16)
-                        };
-                        spriteFrames.AddFrame("thin_wall", atlas);
-                    }
-
-					#endregion
-
-					#region Build Letter animation frames
-
-					if(false == spriteFrames.HasAnimation("letters"))
-					{
-						spriteFrames.AddAnimation("letters");
-                    }
-                    spriteFrames.SetAnimationSpeed("letters", 0);
-                    spriteFrames.SetAnimationLoop("letters", false);
-                    for (int y = 0; y < 32; y++)
-                    {
-                        for (int x = 0; x < 2; x++)
-                        {
-                            AtlasTexture atlas = new()
-                            {
-                                Atlas = spriteSheet,
-                                Region = new(16 * x, 16 * y, 16, 16)
-                            };
-                            spriteFrames.AddFrame("letters", atlas);
-                        }
-                    }
-
-                    #endregion
-                }
-                catch (Exception e)
-                {
-                    FileLogger.LogException("Failed to load custom sprite sheet", e);
-					TileTransparentColor = null;
-                    spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
-                }
-            }
-            SpriteFrames = spriteFrames;
-
-			SpriteFrames archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
-			string archipelagoSpritePath = "./custom/images/archipelago.png";
-			if(File.Exists(archipelagoSpritePath))
+			try
 			{
-				try
-                {
-                    Vector2I minDimensions = new(64, 64);
-                    var image = Image.LoadFromFile(archipelagoSpritePath);
-                    if (image.GetWidth() < minDimensions.X
-                        || image.GetHeight() < minDimensions.Y)
-                    {
-                        throw new($"The custom sprite sheet is too small. It must be at least {minDimensions.X} pixels wide and {minDimensions.Y} pixels high");
-                    }
+				GGLogger.DebugLogToFile("Loading sprite frames");
 
-                    var spriteSheet = ImageTexture.CreateFromImage(image);
-                    archipelagoFrames = new();
+				#region Loading Tile Sprites
 
-					if(false == archipelagoFrames.HasAnimation("default"))
+				SpriteFrames spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
+				string customSpritePath = "./custom/images/sprites.png";
+				if (File.Exists(customSpritePath))
+				{
+					try
 					{
-						archipelagoFrames.AddAnimation("default");
-					}
-					archipelagoFrames.SetAnimationSpeed("default", 0);
-					archipelagoFrames.SetAnimationLoop("default", false);
-					for(int y = 0; y < 2; y++)
-					{
-						for(int x = 0; x < 2; x++)
+						GGLogger.DebugLogToFile($"Custom tile sprite sheet found at {customSpritePath}.");
+						Vector2I minDimensions = new(512, 1024);
+						var image = Image.LoadFromFile(customSpritePath);
+						TileTransparentColor = image.GetPixel(0, 0); // TODO: Use shader to convert nontransparent color to transparent.
+						if(image.GetWidth() < minDimensions.X
+							|| image.GetHeight() < minDimensions.Y)
 						{
-                            AtlasTexture atlas = new()
-                            {
-                                Atlas = spriteSheet,
-                                Region = new(32 * x, 32 * y, 32, 32)
-                            };
-                            archipelagoFrames.AddFrame("default", atlas);
-                        }
+							throw new($"The custom sprite sheet is too small. It must be at least {minDimensions.X} pixels wide and {minDimensions.Y} pixels high.");
+						}
+
+						var spriteSheet = ImageTexture.CreateFromImage(image);					
+						spriteFrames = new();
+
+						#region Build default tile animation frames
+
+						GGLogger.DebugLogToFile("Building animation \"default\"...");
+						if (false == spriteFrames.HasAnimation("default"))
+						{
+							spriteFrames.AddAnimation("default");
+						}
+						spriteFrames.SetAnimationSpeed("default", 0);
+						spriteFrames.SetAnimationLoop("default", false);
+						for (int y = 0; y < 32; y++)
+						{
+							for (int x = 0; x < 16; x++)
+							{
+								AtlasTexture atlas = new()
+								{
+									Atlas = spriteSheet,
+									Region = new(32 * x, 32 * y, 32, 32)
+								};
+								spriteFrames.AddFrame("default", atlas);
+							}
+						}
+
+						#endregion
+
+						#region Build Thin Wall animation frames
+
+						GGLogger.DebugLogToFile("Building animation \"thin_wall\"...");
+						if(false == spriteFrames.HasAnimation("thin_wall"))
+						{
+							spriteFrames.AddAnimation("thin_wall");
+						}
+						spriteFrames.SetAnimationSpeed("thin_wall", 0);
+						spriteFrames.SetAnimationLoop("thin_wall", false);
+						Vector2I[] wallCoordinates = [
+							new(32, 320),
+							new(48, 320),
+							new(80, 320),
+							new(80, 336),
+							new(32, 336),
+							new(48, 336),
+							new(64, 320),
+							new(64, 336)
+						];
+						foreach(var coordinate in wallCoordinates)
+						{
+							AtlasTexture atlas = new()
+							{
+								Atlas = spriteSheet,
+								Region = new(coordinate.X, coordinate.Y, 16, 16)
+							};
+							spriteFrames.AddFrame("thin_wall", atlas);
+						}
+
+						#endregion
+
+						#region Build Letter animation frames
+
+						GGLogger.DebugLogToFile("Building animation \"letters\"...");
+						if(false == spriteFrames.HasAnimation("letters"))
+						{
+							spriteFrames.AddAnimation("letters");
+						}
+						spriteFrames.SetAnimationSpeed("letters", 0);
+						spriteFrames.SetAnimationLoop("letters", false);
+						for (int y = 0; y < 32; y++)
+						{
+							for (int x = 0; x < 2; x++)
+							{
+								AtlasTexture atlas = new()
+								{
+									Atlas = spriteSheet,
+									Region = new(16 * x, 16 * y, 16, 16)
+								};
+								spriteFrames.AddFrame("letters", atlas);
+							}
+						}
+
+						#endregion
+
+						GGLogger.LogToAll("Successfully loaded custom tile sprite sheet.");
 					}
-                }
-				catch(Exception e)
-                {
-                    FileLogger.LogException("Failed to load custom archipelago sprite sheet", e);
-                    TileTransparentColor = null;
-                    archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
-                }
-            }
-			ArchipelagoSpriteFrames = archipelagoFrames;
-        }
+					catch (Exception e)
+					{
+						GGLogger.LogException("Error occurred while loading custom tile sprite sheet", e);
+						TileTransparentColor = null;
+						GGLogger.DebugLogToFile("Falling back to default tile sprites");
+						spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
+					}
+				}
+				SpriteFrames = spriteFrames;
+
+				#endregion
+
+				#region Loading Archipelago Sprites
+
+				SpriteFrames archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
+				string archipelagoSpritePath = "./custom/images/archipelago.png";
+				if(File.Exists(archipelagoSpritePath))
+				{
+					try
+					{
+						GGLogger.DebugLogToFile($"Custom archipelago sprite sheet found at {archipelagoSpritePath}.");
+						Vector2I minDimensions = new(64, 64);
+						var image = Image.LoadFromFile(archipelagoSpritePath);
+						if (image.GetWidth() < minDimensions.X
+							|| image.GetHeight() < minDimensions.Y)
+						{
+							throw new($"The custom sprite sheet is too small. It must be at least {minDimensions.X} pixels wide and {minDimensions.Y} pixels high.");
+						}
+
+						var spriteSheet = ImageTexture.CreateFromImage(image);
+						archipelagoFrames = new();
+
+						GGLogger.DebugLogToFile("Building animation \"default\"");
+						if(false == archipelagoFrames.HasAnimation("default"))
+						{
+							archipelagoFrames.AddAnimation("default");
+						}
+						archipelagoFrames.SetAnimationSpeed("default", 0);
+						archipelagoFrames.SetAnimationLoop("default", false);
+						for(int y = 0; y < 2; y++)
+						{
+							for(int x = 0; x < 2; x++)
+							{
+								AtlasTexture atlas = new()
+								{
+									Atlas = spriteSheet,
+									Region = new(32 * x, 32 * y, 32, 32)
+								};
+								archipelagoFrames.AddFrame("default", atlas);
+							}
+						}
+
+						GGLogger.LogToAll("Successfully loaded custom archipelago sprite sheet.");
+					}
+					catch(Exception e)
+					{
+						GGLogger.LogException("Error occurred while loading custom Archipelago sprite sheet", e);
+						TileTransparentColor = null;
+						GGLogger.DebugLogToFile("Falling back to default archipelago sprites");
+						archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
+					}
+				}
+				ArchipelagoSpriteFrames = archipelagoFrames;
+
+				#endregion
+
+				GGLogger.DebugLogToFile("Successfully loaded sprite frames.");
+			}
+			catch(Exception error)
+			{
+				GGLogger.LogException("Error occurred while loading sprite frames", error);
+			}
+		}
 
 		#endregion
 
@@ -315,7 +370,7 @@ namespace GalaxyGauntlet.scripts
 				}
 				if(sourceCoordinate == new Vector2I(x, y))
 				{
-					FileLogger.QuietLogMessage("Fiddlesticks! This level has red buttons but no cloning machines!");
+                    Common.GGLogger.LogToFile("Fiddlesticks! This level has red buttons but no cloning machines!");
 					return;
 				}
 			}
@@ -351,7 +406,7 @@ namespace GalaxyGauntlet.scripts
                 }
                 if (sourceCoordinate == new Vector2I(x, y))
                 {
-                    FileLogger.QuietLogMessage("Rats! This level has brown buttons but no traps!");
+                    Common.GGLogger.LogToFile("Rats! This level has brown buttons but no traps!");
                     return;
                 }
             }
@@ -389,7 +444,7 @@ namespace GalaxyGauntlet.scripts
                 }
                 if (sourceCoordinate == new Vector2I(x, y))
                 {
-                    FileLogger.QuietLogMessage("Rats! This level has brown buttons but no traps!");
+                    Common.GGLogger.LogToFile("Rats! This level has brown buttons but no traps!");
                     return;
                 }
             }
@@ -402,17 +457,12 @@ namespace GalaxyGauntlet.scripts
 
 		public static void LoadCurrentLevel()
 		{
+			GGLogger.DebugLogToFile("Loading current level...");
 			Map.Reset();
 			Level.Reset();
 			string mapPath = Level.LevelSet[Level.CurrentLevelIndex];
 			LevelLoader.LoadLevel(mapPath);
 			Map.Rerender = true;
-		}
-
-
-		private static void OnSetDeathMessage(string message)
-		{
-			Level.DeathMessage = message;
 		}
 
 
@@ -446,6 +496,7 @@ namespace GalaxyGauntlet.scripts
 
 		public static void OnChipCollected(ChipItem2 chip)
 		{
+			GGLogger.DebugLogToFile($"Chip collected at {chip.Coordinate}.");
 			Level.ChipsCollected++;
 			if (GameMode is GameMode.Archipelago)
 			{
@@ -475,10 +526,16 @@ namespace GalaxyGauntlet.scripts
 		public static int PendingItemCount(int entityID)
 		{
 			return Archipelago.PendingItems.Count(e => e.EntityID == entityID);
-		}
+        }
 
 
-		private static void OnArchipelagoItemReceived(string itemName)
+        private static void OnSetDeathMessage(string message)
+        {
+            Level.DeathMessage = message;
+        }
+
+
+        private static void OnArchipelagoItemReceived(string itemName)
 		{
 			switch (itemName)
 			{

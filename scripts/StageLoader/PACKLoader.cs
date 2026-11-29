@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.scripts
     {
         public static void LoadPACKStage()
         {
-            FileLogger.QuietLogMessage("Processing level PACK segment...");
+            GGLogger.LogToFile("Processing level PACK segment...");
             int sectionLength = GetSectionLength();
             byte[] packBytes = _fileBytes.SkipAndTake(_currentIndex, sectionLength);
             int currentPackIndex = 0;
@@ -18,7 +18,7 @@ namespace GalaxyGauntlet.scripts
             int firstDataBlockLength = packBytes[currentPackIndex++];
             if(firstDataBlockLength < 2)
             {
-                FileLogger.QuietLogMessage($"Unexpected first data block length {firstDataBlockLength}");
+                GGLogger.LogToFile($"Unexpected first data block length {firstDataBlockLength}");
                 return;
             }
 
@@ -29,7 +29,7 @@ namespace GalaxyGauntlet.scripts
 
             byte[] uncompressedMap = PACKDecoder.Decode(packBytes);
             GameData.Map.FileBytes = uncompressedMap;
-            // DebugPrintMap(uncompressedMap);
+            DebugPrintMap(uncompressedMap);
 
             // Required chip count is derived from map data
             int requiredChips = 0;
@@ -41,12 +41,17 @@ namespace GalaxyGauntlet.scripts
                 }
             }
             GameData.Level.ChipsRequired = requiredChips;
-            FileLogger.QuietLogMessage("PACK segment processed");
+            GGLogger.LogToFile("Successfully processed PACK segment.");
         }
 
 
         private static void DebugPrintMap(byte[] uncompressedMap)
         {
+            if(false == GGLogger.DebugMode)
+            {
+                return;
+            }
+
             bool doContinue = true;
             int skipAmount = 0;
             int mapDimension = 32;
@@ -54,7 +59,7 @@ namespace GalaxyGauntlet.scripts
             {
                 var entitiesToPrint = uncompressedMap.SkipAndTake(skipAmount * mapDimension, mapDimension);
                 doContinue = (entitiesToPrint.Length == mapDimension);
-                GD.Print(entitiesToPrint.Select(e => e.ToString("x2")).ToArray().Join(", "));
+                GGLogger.DebugLogToFile(entitiesToPrint.Select(e => e.ToString("x2")).ToArray().Join(", "));
                 skipAmount++;
             }
         }

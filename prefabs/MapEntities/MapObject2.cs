@@ -229,7 +229,7 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	private static MapObject2 LogUnknownObject(int byteCode, Vector2I coordinate)
 	{
-		FileLogger.LogMessage($"Entity with code 0x{byteCode:X2} not recognized");
+        GalaxyGauntlet.Common.GGLogger.LogToFile($"Entity with code 0x{byteCode:X2} not recognized");
 		return new(coordinate);
 	}
 
@@ -263,7 +263,7 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
             }
             catch (Exception e)
             {
-                FileLogger.LogException("Failed to load custom sprite sheet", e);
+                GalaxyGauntlet.Common.GGLogger.LogException("Failed to load custom sprite sheet", e);
                 result = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
             }
         }

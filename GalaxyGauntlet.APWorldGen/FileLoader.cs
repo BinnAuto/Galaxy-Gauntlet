@@ -30,33 +30,33 @@ namespace GalaxyGauntlet.APWorldGen
                 switch(sectionHeader)
                 {
                     case "TITL":
-                        FileLogger.QuietLogMessage("TITL section found");
+                        Common.GGLogger.LogToFile("TITL section found");
                         int titleLength = GetSectionLength();
                         byte[] titleBytes = GetNextBytes(titleLength);
                         LevelName = ConvertToString(titleBytes).Trim('\0');
                         APWorldCodeGen.LevelNames.Add(LevelName);
-                        FileLogger.QuietLogMessage($"Level name: {LevelName}");
+                        GGLogger.LogToFile($"Level name: {LevelName}");
                         break;
 
                     case "PACK":
-                        FileLogger.QuietLogMessage("PACK section found");
+                        Common.GGLogger.LogToFile("PACK section found");
                         int packLength = GetSectionLength();
                         byte[] packBytes = _fileData.SkipAndTake(_currentIndex, packLength);
                         int mapSizeX = packBytes[3];
                         int mapSizeY = packBytes[4];
                         MapDimensions = new(mapSizeX, mapSizeY);
                         result = PACKDecoder.Decode(packBytes);
-                        FileLogger.QuietLogMessage("Map data unpacked");
+                        Common.GGLogger.LogToFile("Map data unpacked");
                         _currentIndex += packLength;
                         break;
 
                     case "END":
-                        FileLogger.QuietLogMessage("END section found");
+                        Common.GGLogger.LogToFile("END section found");
                         doContinue = false;
                         break;
 
                     default:
-                        FileLogger.QuietLogMessage($"Skipping section {sectionHeader}");
+                        Common.GGLogger.LogToFile($"Skipping section {sectionHeader}");
                         int sectionLength = GetSectionLength();
                         _currentIndex += sectionLength;
                         break;

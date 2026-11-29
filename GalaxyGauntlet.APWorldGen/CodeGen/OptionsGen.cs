@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateOptionClass()
         {
-            FileLogger.QuietLogMessage("Creating options.py...");
+            GGLogger.LogToFile("Creating options.py...");
             List<string> fileLines = [
                 "from dataclasses import dataclass",
                 "from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle",
@@ -133,7 +133,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             ]);
 
             WriteFileContents("options.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }

@@ -64,7 +64,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
         public static void GenerateClassFiles(string stageHash)
         {
             ClearOutputDirectory();
-            FileLogger.LogMessage("Generating Python classes...");
+            GGLogger.LogToFile("Generating Python classes...");
             GenerateInitFile();
             GenerateItemClass();
             GenerateLevelData();
@@ -97,7 +97,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
 
         public static void BuildLevelData(byte[] mapData, int levelNumber)
         {
-            FileLogger.QuietLogMessage("Processing map data");
+            GGLogger.LogToFile("Processing map data");
             List<string> chipCoordinates = [];
             APLevelData levelData = new()
             {
@@ -194,7 +194,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                     y++;
                     if(y >= FileLoader.MapDimensions.Y)
                     {
-                        FileLogger.QuietLogMessage("Y-coordinate exceeded map dimensions.");
+                        GGLogger.LogToFile("Y-coordinate exceeded map dimensions.");
                         break;
                     }
                 }

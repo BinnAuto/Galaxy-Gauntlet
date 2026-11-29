@@ -253,7 +253,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 						return;
 
 					default:
-						FileLogger.QuietLogMessage($"Unknown creature 0x{EntityID:X2} trying to move");
+                        GalaxyGauntlet.Common.GGLogger.LogToFile($"Unknown creature 0x{base.EntityID:X2} trying to move");
 						return;
 				}
 			}
@@ -348,7 +348,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 						break;
 
 					default:
-						FileLogger.QuietLogMessage($"Unknown creature 0x{EntityID:X2} trying to move");
+                        GalaxyGauntlet.Common.GGLogger.LogToFile($"Unknown creature 0x{base.EntityID:X2} trying to move");
 						return;
 				}
 			}
@@ -1175,7 +1175,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 						break;
 
 					default:
-						FileLogger.QuietLogMessage($"Fooey! Tile {button.MapObjectName} (0x{button.EntityID:X2}) is not a button!");
+                        GalaxyGauntlet.Common.GGLogger.LogToFile($"Fooey! Tile {button.MapObjectName} (0x{button.EntityID:X2}) is not a button!");
 						break;
 				}
 			}

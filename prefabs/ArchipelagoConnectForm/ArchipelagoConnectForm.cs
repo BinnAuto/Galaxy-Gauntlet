@@ -65,7 +65,7 @@ public partial class ArchipelagoConnectForm : Node2D
 		}
 		catch(Exception e)
 		{
-			FileLogger.LogException("Error readying Archipelago connect form", e);
+            GalaxyGauntlet.Common.GGLogger.LogException("Error readying Archipelago connect form", e);
 		}
 	}
 

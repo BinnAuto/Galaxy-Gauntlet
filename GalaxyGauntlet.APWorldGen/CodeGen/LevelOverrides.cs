@@ -18,7 +18,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 string overrideFile = "./leveloverrides.json";
                 if(false == File.Exists(overrideFile))
                 {
-                    FileLogger.QuietLogMessage($"Override file {overrideFile} not found");
+                    GGLogger.LogToFile($"Override file {overrideFile} not found");
                     return;
                 }
 
@@ -27,9 +27,9 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             }
             catch(Exception e)
             {
-                FileLogger.LogMessage($"Error loading level overrides file. Continuing without override configuration.");
-                FileLogger.LogMessage(e.Message);
-                FileLogger.QuietLogMessage(e.StackTrace);
+                GGLogger.LogToFile($"Error loading level overrides file. Continuing without override configuration.");
+                GGLogger.LogToFile(e.Message);
+                GGLogger.LogToFile(e.StackTrace);
                 LevelOverrides = new() { Overrides = [] };
             }
         }

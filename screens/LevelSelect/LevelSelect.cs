@@ -81,7 +81,7 @@ public partial class LevelSelect : Node2D
 		}
 		catch(Exception e)
 		{
-			FileLogger.LogException("Error readying Level Select screen", e);
+            GalaxyGauntlet.Common.GGLogger.LogException("Error readying Level Select screen", e);
 		}
 	}
 

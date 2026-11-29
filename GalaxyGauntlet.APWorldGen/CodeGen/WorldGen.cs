@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateWorldClass(string stageHash)
         {
-            FileLogger.QuietLogMessage("Creating world.py...");
+            GGLogger.LogToFile("Creating world.py...");
             List<string> fileLines = [
                 "from collections.abc import Mapping",
                 "from typing import Any",
@@ -80,7 +80,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             ]);
 
             WriteFileContents("world.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }

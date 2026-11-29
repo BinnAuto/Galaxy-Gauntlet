@@ -13,7 +13,7 @@ namespace GalaxyGauntlet.APWorldGen
         {
             try
             {
-                FileLogger.QuietLogMessage("Program start");
+                Common.GGLogger.LogToFile("Program start");
                 ParseArguments(args);
                 CheckForLevelDirectory();
                 APWorldCodeGen.LoadLevelOverrides();
@@ -27,16 +27,16 @@ namespace GalaxyGauntlet.APWorldGen
                 {
                     try
                     {
-                        FileLogger.LogMessage($"Processing file {file}...");
+                        Common.GGLogger.LogToFile($"Processing file {file}...");
                         byte[] mapData = FileLoader.LoadMapData(file);
                         APWorldCodeGen.BuildLevelData(mapData, levelIndex);
-                        FileLogger.QuietLogMessage($"Map {levelIndex} - {FileLoader.LevelName} added to list");
+                        Common.GGLogger.LogToFile($"Map {levelIndex} - {FileLoader.LevelName} added to list");
                         combinedFileData.AddRange(File.ReadAllBytes(file));
                         levelIndex++;
                     }
                     catch (Exception e)
                     {
-                        FileLogger.LogException($"Error processing file {file}", e);
+                        Common.GGLogger.LogException($"Error processing file {file}", e);
                     }
                 }
                 ValidateLevelData();
@@ -45,13 +45,13 @@ namespace GalaxyGauntlet.APWorldGen
             }
             catch(Exception e)
             {
-                FileLogger.QuietLogMessage("!!!========================!!!");
-                FileLogger.LogMessage("Error occurred");
-                FileLogger.LogMessage(e.Message);
-                FileLogger.QuietLogMessage(e.StackTrace);
-                FileLogger.QuietLogMessage("!!!========================!!!");
+                Common.GGLogger.LogToFile("!!!========================!!!");
+                Common.GGLogger.LogToFile("Error occurred");
+                Common.GGLogger.LogToFile(e.Message);
+                Common.GGLogger.LogToFile(e.StackTrace);
+                Common.GGLogger.LogToFile("!!!========================!!!");
             }
-            FileLogger.LogMessage("Program complete");
+            Common.GGLogger.LogToFile("Program complete");
             Console.WriteLine("Press enter to exit.");
             Console.Read();
         }
@@ -77,7 +77,7 @@ namespace GalaxyGauntlet.APWorldGen
                             if (APWorldCodeGen.GameName == "Chip's Challenge"
                                 || APWorldCodeGen.GameName == "Chip's Challenge 2")
                             {
-                                FileLogger.LogMessage($"WARNING: The game name \"{APWorldCodeGen.GameName}\" may cause conflicts if other players are playing the base {APWorldCodeGen.GameName} Archipelago.");
+                                Common.GGLogger.LogToFile($"WARNING: The game name \"{APWorldCodeGen.GameName}\" may cause conflicts if other players are playing the base {APWorldCodeGen.GameName} Archipelago.");
                             }
                             break;
 
@@ -94,7 +94,7 @@ namespace GalaxyGauntlet.APWorldGen
             }
             catch(Exception e)
             {
-                FileLogger.LogException("Error occurred while parsing arguments", e);
+                Common.GGLogger.LogException("Error occurred while parsing arguments", e);
                 APWorldCodeGen.GameName = string.Empty;
                 APWorldCodeGen.AuthorName = string.Empty;
             }
@@ -106,7 +106,7 @@ namespace GalaxyGauntlet.APWorldGen
             if (false == Directory.Exists(LevelDirectory))
             {
                 Directory.CreateDirectory(LevelDirectory);
-                FileLogger.LogMessage("Level directory created");
+                Common.GGLogger.LogToFile("Level directory created");
             }
         }
 
@@ -144,17 +144,17 @@ namespace GalaxyGauntlet.APWorldGen
             while (string.IsNullOrEmpty(APWorldCodeGen.GameName)
                 || string.IsNullOrEmpty(APWorldCodeGen.ClassPrefix))
             {
-                FileLogger.QuietLogMessage($"Game name entered: {APWorldCodeGen.GameName}");
+                Common.GGLogger.LogToFile($"Game name entered: {APWorldCodeGen.GameName}");
                 if (APWorldCodeGen.GameName == "Chip's Challenge"
                     || APWorldCodeGen.GameName == "Chip's Challenge 2")
                 {
-                    FileLogger.LogMessage($"The game name \"{APWorldCodeGen.GameName}\" may cause conflicts if other players are playing the base {APWorldCodeGen.GameName} Archipelago. Please enter a different game name.");
+                    Common.GGLogger.LogToFile($"The game name \"{APWorldCodeGen.GameName}\" may cause conflicts if other players are playing the base {APWorldCodeGen.GameName} Archipelago. Please enter a different game name.");
                     continue;
                 }
                 Console.Write($"Invalid game name. Enter a game name: ");
                 APWorldCodeGen.GameName = Console.ReadLine();
             }
-            FileLogger.QuietLogMessage($"Finalized game name: {APWorldCodeGen.GameName}");
+            Common.GGLogger.LogToFile($"Finalized game name: {APWorldCodeGen.GameName}");
         }
 
 
@@ -175,7 +175,7 @@ namespace GalaxyGauntlet.APWorldGen
                 Console.Write("Please specify an author: ");
                 APWorldCodeGen.AuthorName = Console.ReadLine();
             }
-            FileLogger.QuietLogMessage($"Finalized author name: {APWorldCodeGen.GameName}");
+            Common.GGLogger.LogToFile($"Finalized author name: {APWorldCodeGen.GameName}");
         }
 
 
@@ -186,7 +186,7 @@ namespace GalaxyGauntlet.APWorldGen
         {
             if (APWorldCodeGen.LevelNames.Count < 8)
             {
-                FileLogger.LogMessage("WARNING: A proper level sequence must have at least eight levels. Some game options may cause generation to fail.");
+                Common.GGLogger.LogToFile("WARNING: A proper level sequence must have at least eight levels. Some game options may cause generation to fail.");
             }
 
             if(false == APWorldCodeGen.LevelDataSet.Levels.Any(e => e.ItemsRequired.Length == 0))

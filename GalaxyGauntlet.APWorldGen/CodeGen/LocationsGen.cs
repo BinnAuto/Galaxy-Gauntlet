@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
     {
         public static void GenerateLocationsClass()
         {
-            FileLogger.QuietLogMessage("Creating locations.py...");
+            GGLogger.LogToFile("Creating locations.py...");
             // TODO: Python code needs to be updated to mimic itemsgen, allowing
             // for location_name_to_id to work correctly
             List<string> fileLines = [
@@ -61,7 +61,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             ];
 
             WriteFileContents("locations.py", fileLines);
-            FileLogger.QuietLogMessage("File created");
+            GGLogger.LogToFile("File created");
         }
     }
 }
