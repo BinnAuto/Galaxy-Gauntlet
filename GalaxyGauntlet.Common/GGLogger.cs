@@ -113,6 +113,19 @@ namespace GalaxyGauntlet.Common
         }
 
 
+        public static void ToggleDebugLogging()
+        {
+            if(IsInDebugMode)
+            {
+                DisableDebugLogging();
+            }
+            else
+            {
+                EnableDebugLogging();
+            }
+        }
+
+
         #region Logging Methods
 
 

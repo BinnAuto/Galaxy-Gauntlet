@@ -94,7 +94,7 @@ public partial class GameplayScreen : Node
 		}
 		if(Input.IsActionJustPressed("debug_logging"))
 		{
-			GGLogger.EnableDebugLogging();
+			GGLogger.ToggleDebugLogging();
 		}
 
 		GameData.Level.ConfusionTimer = Mathf.Max(GameData.Level.ConfusionTimer - delta, 0);
