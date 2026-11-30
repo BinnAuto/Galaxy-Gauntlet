@@ -18,7 +18,7 @@ Once this folder is created, official Chip's Challenge level files can be obtain
 
 ## Archipelago
 #### Files and implementation
-An example settings YAML and AP World for the game can be found in the [releases page](https://github.com/BinnAuto/Galaxy-Gauntlet/releases). The latest AP World only contains logic for the first twenty levels in Chip's Challenge.
+An example settings YAML and AP World for the game can be found in the [releases page](https://github.com/BinnAuto/Galaxy-Gauntlet/releases).
 
 There is no separate client. Galaxy Gauntlet allows you to connect to the Archipelago server directly from the title screen.
 
