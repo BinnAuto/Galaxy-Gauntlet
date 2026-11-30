@@ -16,7 +16,9 @@ Galaxy Gauntlet does not come with its own music, but it does support loading cu
  - ``menu`` - Files in this folder will only be played when the player is on the title menu or other menu screens.
 
 ## Sound Effects
-Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix:
+Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; Galaxy Gauntlet will randomly pick one to play when needed.
+
+The prefix names are as follows:
  - ``BOOM`` - Sound played when a red bomb explodes; or when the player dies from a red bomb, defaulting to files starting with ``BUMMER`` if no files are found.
  - ``BUMMER`` - Sound played when the player dies.
  - ``BUTTON`` - Sound played when a button is pressed.
