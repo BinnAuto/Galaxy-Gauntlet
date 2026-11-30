@@ -23,7 +23,7 @@ namespace GalaxyGauntlet.Common
         public static string GameName = "Galaxy Gauntlet";
 
 
-        public static VersionNumber GameVersion = new("0.1.α");
+        public static VersionNumber GameVersion = new("0.1.0");
 
 
         public static class AudioBuses

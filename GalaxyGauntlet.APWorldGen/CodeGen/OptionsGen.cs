@@ -85,7 +85,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "class ChipLocationDisplayOption(Choice):",
                 "    \"\"\"",
                 "    Determines how chip locations should appear in game.",
-                "     - Actual: The icon for uncollected items appears according to the item's type. Chips that are not locations display as regular chips.",
+                "     - True: The icon for uncollected items appears according to the item's type. Chips that are not locations display as regular chips.",
                 "     - Vague: All unvisited Archipelago locations appear as Helpful items. Chips that are not locations display as regular chips.",
                 "     - Hidden: All chips display as regular chips, whether they are Archipelago locations or not.",
                 "    \"\"\"",
