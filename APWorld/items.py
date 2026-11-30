@@ -1,18 +1,18 @@
 from __future__ import annotations
-from .level_data import level_data, level_names, game_items
+from .game_data import game_data, level_names, game_items
 from typing import TYPE_CHECKING
 from BaseClasses import Item, ItemClassification
 import random
 
 if TYPE_CHECKING:
-    from .world import ChipsChallengeTestWorld
+    from .world import ChipsChallengeWorld
 
-class ChipsChallengeTestItem(Item):
-    game = "Chip's Challenge Test"
+class ChipsChallengeItem(Item):
+    game = "Chip's Challenge"
 
-base_levels:dict[str, ChipsChallengeTestItem] = {}
+base_levels:dict[str, ChipsChallengeItem] = {}
 
-all_items:dict[str, ChipsChallengeTestItem] = {}
+all_items:dict[str, ChipsChallengeItem] = {}
 
 extra_items:dict[str, int] = {
     "Single-Use Red Key": 2,
@@ -40,17 +40,17 @@ trap_items:dict[str, int] = {
 
 item_name_to_id:dict[str, int] = { key: value for key, value in {**level_names, **game_items, **extra_items, **trap_items, **{"Filler": 1}}.items() }
 
-def create_item(world:ChipsChallengeTestWorld, item_name:str, classification:ItemClassification, item_id:int) -> ChipsChallengeTestItem:
+def create_item(world:ChipsChallengeWorld, item_name:str, classification:ItemClassification, item_id:int) -> ChipsChallengeItem:
     item_from_table = all_items.get(item_name)
-    return ChipsChallengeTestItem(item_name, item_from_table.classification, item_id, world.player)
+    return ChipsChallengeItem(item_name, item_from_table.classification, item_id, world.player)
 
-def create_all_items(world:ChipsChallengeTestWorld) -> None:
+def create_all_items(world:ChipsChallengeWorld) -> None:
     items:list[Item] = []
 
     ## Add level unlock items
-    for level in level_data["levels"]:
+    for level in game_data["levels"]:
         level_name = f"Map {level["level_number"]} - {level["level_name"]}"
-        cc_item:ChipsChallengeTestItem = ChipsChallengeTestItem(level_name, ItemClassification.progression, item_name_to_id[level_name], world.player)
+        cc_item:ChipsChallengeItem = ChipsChallengeItem(level_name, ItemClassification.progression, item_name_to_id[level_name], world.player)
         all_items[level_name] = cc_item
         item_name_to_id[cc_item.name] = cc_item.code
         item = world.create_item(level_name)
@@ -63,7 +63,7 @@ def create_all_items(world:ChipsChallengeTestWorld) -> None:
     ## Add key and boot items
     game_items = ["Blue Key", "Green Key", "Red Key", "Yellow Key", "Fire Boots", "Flippers", "Ice Skates", "Suction Boots"]
     for game_item in game_items:
-        cc_item:ChipsChallengeTestItem = ChipsChallengeTestItem(game_item, ItemClassification.progression, item_name_to_id[game_item], world.player)
+        cc_item:ChipsChallengeItem = ChipsChallengeItem(game_item, ItemClassification.progression, item_name_to_id[game_item], world.player)
         all_items[game_item] = cc_item
         item_name_to_id[cc_item.name] = cc_item.code
         item = world.create_item(game_item)
@@ -71,18 +71,18 @@ def create_all_items(world:ChipsChallengeTestWorld) -> None:
 
     ## Add extra items
     for extra_item in extra_items.keys():
-        cc_item: ChipsChallengeTestItem = ChipsChallengeTestItem(extra_item, ItemClassification.useful, item_name_to_id[extra_item], world.player)
+        cc_item: ChipsChallengeItem = ChipsChallengeItem(extra_item, ItemClassification.useful, item_name_to_id[extra_item], world.player)
         all_items[extra_item] = cc_item
         item_name_to_id[cc_item.name] = cc_item.code
 
     ## Add trap items
     for trap_item in trap_items.keys():
-        cc_item: ChipsChallengeTestItem = ChipsChallengeTestItem(trap_item, ItemClassification.trap, item_name_to_id[trap_item], world.player)
+        cc_item: ChipsChallengeItem = ChipsChallengeItem(trap_item, ItemClassification.trap, item_name_to_id[trap_item], world.player)
         all_items[trap_item] = cc_item
         item_name_to_id[cc_item.name] = cc_item.code
 
     ## Add filler item
-    filler_item:ChipsChallengeTestItem = ChipsChallengeTestItem("Filler", ItemClassification.filler, item_name_to_id["Filler"], world.player)
+    filler_item:ChipsChallengeItem = ChipsChallengeItem("Filler", ItemClassification.filler, item_name_to_id["Filler"], world.player)
     all_items["Filler"] = filler_item
     item_name_to_id[filler_item.name] = filler_item.code
 

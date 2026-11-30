@@ -1,1 +1,1 @@
-from .world import ChipsChallengeTestWorld
+from .world import ChipsChallengeWorld

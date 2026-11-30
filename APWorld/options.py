@@ -3,7 +3,7 @@ from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle
 
 class PlayerSpriteOption(Choice):
     """
-    Determines the sprite to use for Chip when displaying the player character
+    Determines the sprite to use for Chip when displaying the player character.
     """
     display_name = "Player Sprite"
     option_Chip = 0
@@ -15,15 +15,14 @@ class PlayerSpriteOption(Choice):
     option_Fireball = 6
     option_Walker = 7
 
-class ChipsAsCheckProbability(Range):
+class MaximumChipLocationsPerLevel(Range):
     """
-    Specifies the odds (out of 100) that a given chip item will be included as a location.
-    Set this value to 0 to disable chips as checks.
+    Specifies the maximum amount of chips in a level that can be used as Archipelago     locations. Set this value to 0 to disable using chip items as locations.
     """
-    display_name = "Chip as Check Probability"
+    display_name = "Maximum Chip Locations Per Level"
     range_start = 0
-    range_end = 100
-    default = 0
+    range_end = 15
+    default = 4
 
 class ProportionOfFillerAsUsefulItems(Range):
     """
@@ -62,14 +61,8 @@ class ScoreGoal(Range):
     """
     display_name = "Goal Score Requirement"
     range_start = 0
-    range_end = 5364000
+    range_end = 5587500
     default = 0
-
-class AddExtendedScoreChecks(Toggle):
-    """
-    Add additional checks for higher score milestones.
-    """
-    display_name = "Include Extended Score Checks"
 
 class CruelTimeItems(Toggle):
     """
@@ -78,14 +71,49 @@ class CruelTimeItems(Toggle):
     """
     display_name = "Cruel Time Items"
 
+class ChipLocationDisplayOption(Choice):
+    """
+    Determines how chip locations should appear in game.
+     - True: The icon for uncollected items appears according to the item's type. Chips that are not locations display as regular chips.
+     - Vague: All unvisited Archipelago locations appear as Helpful items. Chips that are not locations display as regular chips.
+     - Hidden: All chips display as regular chips, whether they are Archipelago locations or not.
+    """
+    display_name = "Chip Location Display"
+    option_True = 0
+    option_Vague = 1
+    option_Hidden = 2
+
+class DeathLinkSendProbability(Range):
+    """
+    Determines the odds (out of 100) that a death ingame will send out a death link message to other players.
+    Set this value to 0 to disable sending death link messages.
+    Set this value to 100 to enable traditional death link behavior.
+    """
+    display_name = "Death Link Send Probability"
+    range_start = 0
+    range_end = 100
+    default = 0
+
+class DeathLinkReceiveProbability(Range):
+    """
+    Determines the odds (out of 100) that death link message received from another player will kill you.
+    Set this value to 0 to be immune to death link from others.
+    Set this value to 100 to enable traditional death link behavior.
+    """
+    display_name = "Death Link Receive Probability"
+    range_start = 0
+    range_end = 100
+    default = 0
+
 @dataclass
-class ChipsChallengeTestOptions(PerGameCommonOptions):
+class ChipsChallengeOptions(PerGameCommonOptions):
     player_sprite: PlayerSpriteOption
-    chip_as_check_probability: ChipsAsCheckProbability
     proportion_of_filler_as_useful_items: ProportionOfFillerAsUsefulItems
     proportion_of_filler_as_traps: ProportionOfFillerAsTraps
     score_goal: ScoreGoal
     level_completion_goal: LevelCompletionGoal
-    death_link: DeathLink
+    death_link_send_probability: DeathLinkSendProbability
+    death_link_receive_probability: DeathLinkReceiveProbability
     cruel_time_items: CruelTimeItems
-    include_extended_score_checks: AddExtendedScoreChecks
+    chip_location_display: ChipLocationDisplayOption
+    maximum_chip_locations_per_level: MaximumChipLocationsPerLevel
