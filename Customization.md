@@ -24,7 +24,7 @@ The prefix names are as follows:
  - ``BUTTON`` - Sound played when a button is pressed.
  - ``CHIP`` - Sound played when the player picks up a Chip item, defaulting to files starting with ``ITEM`` if no files are found.
  - ``DOOR`` - Sound played when the player opens a key door.
- - ``FIRE`` - Sound played when the player dies from a fire tile, defaulting to files starting with ``ITEM`` if no files are found.
+ - ``FIRE`` - Sound played when the player dies from a fire tile, defaulting to files starting with ``BUMMER`` if no files are found.
  - ``ITEM`` - Sound played when the player picks up an item.
  - ``SPLASH`` - Sound played when a monster dies from a water tile; or when the player dies from water, defaulting to files starting with ``BUMMER`` if no files are found.
  - ``BLUE_TELEPORT`` - Sound played when an entity reaches a blue teleporter tile, defaulting to files starting with ``TELEPORT`` if no files are found.
