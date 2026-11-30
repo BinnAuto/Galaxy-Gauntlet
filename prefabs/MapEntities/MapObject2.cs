@@ -1,4 +1,5 @@
 using GalaxyGauntlet.scripts;
+using System.Collections.Generic;
 
 public partial class MapObject2(Vector2I coordinate) : Node2D
 {
@@ -8,7 +9,9 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public Vector2I Coordinate = coordinate;
 
-	public virtual bool RequiresDirectionByte => false;
+    public bool IsHidden = false;
+
+    public virtual bool RequiresDirectionByte => false;
 
 	public virtual bool RequiresLowerLayerTile => false;
 
@@ -43,8 +46,14 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 			};
 			AddChild(Sprite);
 
-			Audio = new();
-			AddChild(Audio);
+			Audio = new()
+			{
+				Bus = "Sound Effects",
+				MaxDistance = 100,
+				Attenuation = 1.7f
+			};
+            AddChild(Audio);
+			Audio.Position = Vector2I.Zero;
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(MapObject2)} prefab.");
 		}
 		catch(Exception error)
@@ -110,22 +119,61 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 	}
 
 
-	public void PlaySoundEffect(string soundName)
+	public void PlaySoundEffect(params string[] soundNames)
 	{
-		float volume = 1;
-		float distance = Coordinate.DistanceTo(GameData.Level.PlayerCoordinate);
-		if(distance > 5)
+		string[] acceptedFileExtensions = [".mp3", ".wav"];
+		string audioDirectory = "./custom/audio";
+		foreach(string soundName in soundNames)
 		{
+			List<string> files = [];
+			GGLogger.DebugLogToFile($"Locating sound effect file for sound \"{soundName}\"");
+			foreach(string extension in acceptedFileExtensions)
+			{
+				var audioFiles = Directory.GetFiles(audioDirectory, $"{soundName}*{extension}");
+				files.AddRange(audioFiles);
+			}
+			if(files.Count == 0)
+			{
+				continue;
+			}
+
+			RandomNumberGenerator rng = new();
+			string file = files[rng.RandiRange(0, files.Count - 1)];
+			byte[] fileBytes = File.ReadAllBytes(file);
+			string fileExtension = Path.GetExtension(file).ToLower();
+			AudioStream stream = fileExtension switch
+			{
+				".mp3" => new AudioStreamMP3()
+				{
+					Data = fileBytes,
+					Loop = false
+				},
+				".wav" => new AudioStreamWav()
+				{
+					Data = fileBytes,
+					LoopMode = AudioStreamWav.LoopModeEnum.Disabled,
+					Format = AudioStreamWav.FormatEnum.Format16Bits,
+					MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(file)
+				},
+				_ => throw new($"Audio file extension {fileExtension} is not supported")
+			};
+
+			Audio.Stream = stream;
+			GGLogger.DebugLogToFile($"Playing sound effect at {Audio.GlobalPosition} from {file}");
+			Audio.Play();
 			return;
 		}
-		// TODO: Determine proximity volume
-
-		// TODO: Play audio
 	}
 
 
 	public virtual void SetDisplayPosition()
 	{
+		if(IsHidden)
+		{
+			Visible = false;
+			return;
+		}
+
 		var mapDimensions = GameData.Map.Dimensions;
 		var playerCoordinate = GameData.Level.PlayerCoordinate;
 		int viewportSize = GameData.Level.MapViewportSize;

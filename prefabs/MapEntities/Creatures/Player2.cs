@@ -35,6 +35,13 @@ public partial class Player2(bool isRealPlayer, Vector2I coordinate) : MapCreatu
     {
         base._Ready();
 		ZIndex = GGConstants.ZIndexes.Player;
+		if(IsRealPlayer)
+		{
+			GGLogger.DebugLogToFile("Adding audio listener to player...");
+			AudioListener2D listener = new();
+			listener.MakeCurrent();
+			AddChild(listener);
+		}
     }
 
 

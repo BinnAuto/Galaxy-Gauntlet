@@ -8,7 +8,9 @@ public partial class SettingsMenu : Node
 
 	private UISlider MusicVolume;
 
-	private UISlider WindowSize;
+	private UISlider SoundEffectsVolume;
+
+    private UISlider WindowSize;
 
 	private CheckButton DebugLogging;
 
@@ -16,14 +18,19 @@ public partial class SettingsMenu : Node
 
 	private UIButton SaveButton;
 
-	private DialogWindow2 DialogWindow2;
+	private UIButton SFXTestButton;
 
-	#endregion
+    private DialogWindow2 DialogWindow2;
 
-	private bool _processMasterVolume = false;
+	private AudioStreamPlayer2D SFXTest;
+
+    #endregion
+
+    private bool _processMasterVolume = false;
 
 	private bool _processMusicVolume = false;
 
+	private bool _processSoundEffectsVolume = false;
 
 	#region Godot Overrides
 
@@ -46,7 +53,16 @@ public partial class SettingsMenu : Node
 			MusicVolume.DragEnded += () => { _processMusicVolume = false; };
 			MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume.Value); };
 
-			WindowSize = (UISlider)GetNode(nameof(WindowSize));
+			SoundEffectsVolume = (UISlider)GetNode(nameof(SoundEffectsVolume));
+			SoundEffectsVolume.Value = GameData.SFXVolume;
+			SoundEffectsVolume.DragStarted += () => { _processSoundEffectsVolume = true; };
+            SoundEffectsVolume.DragEnded += () => { _processSoundEffectsVolume = false; };
+			SoundEffectsVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.SoundEffects, SoundEffectsVolume.Value); };
+
+			SFXTestButton = (UIButton)GetNode(nameof(SFXTestButton));
+			SFXTestButton.Pressed += OnSFXTestPressed;
+
+            WindowSize = (UISlider)GetNode(nameof(WindowSize));
 			WindowSize.Value = GameData.WindowMagnifier;
 
 			DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
@@ -59,7 +75,10 @@ public partial class SettingsMenu : Node
 			SaveButton.Pressed += OnSavePressed;
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
-			GGLogger.DebugLogToFile($"Successfully readied {nameof(SettingsMenu)} scene.");
+
+			SFXTest = (AudioStreamPlayer2D)GetNode(nameof(SFXTest));
+
+            GGLogger.DebugLogToFile($"Successfully readied {nameof(SettingsMenu)} scene.");
 		}
 		catch(Exception error)
 		{
@@ -126,6 +145,28 @@ public partial class SettingsMenu : Node
 		GameData.SaveSettings();
 		ExitSettingsMenu();
 	}
+
+
+	private void OnSFXTestPressed()
+    {
+        string audioDirectory = "./custom/audio";
+        string[] files = Directory.GetFiles(audioDirectory, $"*.mp3");
+        if (files.Length == 0)
+        {
+            return;
+        }
+
+        RandomNumberGenerator rng = new();
+        string file = files[rng.RandiRange(0, files.Length - 1)];
+        byte[] fileBytes = File.ReadAllBytes(file);
+        AudioStreamMP3 stream = new()
+        {
+            Data = fileBytes,
+            Loop = false
+        };
+        SFXTest.Stream = stream;
+        SFXTest.Play();
+    }
 
 
 	private void ExitSettingsMenu()

@@ -223,6 +223,7 @@ public partial class GameplayScreen : Node
 		var currentTile = GameData.Map.GetTile2(GameData.Level.PlayerCoordinate);
 		if (currentTile is ExitTile2) // It is assumed that a socket is blocking the exit, enforcing a chip requirement
 		{
+			currentTile.PlaySoundEffect(GGConstants.SoundEffects.Win);
 			GameData.OnLevelComplete();
 			DialogWindow2.ClearAllButtonEvents();
 			string dialogText = GetLevelScoreMessage();

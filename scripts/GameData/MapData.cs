@@ -343,10 +343,22 @@ namespace GalaxyGauntlet.scripts
 				Global.AssertEqual(coordinate, creature.Coordinate, errorMessage);
 			}
 			return creature;
-		}
+        }
 
 
-		public void AddLynxCreatureToProcess(MapLynxCreature2 creature)
+        public void RemoveLynxCreature(Vector2I coordinate)
+        {
+			if (LynxCreatures2[coordinate.X, coordinate.Y] == null)
+			{
+				return;
+			}
+
+			LynxCreatures2[coordinate.X, coordinate.Y].ReleaseTileClaim();
+            LynxCreatures2[coordinate.X, coordinate.Y] = null;
+        }
+
+
+        public void AddLynxCreatureToProcess(MapLynxCreature2 creature)
 		{
             LynxCreaturesToProcess.Add(creature);
 		}

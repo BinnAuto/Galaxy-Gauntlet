@@ -49,7 +49,14 @@ public partial class LynxPlayer2(bool isRealPlayer, Vector2I coordinate) : MapLy
 	{
 		base._Ready();
 		ZIndex = GGConstants.ZIndexes.Player;
-	}
+        if (IsRealPlayer)
+        {
+            GGLogger.DebugLogToFile("Adding audio listener to player...");
+            AudioListener2D listener = new();
+            listener.MakeCurrent();
+            AddChild(listener);
+        }
+    }
 
 
 	public override void _Process(double delta)

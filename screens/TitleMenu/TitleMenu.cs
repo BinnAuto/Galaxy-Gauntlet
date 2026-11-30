@@ -94,7 +94,8 @@ public partial class TitleMenu : Node
 		Directory.CreateDirectory("./custom/music/menu");
 		Directory.CreateDirectory("./custom/music/level_select");
 		Directory.CreateDirectory("./custom/music/game");
-		GGLogger.DebugLogToFile("Successfully created local directories.");
+		Directory.CreateDirectory("./custom/audio");
+        GGLogger.DebugLogToFile("Successfully created local directories.");
 	}
 
 

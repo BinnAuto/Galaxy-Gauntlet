@@ -487,6 +487,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 					if(false == HasItem(new FlippersItem2(Vector2I.Zero)))
 					{
 						thisPlayer.PlayerStatus = PlayerStatus.Drowned;
+						thisPlayer.PlaySoundEffect(GGConstants.SoundEffects.Splash, GGConstants.SoundEffects.Bummer);
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Water;
 					}
 					break;
@@ -495,6 +496,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 					if(false == HasItem(new FireBootsItem2(Vector2I.Zero)))
 					{
 						thisPlayer.PlayerStatus = PlayerStatus.Burned;
+                        thisPlayer.PlaySoundEffect(GGConstants.SoundEffects.Fire, GGConstants.SoundEffects.Bummer);
                         GameData.Level.DeathMessage = GGConstants.DeathMessages.Fire;
                     }
 					break;
@@ -561,13 +563,15 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 				{
 					case GGConstants.ByteCodes.Entities.RedBomb:
 						thisPlayer.PlayerStatus = PlayerStatus.Bombed;
-						GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
+                        destinationCreature.PlaySoundEffect(GGConstants.SoundEffects.Boom, GGConstants.SoundEffects.Bummer);
+                        GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
 						break;
 
 					default:
 						if(false == thisPlayer.HasItem(new HelmetItem2(Vector2I.Zero)))
 						{
 							thisPlayer.PlayerStatus = PlayerStatus.Collided;
+							thisPlayer.PlaySoundEffect(GGConstants.SoundEffects.Bummer);
 							GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 						}
 						break;
@@ -578,21 +582,22 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 		{
 			if(destinationTile is WaterTile2)
 			{
-				PlaySoundEffect("Splash");
+				PlaySoundEffect(GGConstants.SoundEffects.Splash);
 				GameData.Map.SetTile(new DirtTile2(destinationCoordinate));
 				Kill();
 			}
 			if(destinationCreature is RedBombCreature2)
 			{
-				destinationCreature.PlaySoundEffect("Explosion");
+				destinationCreature.PlaySoundEffect(GGConstants.SoundEffects.Boom, GGConstants.SoundEffects.Bummer);
 				destinationCreature.Kill();
 				Kill();
 			}
 			if(destinationCreature is Player2 player)
 			{
 				if(player.IsRealPlayer)
-				{
-					GameData.Level.DeathMessage = GGConstants.DeathMessages.MovingBlocks;
+                {
+                    player.PlaySoundEffect(GGConstants.SoundEffects.Bummer);
+                    GameData.Level.DeathMessage = GGConstants.DeathMessages.MovingBlocks;
 				}
 				else
 				{ 
@@ -616,7 +621,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
             }
             if (destinationCreature is RedBombCreature2)
             {
-                destinationCreature.PlaySoundEffect("Explosion");
+                destinationCreature.PlaySoundEffect(GGConstants.SoundEffects.Boom);
                 destinationCreature.Kill();
                 Kill();
             }
@@ -628,8 +633,9 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 					player.Kill();
 				}
 				else if (false == player.HasItem(new HelmetItem2(Vector2I.Zero)))
-				{
-					GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
+                {
+                    player.PlaySoundEffect($"Creature_{EntityID}", GGConstants.SoundEffects.Bummer);
+                    GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 				}
             }
             if (destinationTile is BlueTeleporterTile2)
@@ -666,7 +672,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 		// Button logic
 		if(destinationTile is ButtonTile2 button)
 		{
-			button.PlaySoundEffect("Button_Pushed");
+			button.PlaySoundEffect(GGConstants.SoundEffects.ButtonPressed);
 			switch(button.EntityID)
 			{
 				case GGConstants.ByteCodes.Entities.BlueButton:
@@ -951,7 +957,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
                     FocusCreatureLog($"No, you cannot open the door.");
                     return false;
 				}
-				keyDoor.PlaySoundEffect("Door_Open");
+				keyDoor.PlaySoundEffect(GGConstants.SoundEffects.UnlockDoor, GGConstants.SoundEffects.Door);
 			}
 
 			if(destinationTile is BlueWallTile2 blueWall)
@@ -1162,7 +1168,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
 					continue;
 				}
 				button.FloorState &= ~(FloorStateFlags.ButtonDown);
-				button.PlaySoundEffect("Button_Pressed");
+				button.PlaySoundEffect(GGConstants.SoundEffects.ButtonPressed);
 				switch(button.EntityID)
 				{
 					case GGConstants.ByteCodes.Entities.BlueButton:

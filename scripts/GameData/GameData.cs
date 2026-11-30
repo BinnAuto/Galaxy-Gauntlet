@@ -37,6 +37,8 @@ namespace GalaxyGauntlet.scripts
 
 		public static double MusicVolume = 50;
 
+		public static double SFXVolume = 50;
+
 		public static double WindowMagnifier = 1; 
 		
 		private const string GameConfigFilePath = "user://gamedata.config";
@@ -61,6 +63,7 @@ namespace GalaxyGauntlet.scripts
 				Archipelago.Password = (string)ConfigFile.GetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoPassword, string.Empty);
 				MasterVolume = (double)ConfigFile.GetValue(GameDataConfigSection, GGConstants.Settings.MasterVolume, 50);
 				MusicVolume = (double)ConfigFile.GetValue(GameDataConfigSection, GGConstants.Settings.MusicVolume, 50);
+				SFXVolume = (double)ConfigFile.GetValue(GameDataConfigSection, GGConstants.Settings.SoundEffectsVolume, 50);
 				WindowMagnifier = (int)ConfigFile.GetValue(GameDataConfigSection, GGConstants.Settings.WindowMagnifier, 1);
 			}
 			SaveSettings();

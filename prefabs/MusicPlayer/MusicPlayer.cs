@@ -56,8 +56,8 @@ public partial class MusicPlayer : Node
 		GGLogger.DebugLogToFile("Searching for audio file to play...");
 
 		List<string> files = [];
-		string[] acceptedFileExtensions = [".mp3"];//, ".wav", ".ogg"];
-		foreach(string extension in acceptedFileExtensions)
+		string[] acceptedFileExtensions = [".mp3", ".wav"];//, ".ogg"];
+        foreach (string extension in acceptedFileExtensions)
 		{
 			var audioFiles = Directory.GetFiles(SourceFolder, $"*{extension}").ToList();
 			if(IncludeSharedFiles)
@@ -102,7 +102,12 @@ public partial class MusicPlayer : Node
 
 				case ".wav":
                     GGLogger.DebugLogToFile("Building WAV stream");
-                    return new AudioStreamWav() { Data = fileBytes };
+					return new AudioStreamWav()
+					{
+						Data = fileBytes,
+						Format = AudioStreamWav.FormatEnum.Format16Bits,
+						MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(filePath)
+					};
 
 				case ".ogg":
 					GGLogger.DebugLogToFile("Building Ogg Vorbis stream");

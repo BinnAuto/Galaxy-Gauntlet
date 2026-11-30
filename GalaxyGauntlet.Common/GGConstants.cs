@@ -22,14 +22,37 @@ namespace GalaxyGauntlet.Common
     {
         public static string GameName = "Galaxy Gauntlet";
 
+
         public static VersionNumber GameVersion = new("0.1.α");
+
 
         public static class AudioBuses
         {
             public const string Master = nameof(Master);
-
             public const string Music = nameof(Music);
+            public const string SoundEffects = "Sound Effects";
         }
+
+
+        public static class SoundEffects
+        {
+            public const string Boom = "BOOM";
+            public const string Bummer = "BUMMER";
+            public const string ButtonPressed = "BUTTON";
+            public const string Chip = "CHIP";
+            public const string Door = "DOOR";
+            public const string Fire = "FIRE";
+            public const string Item = "ITEM";
+            public const string Splash = "SPLASH";
+            public const string BlueTeleporter = "BLUE_TELEPORT";
+            public const string RedTeleporter = "RED_TELEPORT";
+            public const string GreenTeleporter = "GREEN_TELEPORT";
+            public const string YellowTeleporter = "YELLOW_TELEPORT";
+            public const string Teleporter = "TELEPORT";
+            public const string UnlockDoor = "UNLOCK_DOOR";
+            public const string Win = "WIN";
+        }
+
 
         public static class ScenePaths
         {
@@ -39,11 +62,13 @@ namespace GalaxyGauntlet.Common
             public const string TitleMenu = "res://screens/TitleMenu/TitleMenu.tscn";
         }
 
+
         public static class SaveSlotNames
         {
             public const string Autosave = "autosave";
             public const string Archipelago = "archipelago";
         }
+
 
         public static class Settings
         {
@@ -54,6 +79,8 @@ namespace GalaxyGauntlet.Common
             public const string MasterVolume = nameof(MasterVolume);
             
             public const string MusicVolume = nameof(MusicVolume);
+
+            public const string SoundEffectsVolume = nameof(SoundEffectsVolume);
 
             public const string WindowMagnifier = nameof(WindowMagnifier);
 
@@ -67,6 +94,7 @@ namespace GalaxyGauntlet.Common
 
             public const string ArchipelagoPassword = nameof(ArchipelagoPassword);
         }
+
 
         public static class Archipelago
         {
