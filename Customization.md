@@ -5,6 +5,7 @@ As of version 0.1.0, Galaxy Gauntlet allows players to modify some visual and au
 Like many games, the sprite images in Galaxy Gauntlet are pulled from a single sprite sheet, in 32x32 pixel chunks. These sprites can be overwritten by creating a file at ``custom/images/sprites.png``. The expected sprite layout is identical to the sprite sheet for Chip's Challenge 1 or 2 on Steam. This means, with some minor editing*, that file can be added directly to Galaxy Gauntlet to bring back the classic look.
 
 The Archipelago item icons can similarly be customized by adding a file at ``custom/images/archipelago.png``. You can use the image below to give the icons the familiar Windows look, or you can use it as a layout reference to make your own.
+
 <img width="64" height="64" alt="image" src="https://github.com/user-attachments/assets/cfda170d-1224-4bac-911d-c70519e74691" />
 
 ## Music
@@ -15,7 +16,9 @@ Galaxy Gauntlet does not come with its own music, but it does support loading cu
  - ``menu`` - Files in this folder will only be played when the player is on the title menu or other menu screens.
 
 ## Sound Effects
-Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix:
+Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; Galaxy Gauntlet will randomly pick one to play when needed.
+
+The prefix names are as follows:
  - ``BOOM`` - Sound played when a red bomb explodes; or when the player dies from a red bomb, defaulting to files starting with ``BUMMER`` if no files are found.
  - ``BUMMER`` - Sound played when the player dies.
  - ``BUTTON`` - Sound played when a button is pressed.
