@@ -366,10 +366,6 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
-/GenerateDatabaseModel.bat
-/FIRST.SQL/SchemaCompare
-/FIRST.API/deploy.file
-/ThirdParty/RuleChecker
 /exports
 /levels/*.c2m
 /images/map_tiles/Layered
