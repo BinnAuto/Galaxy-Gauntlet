@@ -33,6 +33,7 @@ public partial class GameplayScreen : Node
 
 	private DigitDisplay TimerDisplay;
 
+
 	#region Godot Overrides
 
 	public override void _Ready()
@@ -294,7 +295,7 @@ public partial class GameplayScreen : Node
 		{
 			case GameMode.Campaign:
 				GGLogger.LogToFile("Loading title menu screen.");
-				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
+				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
 				break;
 
 			case GameMode.QuickPlay:

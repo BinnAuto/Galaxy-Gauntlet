@@ -1,5 +1,5 @@
 [Tool]
-public partial class UISlider : Node
+public partial class UISlider : Node2D
 {
 	#region Exposed to Editor
 

@@ -34,6 +34,14 @@ namespace GalaxyGauntlet.Common
         }
 
 
+        public static class MenuIndexes
+        {
+            public const int TitleMenu = 0;
+            public const int SettingsMenu = 1;
+            public const int ArchipelagoMenu = 2;
+        }
+
+
         public static class SoundEffects
         {
             public const string Boom = "BOOM";
@@ -59,7 +67,7 @@ namespace GalaxyGauntlet.Common
             public const string GameplayScreen = "res://screens/GameplayScreen/GameplayScreen.tscn";
             public const string LevelSelect = "res://screens/LevelSelect/LevelSelect.tscn";
             public const string SettingsMenu = "res://screens/SettingsMenu/SettingsMenu.tscn";
-            public const string TitleMenu = "res://screens/TitleMenu/TitleMenu.tscn";
+            public const string TitleScreen = "res://screens/TitleScreen/TitleScreen.tscn";
         }
 
 

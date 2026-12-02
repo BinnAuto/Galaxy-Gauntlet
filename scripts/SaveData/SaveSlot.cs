@@ -6,7 +6,7 @@ namespace GalaxyGauntlet.scripts.SaveData
     {
         public string SlotName { get; set; } = slotName;
 
-        public int CurrentLevelNumber { get; set; } = 1;
+        public int CurrentLevelIndex { get; set; } = 1;
 
         public int LevelCount { get; set; } = 0;
 

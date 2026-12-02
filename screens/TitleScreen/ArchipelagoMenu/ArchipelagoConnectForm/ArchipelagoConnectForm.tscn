@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://dfbrdwt6fdgtn"]
 
 [ext_resource type="StyleBox" uid="uid://c2aqfpbc0gmio" path="res://styles/dialog_window_content_style.tres" id="1_1ot4y"]
-[ext_resource type="Script" uid="uid://bcert83p1mrnt" path="res://prefabs/ArchipelagoConnectForm/ArchipelagoConnectForm.cs" id="1_3hfvw"]
+[ext_resource type="Script" uid="uid://bcert83p1mrnt" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoConnectForm/ArchipelagoConnectForm.cs" id="1_3hfvw"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="2_vuf2q"]
 
 [node name="ArchipelagoConnectForm" type="Node2D" unique_id=210946263]
 script = ExtResource("1_3hfvw")
+
+[node name="InputBlocker" type="Button" parent="." unique_id=937363764]
+modulate = Color(1, 1, 1, 0)
+offset_left = -488.0
+offset_top = -150.0
+offset_right = 1063.0
+offset_bottom = 711.0
 
 [node name="DialogWindow" type="Label" parent="." unique_id=782216978]
 offset_left = 18.0

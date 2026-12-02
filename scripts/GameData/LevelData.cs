@@ -105,7 +105,7 @@ namespace GalaxyGauntlet.scripts
 			var autosave = SaveData.SaveData.GetSaveSlot(GGConstants.SaveSlotNames.Autosave);
 			RestartCount = 0;
 			CurrentLevelIndex++;
-			autosave.CurrentLevelNumber = CurrentLevelIndex;
+			autosave.CurrentLevelIndex = CurrentLevelIndex;
 			SaveData.SaveData.WriteSaveSlot(autosave);
 			if(CurrentLevelIndex > autosave.LevelCount)
 			{

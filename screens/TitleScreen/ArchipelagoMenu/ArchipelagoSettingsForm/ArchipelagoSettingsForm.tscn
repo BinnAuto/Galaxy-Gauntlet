@@ -1,0 +1,504 @@
+[gd_scene format=3 uid="uid://dc14hl73qasbl"]
+
+[ext_resource type="Script" uid="uid://cm82lxay2o711" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoSettingsForm/ArchipelagoSettingsForm.cs" id="1_jre0s"]
+[ext_resource type="StyleBox" uid="uid://c2aqfpbc0gmio" path="res://styles/dialog_window_content_style.tres" id="2_ptym0"]
+[ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="3_ngt3v"]
+[ext_resource type="Texture2D" uid="uid://bbupeicd15pf0" path="res://images/map_tiles/archipelago.png" id="4_5gwsq"]
+[ext_resource type="Texture2D" uid="uid://cp3h1r0d0anvy" path="res://images/map_tiles/main_master.png" id="5_4aab2"]
+[ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="6_4aab2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4aab2"]
+bg_color = Color(0, 0, 0, 0.09803922)
+corner_radius_top_left = 15
+corner_radius_bottom_left = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fp2m"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(0, 512, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07bw8"]
+atlas = ExtResource("4_5gwsq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej0pp"]
+atlas = ExtResource("4_5gwsq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcp5l"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(352, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17u8b"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(0, 512, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gwsq"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(288, 768, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4aab2"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(0, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27pf2"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(64, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47lgs"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(320, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbvk1"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(128, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rr3i"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(96, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrj7n"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(416, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6gyk"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(0, 416, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfmu0"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(0, 512, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25sbi"]
+atlas = ExtResource("5_4aab2")
+region = Rect2(480, 448, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gwsq"]
+bg_color = Color(0, 0, 0, 0.5882353)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 0.5882353)
+
+[node name="ArchipelagoSettingsForm" type="Node2D" unique_id=1241673755]
+script = ExtResource("1_jre0s")
+
+[node name="InputBlocker" type="Button" parent="." unique_id=1512608558]
+modulate = Color(1, 1, 1, 0)
+offset_left = -488.0
+offset_top = -150.0
+offset_right = 1063.0
+offset_bottom = 711.0
+
+[node name="DialogWindow" type="Label" parent="." unique_id=1471463451]
+offset_left = 28.0
+offset_top = 32.0
+offset_right = 601.0
+offset_bottom = 522.0
+theme_override_styles/normal = ExtResource("2_ptym0")
+
+[node name="CreateButton" parent="." unique_id=1721704438 instance=ExtResource("3_ngt3v")]
+offset_left = 35.0
+offset_top = 460.0
+offset_right = 43.0
+offset_bottom = 468.0
+ButtonText = "Create YAML"
+FontSize = 25
+
+[node name="OutputButton" parent="." unique_id=1490617497 instance=ExtResource("3_ngt3v")]
+offset_left = 259.0
+offset_top = 460.0
+offset_right = 266.99982
+offset_bottom = 468.0
+ButtonText = "Open Folder"
+FontSize = 25
+
+[node name="CancelButton" parent="." unique_id=1105250503 instance=ExtResource("3_ngt3v")]
+offset_left = 479.0
+offset_top = 460.0
+offset_right = 487.0
+offset_bottom = 468.0
+ButtonText = "Cancel"
+FontSize = 25
+
+[node name="Form" type="Control" parent="." unique_id=397815649]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 31.0
+offset_right = 48.0
+offset_bottom = 71.0
+
+[node name="Title" type="Label" parent="Form" unique_id=1867576274]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.95
+anchor_bottom = -0.95
+offset_left = 24.0
+offset_top = 17.0
+offset_right = 574.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Build Archipelago Settings"
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Form" unique_id=786558835]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 24.0
+offset_right = 585.0
+offset_bottom = 411.0
+theme_override_colors/scroll_hint_vertical_color = Color(0, 0, 0, 1)
+theme_override_colors/scroll_hint_horizontal_color = Color(0, 0, 0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_4aab2")
+scroll_hint_mode = 1
+
+[node name="FormContainer" type="VBoxContainer" parent="Form/ScrollContainer" unique_id=202925710]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Names" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=1962713617]
+layout_mode = 2
+
+[node name="SlotName" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/Names" unique_id=259381170]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/Names/SlotName" unique_id=413592408]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Slot Name"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="LineEdit" parent="Form/ScrollContainer/FormContainer/Names/SlotName" unique_id=891731814]
+layout_mode = 2
+focus_neighbor_right = NodePath("../../GameName/Input")
+focus_neighbor_bottom = NodePath("../../../Goals/ScoreGoal/Input")
+focus_next = NodePath("../../GameName/Input")
+focus_previous = NodePath("../../../DeathLink/ReceiveProbability/Input")
+max_length = 16
+metadata/_edit_use_anchors_ = true
+
+[node name="GameName" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/Names" unique_id=1144371691]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/Names/GameName" unique_id=1397373220]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Game Name"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="LineEdit" parent="Form/ScrollContainer/FormContainer/Names/GameName" unique_id=371689893]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../SlotName/Input")
+focus_neighbor_bottom = NodePath("../../../Goals/LevelCompletionGoal/Input")
+focus_next = NodePath("../../../Goals/ScoreGoal/Input")
+focus_previous = NodePath("../../SlotName/Input")
+text = "Chip's Challenge"
+max_length = 16
+metadata/_edit_use_anchors_ = true
+
+[node name="_blank00" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1901325037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="Goals" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=517597617]
+layout_mode = 2
+
+[node name="ScoreGoal" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/Goals" unique_id=278346411]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/Goals/ScoreGoal" unique_id=1380305864]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Score Goal"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="SpinBox" parent="Form/ScrollContainer/FormContainer/Goals/ScoreGoal" unique_id=795404494]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../../Names/SlotName/Input")
+focus_neighbor_right = NodePath("../../LevelCompletionGoal/Input")
+focus_neighbor_bottom = NodePath("../../../ChipLocationsPerLevelInput")
+focus_next = NodePath("../../LevelCompletionGoal/Input")
+focus_previous = NodePath("../../../Names/GameName/Input")
+max_value = 6000000.0
+allow_greater = true
+
+[node name="LevelCompletionGoal" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/Goals" unique_id=1363358678]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/Goals/LevelCompletionGoal" unique_id=1503756170]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Level Completion Goal"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="SpinBox" parent="Form/ScrollContainer/FormContainer/Goals/LevelCompletionGoal" unique_id=818933367]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../ScoreGoal/Input")
+focus_neighbor_top = NodePath("../../../Names/GameName/Input")
+focus_neighbor_bottom = NodePath("../../../ChipLocationsPerLevelInput")
+focus_next = NodePath("../../../ChipLocationsPerLevelInput")
+focus_previous = NodePath("../../ScoreGoal/Input")
+max_value = 1000.0
+allow_greater = true
+
+[node name="_blank01" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=367732633]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="ChipLocationsPerLevel" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1220023027]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Chip Locations Per Level"
+metadata/_edit_use_anchors_ = true
+
+[node name="ChipLocationsPerLevelInput" type="SpinBox" parent="Form/ScrollContainer/FormContainer" unique_id=1285085760]
+layout_mode = 2
+max_value = 15.0
+
+[node name="_blank02" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1574702353]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="DisplaySettings" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=476368231]
+layout_mode = 2
+
+[node name="ChipLocationDisplay" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/DisplaySettings" unique_id=1698208263]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/DisplaySettings/ChipLocationDisplay" unique_id=1527064238]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Chip Location Display"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="OptionButton" parent="Form/ScrollContainer/FormContainer/DisplaySettings/ChipLocationDisplay" unique_id=1912520192]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../../ChipLocationsPerLevelInput")
+focus_neighbor_right = NodePath("../../PlayerSprite/Input")
+focus_neighbor_bottom = NodePath("../../../FillerModifiers/AsItems/Input")
+focus_next = NodePath("../../PlayerSprite/Input")
+focus_previous = NodePath("../../../ChipLocationsPerLevelInput")
+selected = 0
+item_count = 4
+popup/item_0/text = "Random"
+popup/item_0/icon = SubResource("AtlasTexture_8fp2m")
+popup/item_0/id = 3
+popup/item_1/text = "True"
+popup/item_1/icon = SubResource("AtlasTexture_07bw8")
+popup/item_1/id = 0
+popup/item_2/text = "Vague"
+popup/item_2/icon = SubResource("AtlasTexture_ej0pp")
+popup/item_2/id = 1
+popup/item_3/text = "Hidden"
+popup/item_3/icon = SubResource("AtlasTexture_xcp5l")
+popup/item_3/id = 2
+
+[node name="PlayerSprite" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/DisplaySettings" unique_id=206782523]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/DisplaySettings/PlayerSprite" unique_id=1348383598]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Player Sprite"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="OptionButton" parent="Form/ScrollContainer/FormContainer/DisplaySettings/PlayerSprite" unique_id=415248448]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../ChipLocationDisplay/Input")
+focus_neighbor_top = NodePath("../../../ChipLocationsPerLevelInput")
+focus_neighbor_bottom = NodePath("../../../FillerModifiers/AsTraps/Input")
+focus_next = NodePath("../../../FillerModifiers/AsItems/Input")
+focus_previous = NodePath("../../ChipLocationDisplay/Input")
+selected = 0
+item_count = 9
+popup/item_0/text = "Random"
+popup/item_0/icon = SubResource("AtlasTexture_17u8b")
+popup/item_0/id = 8
+popup/item_1/text = "Chip"
+popup/item_1/icon = SubResource("AtlasTexture_5gwsq")
+popup/item_1/id = 0
+popup/item_2/text = "Teeth"
+popup/item_2/icon = SubResource("AtlasTexture_4aab2")
+popup/item_2/id = 1
+popup/item_3/text = "Tank"
+popup/item_3/icon = SubResource("AtlasTexture_27pf2")
+popup/item_3/id = 2
+popup/item_4/text = "Glider"
+popup/item_4/icon = SubResource("AtlasTexture_47lgs")
+popup/item_4/id = 3
+popup/item_5/text = "Bug"
+popup/item_5/icon = SubResource("AtlasTexture_qbvk1")
+popup/item_5/id = 4
+popup/item_6/text = "Paramecium"
+popup/item_6/icon = SubResource("AtlasTexture_3rr3i")
+popup/item_6/id = 5
+popup/item_7/text = "Fireball"
+popup/item_7/icon = SubResource("AtlasTexture_hrj7n")
+popup/item_7/id = 6
+popup/item_8/text = "Walker"
+popup/item_8/icon = SubResource("AtlasTexture_s6gyk")
+popup/item_8/id = 7
+
+[node name="_blank03" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=244261446]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="FillerModifiers" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=308931169]
+layout_mode = 2
+
+[node name="AsItems" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/FillerModifiers" unique_id=440338296]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/FillerModifiers/AsItems" unique_id=1173319027]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "% of filler as Items"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="SpinBox" parent="Form/ScrollContainer/FormContainer/FillerModifiers/AsItems" unique_id=878497831]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../../DisplaySettings/ChipLocationDisplay/Input")
+focus_neighbor_right = NodePath("../../AsTraps/Input")
+focus_neighbor_bottom = NodePath("../../../DeathLink/SendProbability/Input")
+focus_next = NodePath("../../AsTraps/Input")
+focus_previous = NodePath("../../../DisplaySettings/PlayerSprite/Input")
+suffix = "%"
+
+[node name="AsTraps" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/FillerModifiers" unique_id=1430644758]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/FillerModifiers/AsTraps" unique_id=1714769474]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "% of filler as Traps"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="SpinBox" parent="Form/ScrollContainer/FormContainer/FillerModifiers/AsTraps" unique_id=1097728043]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../AsItems/Input")
+focus_neighbor_top = NodePath("../../../DisplaySettings/PlayerSprite/Input")
+focus_neighbor_bottom = NodePath("../../../DeathLink/ReceiveProbability/Input")
+focus_next = NodePath("../../../DeathLink/SendProbability/Input")
+focus_previous = NodePath("../../AsItems/Input")
+suffix = "%"
+
+[node name="_blank04" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1511421967]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="DeathLink" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=70631800]
+layout_mode = 2
+
+[node name="SendProbability" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/DeathLink" unique_id=1363000275]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/DeathLink/SendProbability" unique_id=1762020183]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "Death Link Send Probability"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="SpinBox" parent="Form/ScrollContainer/FormContainer/DeathLink/SendProbability" unique_id=199571010]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../../FillerModifiers/AsItems/Input")
+focus_neighbor_right = NodePath("../../ReceiveProbability/Input")
+focus_neighbor_bottom = NodePath("../../../CruelTimeItemsInput")
+focus_next = NodePath("../../ReceiveProbability/Input")
+focus_previous = NodePath("../../../FillerModifiers/AsTraps/Input")
+suffix = "%"
+
+[node name="ReceiveProbability" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/DeathLink" unique_id=1423834355]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Form/ScrollContainer/FormContainer/DeathLink/ReceiveProbability" unique_id=317172830]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "Death Link Receive Probability"
+metadata/_edit_use_anchors_ = true
+
+[node name="Input" type="SpinBox" parent="Form/ScrollContainer/FormContainer/DeathLink/ReceiveProbability" unique_id=1315073857]
+layout_mode = 2
+focus_neighbor_left = NodePath("../../SendProbability/Input")
+focus_neighbor_top = NodePath("../../../FillerModifiers/AsTraps/Input")
+focus_neighbor_bottom = NodePath("../../../CruelTimeItemsInput")
+focus_next = NodePath("../../../CruelTimeItemsInput")
+focus_previous = NodePath("../../SendProbability/Input")
+suffix = "%"
+
+[node name="_blank05" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1454640523]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="CruelTimeItems" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=2064828747]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Cruel Time Items"
+metadata/_edit_use_anchors_ = true
+
+[node name="CruelTimeItemsInput" type="OptionButton" parent="Form/ScrollContainer/FormContainer" unique_id=145188875]
+layout_mode = 2
+focus_neighbor_top = NodePath("../DeathLink/SendProbability/Input")
+focus_next = NodePath("../Names/SlotName/Input")
+focus_previous = NodePath("../DeathLink/ReceiveProbability/Input")
+selected = 0
+item_count = 3
+popup/item_0/text = "Random"
+popup/item_0/icon = SubResource("AtlasTexture_gfmu0")
+popup/item_0/id = 0
+popup/item_1/text = "Enabled"
+popup/item_1/icon = SubResource("AtlasTexture_25sbi")
+popup/item_1/id = 1
+popup/item_2/text = "Disabled"
+popup/item_2/id = 2
+
+[node name="_blank06" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=558360153]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="HelpText" type="RichTextLabel" parent="." unique_id=1535201420]
+offset_left = 637.0
+offset_top = 35.0
+offset_right = 932.0
+offset_bottom = 513.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5gwsq")
+
+[node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("6_4aab2")]

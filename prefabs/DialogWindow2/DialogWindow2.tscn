@@ -8,6 +8,7 @@ visible = false
 script = ExtResource("1_t0hj0")
 
 [node name="InputBlocker" type="Button" parent="." unique_id=318729437]
+visible = false
 modulate = Color(1, 1, 1, 0)
 offset_right = 1159.0
 offset_bottom = 655.0

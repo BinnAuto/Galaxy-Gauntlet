@@ -125,6 +125,7 @@ public partial class DialogWindow2 : Node2D
 	{
 		GGLogger.DebugLogToFile("Displaying dialog window.");
 		GGLogger.DebugLogToFile($"Dialog content: {content}");
+		InputBlocker.Visible = true;
 		switch (dialogButtonType)
 		{
 			case DialogButtonType.OK:
@@ -153,6 +154,7 @@ public partial class DialogWindow2 : Node2D
 		GGLogger.DebugLogToFile("Hiding dialog window.");
 		OKDialog.Hide();
 		YesNoDialog.Hide();
+		InputBlocker.Visible = false;
 		Visible = false;
 	}
 

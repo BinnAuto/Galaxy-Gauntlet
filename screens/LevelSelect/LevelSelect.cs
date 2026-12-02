@@ -248,7 +248,7 @@ public partial class LevelSelect : Node2D
 		if(GameData.GameMode == GameMode.QuickPlay)
         {
             GGLogger.LogToFile("Loading title menu screen.");
-            GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
+            GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
 			return;
 		}
 
@@ -259,7 +259,7 @@ public partial class LevelSelect : Node2D
 		{
 			await GameData.Archipelago.DisconnectFromServer();
 			GGLogger.LogToFile("Loading title menu screen.");
-			GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleMenu);
+			GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
 		};
 		DialogWindow2.NoButtonPressed += DialogWindow2.HideDialog;
 	}

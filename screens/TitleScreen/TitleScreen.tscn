@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://8r3s4jy05y20"]
+
+[ext_resource type="Script" uid="uid://151tujm1615n" path="res://screens/TitleScreen/TitleScreen.cs" id="1_3uaeq"]
+[ext_resource type="Texture2D" uid="uid://bsxrhutvmotpj" path="res://images/ui/pixel.png" id="2_2aqfj"]
+[ext_resource type="Texture2D" uid="uid://csb738ivl2a0a" path="res://images/ui/gradient.png" id="3_kbihu"]
+[ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="5_1dai7"]
+[ext_resource type="PackedScene" uid="uid://bry1dtc33llfs" path="res://screens/TitleScreen/TitleMenu/TitleMenu.tscn" id="6_dvbc1"]
+[ext_resource type="PackedScene" uid="uid://bwojv6t5j1nxu" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoMenu.tscn" id="7_mqb86"]
+[ext_resource type="PackedScene" uid="uid://v3ubcpqlnx7o" path="res://screens/TitleScreen/SettingsMenu/SettingsMenu.tscn" id="7_uow2s"]
+
+[node name="TitleScreen" type="Node2D" unique_id=2080773549]
+script = ExtResource("1_3uaeq")
+
+[node name="Pixel" type="Sprite2D" parent="." unique_id=1983236207]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(577.125, 322.375)
+scale = Vector2(1164.2499, 659.25)
+texture = ExtResource("2_2aqfj")
+
+[node name="Gradient" type="Sprite2D" parent="." unique_id=610181078]
+modulate = Color(0, 0, 0.38039216, 1)
+texture_filter = 2
+position = Vector2(579, 514)
+scale = Vector2(1168, 515.75)
+texture = ExtResource("3_kbihu")
+
+[node name="Music" parent="." unique_id=1124690937 instance=ExtResource("5_1dai7")]
+SourceFolder = "./custom/music/menu"
+IncludeSharedFiles = false
+
+[node name="SettingsMenu" parent="." unique_id=734651977 instance=ExtResource("7_uow2s")]
+visible = false
+
+[node name="ArchipelagoMenu" parent="." unique_id=1982779258 instance=ExtResource("7_mqb86")]
+visible = false
+
+[node name="TitleMenu" parent="." unique_id=1382365126 instance=ExtResource("6_dvbc1")]

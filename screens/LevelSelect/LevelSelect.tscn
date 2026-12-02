@@ -42,6 +42,7 @@ offset_top = 7.0
 offset_right = 453.0
 offset_bottom = 557.0
 draw_focus_border = true
+scroll_hint_mode = 1
 
 [node name="GridContainer" type="GridContainer" parent="Control/ScrollContainer" unique_id=315390617]
 layout_mode = 2
@@ -84,7 +85,7 @@ offset_left = 11.0
 offset_top = 580.0
 offset_right = 19.0
 offset_bottom = 588.0
-ButtonText = "Back to Title"
+ButtonText = "Back"
 FontSize = 30
 
 [node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("8_5ubwq")]

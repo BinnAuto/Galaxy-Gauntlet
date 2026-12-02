@@ -50,7 +50,8 @@ public partial class UIButton : Control
 			SetButtonText(ButtonText);
 			Button.Pressed += OnButtonPressed;
 			Button.MouseEntered += OnButtonHovered;
-			Button.AddThemeFontSizeOverride("font_size", FontSize);
+			Button.MouseExited += OnButtonMouseExit;
+            Button.AddThemeFontSizeOverride("font_size", FontSize);
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(UIButton)} prefab.");
 		}
 		catch(Exception e)
@@ -117,5 +118,11 @@ public partial class UIButton : Control
 		}
 
 		Hovered.Invoke();
+	}
+
+
+	private void OnButtonMouseExit()
+	{
+		MouseExited.Invoke();
 	}
 }

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bry1dtc33llfs"]
+
+[ext_resource type="Texture2D" uid="uid://i4kd8yus7bt0" path="res://images/ui/logo.png" id="1_1tykr"]
+[ext_resource type="Script" uid="uid://bf8k1g1bft5qu" path="res://screens/TitleScreen/TitleMenu/TitleMenu2.cs" id="1_d6b33"]
+[ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="2_d6b33"]
+[ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="4_rfqyp"]
+
+[node name="TitleMenu" type="Node2D" unique_id=1382365126]
+script = ExtResource("1_d6b33")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1448717811]
+texture_filter = 2
+position = Vector2(579, 122)
+scale = Vector2(0.63870966, 0.63870966)
+texture = ExtResource("1_1tykr")
+
+[node name="Version" type="Label" parent="." unique_id=568077525]
+offset_left = 989.0
+offset_top = 203.0
+offset_right = 1029.0
+offset_bottom = 226.0
+horizontal_alignment = 2
+
+[node name="NewGameButton" parent="." unique_id=1721704438 instance=ExtResource("2_d6b33")]
+offset_left = 460.0
+offset_top = 304.0
+offset_right = 468.0
+offset_bottom = 312.0
+ButtonText = "New Game"
+FontSize = 30
+
+[node name="ContinueButton" parent="." unique_id=1245090074 instance=ExtResource("2_d6b33")]
+offset_left = 668.0
+offset_top = 304.0
+offset_right = 676.0
+offset_bottom = 312.0
+ButtonText = "Continue"
+FontSize = 30
+
+[node name="QuickPlayButton" parent="." unique_id=1746287230 instance=ExtResource("2_d6b33")]
+offset_left = 462.0
+offset_top = 375.0
+offset_right = 470.0
+offset_bottom = 383.0
+ButtonText = "Quick Play"
+FontSize = 30
+
+[node name="ArchipelagoButton" parent="." unique_id=1486412814 instance=ExtResource("2_d6b33")]
+offset_left = 452.0
+offset_top = 445.0
+offset_right = 460.0
+offset_bottom = 453.0
+ButtonText = "Archipelago"
+FontSize = 30
+
+[node name="SettingsButton" parent="." unique_id=803276881 instance=ExtResource("2_d6b33")]
+offset_left = 480.0
+offset_top = 515.0
+offset_right = 488.0
+offset_bottom = 523.0
+ButtonText = "Settings"
+FontSize = 30
+
+[node name="ExitButton" parent="." unique_id=2112962908 instance=ExtResource("2_d6b33")]
+modulate = Color(1, 0.15134397, 0.10833255, 1)
+offset_left = 1069.0
+offset_top = 582.0
+offset_right = 1077.0
+offset_bottom = 590.0
+ButtonText = "Exit"
+FontSize = 30
+
+[node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("4_rfqyp")]

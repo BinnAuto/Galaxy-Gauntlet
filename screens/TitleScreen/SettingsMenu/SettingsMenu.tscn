@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://v3ubcpqlnx7o"]
+
+[ext_resource type="Script" uid="uid://cd6deh2yniwxv" path="res://screens/TitleScreen/SettingsMenu/SettingsMenu2.cs" id="1_wlkdg"]
+[ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="2_xuvnv"]
+[ext_resource type="PackedScene" uid="uid://b0l44g3u1jlr4" path="res://prefabs/UISlider/UISlider.tscn" id="3_pkwe3"]
+[ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="4_prd03"]
+[ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="5_n01ia"]
+
+[node name="SettingsMenu" type="Node2D" unique_id=734651977]
+script = ExtResource("1_wlkdg")
+
+[node name="CancelButton" parent="." unique_id=1721704438 instance=ExtResource("2_xuvnv")]
+offset_left = 17.0
+offset_top = 571.0
+offset_right = 25.0
+offset_bottom = 579.0
+ButtonText = "Back"
+FontSize = 30
+
+[node name="SaveButton" parent="." unique_id=1160826997 instance=ExtResource("2_xuvnv")]
+modulate = Color(0.15294118, 1, 0.10980392, 1)
+offset_left = 1041.0
+offset_top = 571.0
+offset_right = 1049.0
+offset_bottom = 579.0
+ButtonText = "Save"
+FontSize = 30
+
+[node name="MasterVolume" parent="." unique_id=14717822 instance=ExtResource("3_pkwe3")]
+LabelText = "Master Volume"
+Maximum = 150.0
+ValueLabelSuffix = "%"
+
+[node name="MusicVolume" parent="." unique_id=1488524031 instance=ExtResource("3_pkwe3")]
+position = Vector2(0, 120)
+LabelText = "Music Volume"
+Maximum = 150.0
+ValueLabelSuffix = "%"
+
+[node name="SoundEffectsVolume" parent="." unique_id=1114920369 instance=ExtResource("3_pkwe3")]
+position = Vector2(0, 240)
+LabelText = "Sound Effects Volume"
+Maximum = 150.0
+ValueLabelSuffix = "%"
+
+[node name="WindowSize" parent="." unique_id=1038368583 instance=ExtResource("3_pkwe3")]
+position = Vector2(400, 0)
+LabelText = "Window Size"
+InitialValue = 1.0
+Minimum = 1.0
+Maximum = 4.0
+ValueLabelSuffix = "x"
+
+[node name="Music" parent="." unique_id=1124690937 instance=ExtResource("4_prd03")]
+SourceFolder = "./custom/music/menu"
+IncludeSharedFiles = false
+
+[node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("5_n01ia")]
+
+[node name="DebugLogging" type="CheckButton" parent="." unique_id=1846756783]
+offset_left = 400.0
+offset_top = 160.0
+offset_right = 633.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "Debug Logging"
+
+[node name="SFXTestButton" parent="." unique_id=1889430417 instance=ExtResource("2_xuvnv")]
+offset_left = 339.0
+offset_top = 287.0
+offset_right = 347.0
+offset_bottom = 295.0
+ButtonText = "Test"
+FontSize = 30
+
+[node name="SFXPlayer" type="AudioStreamPlayer2D" parent="." unique_id=623282072]
+bus = &"Sound Effects"

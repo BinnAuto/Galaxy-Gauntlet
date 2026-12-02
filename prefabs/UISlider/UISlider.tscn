@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b0l44g3u1jlr4"]
 
-[ext_resource type="Script" uid="uid://bmbrybsnqttxa" path="res://prefabs/UISlider/UISlider.cs" id="1_e8fp1"]
+[ext_resource type="Script" uid="uid://bmuj7viueb6xu" path="res://prefabs/UISlider/UISlider.cs" id="1_e8fp1"]
 
-[node name="UiSlider" type="Node2D" unique_id=14717822]
+[node name="UiSlider" type="Node2D" unique_id=1952294329]
 script = ExtResource("1_e8fp1")
 
 [node name="TitleLabel" type="Label" parent="." unique_id=15817271]
