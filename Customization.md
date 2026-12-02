@@ -14,6 +14,7 @@ Galaxy Gauntlet does not come with its own music, but it does support loading cu
  - ``game`` - Files in this folder will only be played when the player is in a level.
  - ``level_select`` - Files in this folder will only be played when the player is on the level select screen.
  - ``menu`` - Files in this folder will only be played when the player is on the title menu or other menu screens.
+ - Music files in the root ``custom/music`` folder are added to all three music pools.
 
 ## Sound Effects
 Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; Galaxy Gauntlet will randomly pick one to play when needed.
@@ -24,7 +25,7 @@ The prefix names are as follows:
  - ``BUTTON`` - Sound played when a button is pressed.
  - ``CHIP`` - Sound played when the player picks up a Chip item, defaulting to files starting with ``ITEM`` if no files are found.
  - ``DOOR`` - Sound played when the player opens a key door.
- - ``FIRE`` - Sound played when the player dies from a fire tile, defaulting to files starting with ``ITEM`` if no files are found.
+ - ``FIRE`` - Sound played when the player dies from a fire tile, defaulting to files starting with ``BUMMER`` if no files are found.
  - ``ITEM`` - Sound played when the player picks up an item.
  - ``SPLASH`` - Sound played when a monster dies from a water tile; or when the player dies from water, defaulting to files starting with ``BUMMER`` if no files are found.
  - ``BLUE_TELEPORT`` - Sound played when an entity reaches a blue teleporter tile, defaulting to files starting with ``TELEPORT`` if no files are found.
