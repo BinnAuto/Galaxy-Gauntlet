@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace GalaxyGauntlet.Common
 {
     public enum GameMode
@@ -47,20 +49,151 @@ namespace GalaxyGauntlet.Common
 
         public static class SoundEffects
         {
+            public const string Beep = "BEEP";
+            public const string Bloop = "BLOOP";
+
+            /// <summary>
+            /// Played when a bomb explodes
+            /// </summary>
             public const string Boom = "BOOM";
+
+            /// <summary>
+            /// Played as the generic player death noise.
+            /// </summary>
             public const string Bummer = "BUMMER";
+
+            /// <summary>
+            /// Played when a player dies to fire.
+            /// </summary>
+            public const string Burn = "BURN";
+
+            /// <summary>
+            /// Played when a button is pressed.
+            /// </summary>
             public const string ButtonPressed = "BUTTON";
+
+            /// <summary>
+            /// Played when a chip item is collected. Takes precedence
+            /// over ITEM and GET sound effects.
+            /// </summary>
             public const string Chip = "CHIP";
+
+            /// <summary>
+            /// Played when a dirt tile is stepped on.
+            /// </summary>
+            public const string Dirt = "DIRT";
+
+            /// <summary>
+            /// Played when a key door is unlocked.
+            /// </summary>
             public const string Door = "DOOR";
+
+            /// <summary>
+            /// Played when the player reaches the exit tile.
+            /// </summary>
+            public const string Exit = "EXIT";
+
+            /// <summary>
+            /// Played when the player is walking on fire tiles with 
+            /// fire boots on.
+            /// </summary>
             public const string Fire = "FIRE";
+
+            /// <summary>
+            /// Played when an item is collected.
+            /// </summary>
+            public const string Get = "GET";
+
+            /// <summary>
+            /// Played when the player is walking on ice with ice 
+            /// skates on.
+            /// </summary>
+            public const string Ice = "ICE";
+
+            /// <summary>
+            /// Played when an item is collected. Takes precedence
+            /// over GET sound effects.
+            /// </summary>
             public const string Item = "ITEM";
+
+            /// <summary>
+            /// Played when a player opens a key door.
+            /// </summary>
+            public const string KeyDoor = "KEY_DOOR";
+
+            /// <summary>
+            /// Played when a recessed wall tile transforms into a wall.
+            /// </summary>
+            public const string NewWall = "NEWWALL";
+
+            /// <summary>
+            /// Played when a player pushes a dirt block.
+            /// </summary>
+            public const string Push = "PUSH";
+
+            /// <summary>
+            /// Played when a creature is slipping on ice.
+            /// </summary>
+            public const string Slide = "SLIDE";
+
+            /// <summary>
+            /// Played when the player opens the socket door.
+            /// </summary>
+            public const string Socket = "SOCKET";
+
+            /// <summary>
+            /// Played when a creature dies to water.
+            /// </summary>
             public const string Splash = "SPLASH";
-            public const string BlueTeleporter = "BLUE_TELEPORT";
-            public const string RedTeleporter = "RED_TELEPORT";
-            public const string GreenTeleporter = "GREEN_TELEPORT";
-            public const string YellowTeleporter = "YELLOW_TELEPORT";
+
+            /// <summary>
+            /// Played when a creature goes through a blue teleporter.
+            /// Takes precedence over TELEPORT sound effects.
+            /// </summary>
+            public const string BlueTeleporter = "BLUETELEPORT";
+
+            /// <summary>
+            /// Played when a creature goes through a red teleporter.
+            /// Takes precedence over TELEPORT sound effects.
+            /// </summary>
+            public const string RedTeleporter = "REDTELEPORT";
+
+            /// <summary>
+            /// Played when a creature goes through a green teleporter.
+            /// Takes precedence over TELEPORT sound effects.
+            /// </summary>
+            public const string GreenTeleporter = "GREENTELEPORT";
+
+            /// <summary>
+            /// Played when a creature goes through a yellow teleporter.
+            /// Takes precedence over TELEPORT sound effects.
+            /// </summary>
+            public const string YellowTeleporter = "YELLOWTELEPORT";
+
+            /// <summary>
+            /// Played when a creature goes through a teleporter.
+            /// </summary>
             public const string Teleporter = "TELEPORT";
-            public const string UnlockDoor = "UNLOCK_DOOR";
+
+            /// <summary>
+            /// Played when a player loses items to a thief.
+            /// </summary>
+            public const string Thief = "THIEF";
+
+            /// <summary>
+            /// Played when a player walks into an immovable wall.
+            /// </summary>
+            public const string Wall = "WALL";
+
+            /// <summary>
+            /// Played when a player walks on a water tile with flippers on.
+            /// </summary>
+            public const string Water = "WATER";
+
+            /// <summary>
+            /// Played when the player reaches the exit tile.
+            /// Takes precedence over EXIT sound effects.
+            /// </summary>
             public const string Win = "WIN";
         }
 

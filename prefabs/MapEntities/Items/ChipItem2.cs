@@ -56,7 +56,7 @@ public partial class ChipItem2(Vector2I coordinate) : MapItem2(coordinate)
 
             ArchipelagoSprite = new()
             {
-                SpriteFrames = GameData.ArchipelagoSpriteFrames,
+                SpriteFrames = GameData.CustomContent.ArchipelagoSpriteFrames,
                 TextureFilter = TextureFilterEnum.Nearest,
                 ZAsRelative = true,
                 Frame = spriteFrameIndex

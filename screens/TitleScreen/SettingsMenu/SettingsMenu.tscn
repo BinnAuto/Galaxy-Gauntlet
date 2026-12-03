@@ -66,6 +66,14 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "Debug Logging"
 
+[node name="ReloadCustomContentButton" parent="." unique_id=980939387 instance=ExtResource("2_xuvnv")]
+offset_left = 20.0
+offset_top = 394.0
+offset_right = 28.0
+offset_bottom = 402.0
+ButtonText = "Reload Custom Content"
+FontSize = 30
+
 [node name="SFXTestButton" parent="." unique_id=1889430417 instance=ExtResource("2_xuvnv")]
 offset_left = 339.0
 offset_top = 287.0

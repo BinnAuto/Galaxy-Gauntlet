@@ -35,7 +35,7 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 			GGLogger.DebugLogToFile($"Readying {nameof(MapObject2)} prefab. ({MapObjectName} at {Coordinate})");
 			// Construct Sprite object
 			Name = $"GG_{MapObjectName}";
-			var spriteFrames = GameData.SpriteFrames 
+			var spriteFrames = GameData.CustomContent.SpriteFrames 
 				?? (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
 			Sprite = new()
 			{
@@ -121,48 +121,14 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public void PlaySoundEffect(params string[] soundNames)
 	{
-		string[] acceptedFileExtensions = [".mp3", ".wav"];
-		string audioDirectory = "./custom/audio";
-		foreach(string soundName in soundNames)
+		var audioStream = GameData.CustomContent.GetSoundEffect(soundNames);
+		if(audioStream is null)
 		{
-			List<string> files = [];
-			GGLogger.DebugLogToFile($"Locating sound effect file for sound \"{soundName}\"");
-			foreach(string extension in acceptedFileExtensions)
-			{
-				var audioFiles = Directory.GetFiles(audioDirectory, $"{soundName}*{extension}");
-				files.AddRange(audioFiles);
-			}
-			if(files.Count == 0)
-			{
-				continue;
-			}
-
-			RandomNumberGenerator rng = new();
-			string file = files[rng.RandiRange(0, files.Count - 1)];
-			byte[] fileBytes = File.ReadAllBytes(file);
-			string fileExtension = Path.GetExtension(file).ToLower();
-			AudioStream stream = fileExtension switch
-			{
-				".mp3" => new AudioStreamMP3()
-				{
-					Data = fileBytes,
-					Loop = false
-				},
-				".wav" => new AudioStreamWav()
-				{
-					Data = fileBytes,
-					LoopMode = AudioStreamWav.LoopModeEnum.Disabled,
-					Format = AudioStreamWav.FormatEnum.Format16Bits,
-					MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(file)
-				},
-				_ => throw new($"Audio file extension {fileExtension} is not supported")
-			};
-
-			Audio.Stream = stream;
-			GGLogger.DebugLogToFile($"Playing sound effect at {Audio.GlobalPosition} from {file}");
-			Audio.Play();
 			return;
 		}
+
+		Audio.Stream = audioStream;
+		Audio.Play();
 	}
 
 

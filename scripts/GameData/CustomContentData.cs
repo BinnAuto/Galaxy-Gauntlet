@@ -1,0 +1,554 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace GalaxyGauntlet.scripts
+{
+    public static partial class GameData
+    {
+        public static CustomContentData CustomContent = new();
+    }
+
+    public class CustomContentData
+    {
+        public SpriteFrames SpriteFrames;
+
+        public SpriteFrames ArchipelagoSpriteFrames;
+
+        public Godot.Color? TileTransparentColor;
+
+        public Dictionary<string, List<AudioStream>> MusicStreams = [];
+
+        public Dictionary<string, List<AudioStream>> SoundEffects = [];
+
+        private const string CustomRootFolder = "./custom";
+
+        private const string AudioFolder = $"{CustomRootFolder}/audio";
+
+        private const string ImagesFolder = $"{CustomRootFolder}/images";
+
+        private const string MusicRootFolder = $"{CustomRootFolder}/music";
+
+        private const string MenuMusicFolder = "menu";
+
+        private const string GameMusicFolder = "game";
+
+        private const string LevelSelectMusicFolder = "level_select";
+
+        private readonly string[] AudioFileExtensions = [".mp3"]; //, ".wav", ".ogg"];
+
+        public CustomContentData()
+        {
+            BuildContentDirectories();
+            ReloadCustomContent();
+        }
+
+
+        public void ReloadCustomContent()
+        {
+            MusicStreams.Clear();
+            SoundEffects.Clear();
+            LoadSpriteFrames();
+            LoadMusicFiles();
+            LoadSoundEffects();
+        }
+
+
+        public AudioStream GetRandomSoundEffect()
+        {
+            List<AudioStream> audioStreams = [];
+            foreach(var kvp in SoundEffects)
+            {
+                audioStreams.AddRange(kvp.Value);
+            }
+            if(audioStreams.Count == 0)
+            {
+                return null;
+            }
+
+            RandomNumberGenerator rng = new();
+            int selectedIndex = rng.RandiRange(0, audioStreams.Count - 1);
+            return audioStreams[selectedIndex];
+        }
+
+
+        public AudioStream GetMusicAudioStream(string folderName)
+        {
+            GGLogger.DebugLogToFile($"Getting music stream from folder {folderName}...");
+            if(false == MusicStreams.ContainsKey(folderName))
+            {
+                GGLogger.DebugLogToFile("No streams found from that folder.");
+                return null;
+            }
+
+            RandomNumberGenerator rng = new();
+            int selectedIndex = rng.RandiRange(0, MusicStreams[folderName].Count - 1);
+            return MusicStreams[folderName][selectedIndex];
+        }
+
+
+        public AudioStream GetSoundEffect(params string[] filePrefixes)
+        {
+            GGLogger.DebugLogToAll($"Getting sound effect from {string.Join(",", filePrefixes)}");
+            foreach(string prefix in filePrefixes)
+            {
+                if(false == SoundEffects.ContainsKey(prefix))
+                {
+                    continue;
+                }
+
+                var soundEffects = SoundEffects[prefix];
+                if(soundEffects.Count == 1)
+                {
+                    return soundEffects[0];
+                }
+
+                RandomNumberGenerator rng = new();
+                int selectedIndex = rng.RandiRange(0, soundEffects.Count - 1);
+                return soundEffects[selectedIndex];
+            }
+
+            return null;
+        }
+
+
+        private static void BuildContentDirectories()
+        {
+            GGLogger.DebugLogToFile("Building custom content directories...");
+            Directory.CreateDirectory(CustomRootFolder);
+            Directory.CreateDirectory(MusicRootFolder);
+            Directory.CreateDirectory($"{MusicRootFolder}/{MenuMusicFolder}");
+            Directory.CreateDirectory($"{MusicRootFolder}/{LevelSelectMusicFolder}");
+            Directory.CreateDirectory($"{MusicRootFolder}/{GameMusicFolder}");
+            Directory.CreateDirectory(AudioFolder);
+            Directory.CreateDirectory(ImagesFolder);
+            GGLogger.DebugLogToFile("Successfully created custon content directories.");
+        }
+
+
+
+        private void LoadSpriteFrames()
+        {
+            try
+            {
+                GGLogger.DebugLogToFile("Loading sprite frames");
+
+                #region Loading Tile Sprites
+
+                SpriteFrames spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
+                string customSpritePath = $"{ImagesFolder}/sprites.png";
+                if (File.Exists(customSpritePath))
+                {
+                    try
+                    {
+                        GGLogger.DebugLogToFile($"Custom tile sprite sheet found at {customSpritePath}.");
+                        Vector2I minDimensions = new(512, 1024);
+                        var image = Image.LoadFromFile(customSpritePath);
+                        TileTransparentColor = image.GetPixel(0, 0); // TODO: Use shader to convert nontransparent color to transparent.
+                        if (image.GetWidth() < minDimensions.X
+                            || image.GetHeight() < minDimensions.Y)
+                        {
+                            throw new($"The custom sprite sheet is too small. It must be at least {minDimensions.X} pixels wide and {minDimensions.Y} pixels high.");
+                        }
+
+                        var spriteSheet = ImageTexture.CreateFromImage(image);
+                        spriteFrames = new();
+
+                        #region Build default tile animation frames
+
+                        GGLogger.DebugLogToFile("Building animation \"default\"...");
+                        if (false == spriteFrames.HasAnimation("default"))
+                        {
+                            spriteFrames.AddAnimation("default");
+                        }
+                        spriteFrames.SetAnimationSpeed("default", 0);
+                        spriteFrames.SetAnimationLoop("default", false);
+                        for (int y = 0; y < 32; y++)
+                        {
+                            for (int x = 0; x < 16; x++)
+                            {
+                                AtlasTexture atlas = new()
+                                {
+                                    Atlas = spriteSheet,
+                                    Region = new(32 * x, 32 * y, 32, 32)
+                                };
+                                spriteFrames.AddFrame("default", atlas);
+                            }
+                        }
+
+                        #endregion
+
+                        #region Build Thin Wall animation frames
+
+                        GGLogger.DebugLogToFile("Building animation \"thin_wall\"...");
+                        if (false == spriteFrames.HasAnimation("thin_wall"))
+                        {
+                            spriteFrames.AddAnimation("thin_wall");
+                        }
+                        spriteFrames.SetAnimationSpeed("thin_wall", 0);
+                        spriteFrames.SetAnimationLoop("thin_wall", false);
+                        Vector2I[] wallCoordinates = [
+                            new(32, 320),
+                            new(48, 320),
+                            new(80, 320),
+                            new(80, 336),
+                            new(32, 336),
+                            new(48, 336),
+                            new(64, 320),
+                            new(64, 336)
+                        ];
+                        foreach (var coordinate in wallCoordinates)
+                        {
+                            AtlasTexture atlas = new()
+                            {
+                                Atlas = spriteSheet,
+                                Region = new(coordinate.X, coordinate.Y, 16, 16)
+                            };
+                            spriteFrames.AddFrame("thin_wall", atlas);
+                        }
+
+                        #endregion
+
+                        #region Build Letter animation frames
+
+                        GGLogger.DebugLogToFile("Building animation \"letters\"...");
+                        if (false == spriteFrames.HasAnimation("letters"))
+                        {
+                            spriteFrames.AddAnimation("letters");
+                        }
+                        spriteFrames.SetAnimationSpeed("letters", 0);
+                        spriteFrames.SetAnimationLoop("letters", false);
+                        for (int y = 0; y < 32; y++)
+                        {
+                            for (int x = 0; x < 2; x++)
+                            {
+                                AtlasTexture atlas = new()
+                                {
+                                    Atlas = spriteSheet,
+                                    Region = new(16 * x, 16 * y, 16, 16)
+                                };
+                                spriteFrames.AddFrame("letters", atlas);
+                            }
+                        }
+
+                        #endregion
+
+                        GGLogger.LogToAll("Successfully loaded custom tile sprite sheet.");
+                    }
+                    catch (Exception e)
+                    {
+                        GGLogger.LogException("Error occurred while loading custom tile sprite sheet", e);
+                        TileTransparentColor = null;
+                        GGLogger.DebugLogToFile("Falling back to default tile sprites");
+                        spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
+                    }
+                }
+                SpriteFrames = spriteFrames;
+
+                #endregion
+
+                #region Loading Archipelago Sprites
+
+                SpriteFrames archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
+                string archipelagoSpritePath = $"{ImagesFolder}/archipelago.png";
+                if (File.Exists(archipelagoSpritePath))
+                {
+                    try
+                    {
+                        GGLogger.DebugLogToFile($"Custom archipelago sprite sheet found at {archipelagoSpritePath}.");
+                        Vector2I minDimensions = new(64, 64);
+                        var image = Image.LoadFromFile(archipelagoSpritePath);
+                        if (image.GetWidth() < minDimensions.X
+                            || image.GetHeight() < minDimensions.Y)
+                        {
+                            throw new($"The custom sprite sheet is too small. It must be at least {minDimensions.X} pixels wide and {minDimensions.Y} pixels high.");
+                        }
+
+                        var spriteSheet = ImageTexture.CreateFromImage(image);
+                        archipelagoFrames = new();
+
+                        GGLogger.DebugLogToFile("Building animation \"default\"");
+                        if (false == archipelagoFrames.HasAnimation("default"))
+                        {
+                            archipelagoFrames.AddAnimation("default");
+                        }
+                        archipelagoFrames.SetAnimationSpeed("default", 0);
+                        archipelagoFrames.SetAnimationLoop("default", false);
+                        for (int y = 0; y < 2; y++)
+                        {
+                            for (int x = 0; x < 2; x++)
+                            {
+                                AtlasTexture atlas = new()
+                                {
+                                    Atlas = spriteSheet,
+                                    Region = new(32 * x, 32 * y, 32, 32)
+                                };
+                                archipelagoFrames.AddFrame("default", atlas);
+                            }
+                        }
+
+                        GGLogger.LogToAll("Successfully loaded custom archipelago sprite sheet.");
+                    }
+                    catch (Exception e)
+                    {
+                        GGLogger.LogException("Error occurred while loading custom Archipelago sprite sheet", e);
+                        TileTransparentColor = null;
+                        GGLogger.DebugLogToFile("Falling back to default archipelago sprites");
+                        archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
+                    }
+                }
+                ArchipelagoSpriteFrames = archipelagoFrames;
+
+                #endregion
+
+                GGLogger.DebugLogToFile("Successfully loaded sprite frames.");
+            }
+            catch (Exception error)
+            {
+                GGLogger.LogException("Error occurred while loading sprite frames", error);
+            }
+        }
+
+
+        private void LoadMusicFiles()
+        {
+            List<string> universalMusicFiles = [];
+            List<string> menuMusicFiles = [];
+            List<string> levelSelectMusicFiles = [];
+            List<string> gameMusicFiles = [];
+            foreach(var fileExtension in AudioFileExtensions)
+            {
+                universalMusicFiles.AddRange(Directory.GetFiles(MusicRootFolder, $"*{fileExtension}"));
+                menuMusicFiles.AddRange(Directory.GetFiles($"{MusicRootFolder}/{MenuMusicFolder}", $"*{fileExtension}"));
+                levelSelectMusicFiles.AddRange(Directory.GetFiles($"{MusicRootFolder}/{LevelSelectMusicFolder}", $"*{fileExtension}"));
+                gameMusicFiles.AddRange(Directory.GetFiles($"{MusicRootFolder}/{GameMusicFolder}", $"*{fileExtension}"));
+            }
+
+            List<AudioStream> universalMusicStreams = [];
+            foreach(var file in universalMusicFiles)
+            {
+                var audioStream = BuildAudioStream(file);
+                universalMusicStreams.Add(audioStream);
+            }
+            universalMusicStreams = universalMusicStreams.Where(e => e is not null).ToList();
+
+            List<AudioStream> menuMusicStreams = [];
+            foreach (var file in menuMusicFiles)
+            {
+                var audioStream = BuildAudioStream(file);
+                menuMusicStreams.Add(audioStream);
+            }
+            menuMusicStreams.AddRange(universalMusicStreams);
+            menuMusicStreams = menuMusicStreams.Where(e => e is not null).ToList();
+
+            List<AudioStream> levelSelectMusicStreams = [];
+            foreach (var file in levelSelectMusicFiles)
+            {
+                var audioStream = BuildAudioStream(file);
+                levelSelectMusicStreams.Add(audioStream);
+            }
+            levelSelectMusicStreams.AddRange(universalMusicStreams);
+            levelSelectMusicStreams = levelSelectMusicStreams.Where(e => e is not null).ToList();
+
+            List<AudioStream> gameMusicStreams = [];
+            foreach (var file in gameMusicFiles)
+            {
+                var audioStream = BuildAudioStream(file);
+                gameMusicStreams.Add(audioStream);
+            }
+            gameMusicStreams.AddRange(universalMusicStreams);
+            gameMusicStreams = gameMusicStreams.Where(e => e is not null).ToList();
+
+            MusicStreams = new Dictionary<string, List<AudioStream>> {
+                { MenuMusicFolder, menuMusicStreams }
+                , { LevelSelectMusicFolder, levelSelectMusicStreams }
+                , { GameMusicFolder, gameMusicStreams }
+            };
+        }
+
+
+        private void LoadSoundEffects()
+        {
+            List<string> sfxFiles = [];
+            foreach(var fileExtension in AudioFileExtensions)
+            {
+                sfxFiles.AddRange(Directory.GetFiles(AudioFolder, $"*{fileExtension}"));
+            }
+            if(sfxFiles.Count == 0)
+            {
+                return;
+            }
+
+            foreach(string file in sfxFiles)
+            {
+                string fileName = Path.GetFileNameWithoutExtension(file);
+                AudioStream audioStream = BuildAudioStream(file);
+                if(audioStream is null)
+                {
+                    continue;
+                }
+
+                if(fileName.StartsWith(GGConstants.SoundEffects.Beep, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Beep, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Bloop, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Beep, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Boom, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Boom, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Bummer, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Bummer, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Burn, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Burn, audioStream);
+                }
+                else if(fileName.StartsWith(GGConstants.SoundEffects.ButtonPressed, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.ButtonPressed, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Chip, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Chip, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Dirt, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Dirt, audioStream);
+                }
+                else if(fileName.StartsWith(GGConstants.SoundEffects.Door, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Door, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Exit, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Exit, audioStream);
+                }
+                else if(fileName.StartsWith(GGConstants.SoundEffects.Fire, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Fire, audioStream);
+                }
+                else if(fileName.StartsWith(GGConstants.SoundEffects.Get, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Get, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Ice, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Ice, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Item, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Item, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.NewWall, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.NewWall, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Push, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Push, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Slide, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Slide, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Socket, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Socket, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Splash, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Splash, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.BlueTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.BlueTeleporter, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.RedTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.RedTeleporter, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.GreenTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.GreenTeleporter, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.YellowTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.YellowTeleporter, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Teleporter, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Teleporter, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Thief, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Thief, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Wall, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Wall, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Water, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Water, audioStream);
+                }
+                else if (fileName.StartsWith(GGConstants.SoundEffects.Win, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Win, audioStream);
+                }
+            }
+        }
+
+
+        private void AddSoundEffect(string prefix, AudioStream audioStream)
+        {
+            if(false == SoundEffects.ContainsKey(prefix))
+            {
+                SoundEffects[prefix] = [];
+            }
+            SoundEffects[prefix].Add(audioStream);
+        }
+
+
+        private AudioStream BuildAudioStream(string filePath)
+        {
+            try
+            {
+                GGLogger.DebugLogToFile($"Building audio stream from file {filePath}...");
+                string extension = Path.GetExtension(filePath).ToLower();
+                byte[] fileBytes = File.ReadAllBytes(filePath);
+                switch (extension)
+                {
+                    case ".mp3":
+                        GGLogger.DebugLogToFile("Building MP3 stream");
+                        return new AudioStreamMP3() { Data = fileBytes };
+
+                    case ".wav":
+                        GGLogger.DebugLogToFile("Building WAV stream");
+                        return new AudioStreamWav()
+                        {
+                            Data = fileBytes,
+                            Format = AudioStreamWav.FormatEnum.Format16Bits,
+                            MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(filePath)
+                        };
+
+                    case ".ogg":
+                        GGLogger.DebugLogToFile("Building Ogg Vorbis stream");
+                        return new AudioStreamOggVorbis() { ResourcePath = filePath };
+
+                    default:
+                        GGLogger.DebugLogToFile($"File extension {extension} is not supported.");
+                        return null;
+                }
+            }
+            catch (Exception error)
+            {
+                GGLogger.LogException($"Error occurred while building audio stream", error);
+                return null;
+            }
+        }
+    }
+}

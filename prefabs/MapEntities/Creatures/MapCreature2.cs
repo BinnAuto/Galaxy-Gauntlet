@@ -957,7 +957,7 @@ public partial class MapCreature2(Vector2I coordinate) : MapObject2(coordinate)
                     FocusCreatureLog($"No, you cannot open the door.");
                     return false;
 				}
-				keyDoor.PlaySoundEffect(GGConstants.SoundEffects.UnlockDoor, GGConstants.SoundEffects.Door);
+				keyDoor.PlaySoundEffect(GGConstants.SoundEffects.KeyDoor, GGConstants.SoundEffects.Door);
 			}
 
 			if(destinationTile is BlueWallTile2 blueWall)

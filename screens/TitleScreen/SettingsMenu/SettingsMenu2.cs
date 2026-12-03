@@ -20,7 +20,9 @@ public partial class SettingsMenu2 : Node2D
 
 	private UIButton SFXTestButton;
 
-	private AudioStreamPlayer2D SFXPlayer;
+	private UIButton ReloadCustomContentButton;
+
+    private AudioStreamPlayer2D SFXPlayer;
 
 	private DialogWindow2 DialogWindow2;
 
@@ -79,7 +81,10 @@ public partial class SettingsMenu2 : Node2D
 			SFXTestButton = (UIButton)GetNode(nameof(SFXTestButton));
 			SFXTestButton.Pressed += OnSFXTest;
 
-			WindowSize = (UISlider)GetNode(nameof(WindowSize));
+			ReloadCustomContentButton = (UIButton)GetNode(nameof(ReloadCustomContentButton));
+			ReloadCustomContentButton.Pressed += OnReloadCustomContent;
+
+            WindowSize = (UISlider)GetNode(nameof(WindowSize));
 			WindowSize.Value = GameData.WindowMagnifier;
 
 			DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
@@ -162,23 +167,20 @@ public partial class SettingsMenu2 : Node2D
 
 	private void OnSFXTest()
 	{
-		string audioDirectory = "./custom/audio";
-		string[] files = Directory.GetFiles(audioDirectory, $"*.mp3");
-		if (files.Length == 0)
+		var stream = GameData.CustomContent.GetRandomSoundEffect();
+		if(stream is null)
 		{
 			return;
 		}
 
-		RandomNumberGenerator rng = new();
-		string file = files[rng.RandiRange(0, files.Length - 1)];
-		byte[] fileBytes = File.ReadAllBytes(file);
-		AudioStreamMP3 stream = new()
-		{
-			Data = fileBytes,
-			Loop = false
-		};
-		SFXPlayer.Stream = stream;
+        SFXPlayer.Stream = stream;
 		SFXPlayer.Play();
+	}
+
+
+	private void OnReloadCustomContent()
+	{
+		GameData.CustomContent.ReloadCustomContent();
 	}
 
 	#endregion

@@ -195,7 +195,7 @@ public partial class ThinWallOrCanopy2 : MapObject2
         {
             CanopySprite = new()
             {
-                SpriteFrames = GameData.SpriteFrames,
+                SpriteFrames = GameData.CustomContent.SpriteFrames,
                 TextureFilter = TextureFilterEnum.Nearest,
                 Frame = GGConstants.SpriteFrameIndexes.Canopy,
                 ZIndex = GGConstants.ZIndexes.Canopy
@@ -209,7 +209,7 @@ public partial class ThinWallOrCanopy2 : MapObject2
     {
         AnimatedSprite2D sprite = new()
         {
-            SpriteFrames = GameData.SpriteFrames,
+            SpriteFrames = GameData.CustomContent.SpriteFrames,
 			Animation = "thin_wall",
             TextureFilter = TextureFilterEnum.Nearest,
 			ZIndex = ZIndex + 1,

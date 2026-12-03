@@ -60,13 +60,6 @@ public partial class TitleScreen : Node2D
 		GGLogger.DebugLogToFile("Building local directories...");
 		Directory.CreateDirectory("./levels");
 		Directory.CreateDirectory("./logs");
-		Directory.CreateDirectory("./custom");
-		Directory.CreateDirectory("./custom/music");
-		Directory.CreateDirectory("./custom/music/menu");
-		Directory.CreateDirectory("./custom/music/level_select");
-		Directory.CreateDirectory("./custom/music/game");
-		Directory.CreateDirectory("./custom/audio");
-		Directory.CreateDirectory("./custom/images");
 		GGLogger.DebugLogToFile("Successfully created local directories.");
 	}
 

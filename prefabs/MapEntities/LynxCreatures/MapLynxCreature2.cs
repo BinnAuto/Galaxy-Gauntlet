@@ -798,7 +798,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					var keyDoor = (KeyDoorTile2)currentTile;
 					keyDoor.CanCreatureOpenDoor(this, true);
 					GameData.Map.SetTile(new FloorTile2(Coordinate));
-					PlaySoundEffect(GGConstants.SoundEffects.UnlockDoor, GGConstants.SoundEffects.Door);
+					PlaySoundEffect(GGConstants.SoundEffects.KeyDoor, GGConstants.SoundEffects.Door);
 					break;
 
 				case GGConstants.ByteCodes.Entities.ToolThief:
@@ -830,9 +830,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					case GGConstants.ByteCodes.Entities.Flippers:
 					case GGConstants.ByteCodes.Entities.Helmet:
 					case GGConstants.ByteCodes.Entities.SecretEye:
-						PlaySoundEffect($"Entity{currentItem.EntityID}", GGConstants.SoundEffects.Item);
+						PlaySoundEffect($"Entity{currentItem.EntityID}", GGConstants.SoundEffects.Get);
 						PickUpItem(currentItem);
-						GameData.Map.Tiles2[currentItem.Coordinate.X, currentItem.Coordinate.Y].PlaySoundEffect($"Entity{currentItem.EntityID}", GGConstants.SoundEffects.Item);
+						GameData.Map.Tiles2[currentItem.Coordinate.X, currentItem.Coordinate.Y].PlaySoundEffect($"Entity{currentItem.EntityID}", GGConstants.SoundEffects.Get);
 						break;
 
 					case GGConstants.ByteCodes.Entities.Chip:
@@ -842,7 +842,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 							var chipItem = (ChipItem2)currentItem;
 							GameData.OnChipCollected(chipItem);
                         }
-                        GameData.Map.Tiles2[currentItem.Coordinate.X, currentItem.Coordinate.Y].PlaySoundEffect(GGConstants.SoundEffects.Chip, GGConstants.SoundEffects.Item);
+                        GameData.Map.Tiles2[currentItem.Coordinate.X, currentItem.Coordinate.Y].PlaySoundEffect(GGConstants.SoundEffects.Chip, GGConstants.SoundEffects.Get);
 						break;
 				}
 			}

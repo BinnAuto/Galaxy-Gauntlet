@@ -318,6 +318,18 @@ namespace GalaxyGauntlet.scripts
 		}
 
 
+		public void PlaySoundEffect(Vector2I mapCoordinate, params string[] soundEffectPrefixes)
+		{
+			var tile = GetTile2(mapCoordinate);
+			if(tile is null)
+			{
+				return;
+			}
+
+			tile.PlaySoundEffect(soundEffectPrefixes);
+		}
+
+
 		public List<MapObject2> GetNewMapObjects()
 		{
 			lock(NewMapObjects)
