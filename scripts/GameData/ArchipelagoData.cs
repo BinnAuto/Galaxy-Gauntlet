@@ -141,7 +141,12 @@ namespace GalaxyGauntlet.scripts
 		{
 			get
 			{
-				return GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.LevelCompletionGoal, 0);
+				long result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.LevelCompletionGoal, 0);
+				if(result == 0)
+				{
+					result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.TotalLevelCount, 0);
+				}
+				return result;
 			}
 		}
 
@@ -242,6 +247,8 @@ namespace GalaxyGauntlet.scripts
 				EnableCruelTimeItems = (cruelTimeItems == 1);
 				ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
                 await ScoutAPLocations();
+				string apWorldVersion = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.APWorldVersion, "0.1.0 or earlier");
+				GGLogger.LogToFile($"AP World version {apWorldVersion}");
 				InitialProcessingComplete = true;
                 GGLogger.LogToFile("Successfully connected to Archipelago server");
 			}

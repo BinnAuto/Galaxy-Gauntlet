@@ -13,6 +13,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "import random",
                 "from BaseClasses import Tutorial",
                 "from worlds.AutoWorld import World, WebWorld",
+                "from .game_data import level_names",
                 "from .locations import all_locations",
                 "from . import items, locations, regions, rules, options as cc_options",
                 "",
@@ -74,8 +75,9 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "    def fill_slot_data(self):",
                 "        slot_data = {option_name: getattr(self.options, option_name).value for option_name in self.options.__dict__.keys()}",
                 $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.LevelHash}\"] = \"{stageHash}\"",
-                $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.GameVersion}\"] = \"{GGConstants.GameVersion.ToRawString()}\"",
+                $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.APWorldVersion}\"] = \"{GGConstants.APWorldVersion.ToRawString()}\"",
                 $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles}\"] = \"{string.Join("|", LevelOverrides.IgnoreFiles)}\"",
+                $"        slot_data[\"{GGConstants.Archipelago.SlotDataKeys.TotalLevelCount}\"] = len(level_names)",
                 "        return slot_data"
             ]);
 

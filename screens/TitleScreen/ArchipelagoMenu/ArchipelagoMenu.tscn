@@ -12,7 +12,7 @@
 [node name="ArchipelagoMenu" type="Node2D" unique_id=1982779258]
 script = ExtResource("1_saha0")
 
-[node name="ArchipelagoLogo" type="Sprite2D" parent="." unique_id=390054133]
+[node name="ArchipelagoIcon" type="Sprite2D" parent="." unique_id=390054133]
 self_modulate = Color(1, 1, 1, 0.23529412)
 position = Vector2(329.99994, 507)
 scale = Vector2(0.72147655, 0.7214765)

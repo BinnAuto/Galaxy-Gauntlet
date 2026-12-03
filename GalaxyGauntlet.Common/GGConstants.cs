@@ -23,7 +23,10 @@ namespace GalaxyGauntlet.Common
         public static string GameName = "Galaxy Gauntlet";
 
 
-        public static VersionNumber GameVersion = new("0.1.0");
+        public static VersionNumber GameVersion = new("0.1.1");
+
+
+        public static VersionNumber APWorldVersion = new("0.1.1");
 
 
         public static class AudioBuses
@@ -115,7 +118,8 @@ namespace GalaxyGauntlet.Common
                 public const string DeathLinkReceiveProbability = "death_link_receive_probability";
                 public const string ScoreGoal = "score_goal";
                 public const string LevelCompletionGoal = "level_completion_goal";
-                public const string GameVersion = "game_version";
+                public const string TotalLevelCount = "total_level_count";
+                public const string APWorldVersion = "ap_world_version";
                 public const string IgnoreLevelFiles = "ignore_level_files";
                 public const string SaveData = "save_data";
                 public const string CruelTimeItems = "cruel_time_items";

@@ -50,6 +50,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 levelNames.Add($"    \"Map {levelIndex} - {level.LevelName}\": {itemId++},");
                 levelIndex++;
             }
+            levelIndex--; // Get total level count
 
             string json = Global.ToJson(LevelDataSet);
             levelData.Add(json);
