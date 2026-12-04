@@ -179,6 +179,7 @@ public partial class GameplayScreen : Node
 		}
 		if(GameData.Map.TimeLimit != 0 && GameData.Level.Timer <= 0 && false == DialogWindow2.Visible)
 		{
+			GameData.Map.PlaySoundEffect(GameData.Level.PlayerCoordinate, GGConstants.SoundEffects.OutOfTime);
 			GameData.Level.DeathMessage = GGConstants.DeathMessages.OutOfTime;
 			OnPlayerDeath();
 		}
@@ -224,7 +225,9 @@ public partial class GameplayScreen : Node
 		var currentTile = GameData.Map.GetTile2(GameData.Level.PlayerCoordinate);
 		if (currentTile is ExitTile2) // It is assumed that a socket is blocking the exit, enforcing a chip requirement
 		{
-			currentTile.PlaySoundEffect(GGConstants.SoundEffects.Win);
+			GameData.Map.PlaySoundEffect(currentTile.Coordinate
+				, GGConstants.SoundEffects.Win
+				, GGConstants.SoundEffects.Exit);
 			GameData.OnLevelComplete();
 			DialogWindow2.ClearAllButtonEvents();
 			string dialogText = GetLevelScoreMessage();

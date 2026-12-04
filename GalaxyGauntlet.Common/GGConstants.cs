@@ -24,9 +24,7 @@ namespace GalaxyGauntlet.Common
     {
         public static string GameName = "Galaxy Gauntlet";
 
-
         public static VersionNumber GameVersion = new("0.1.1");
-
 
         public static VersionNumber APWorldVersion = new("0.1.1");
 
@@ -58,6 +56,11 @@ namespace GalaxyGauntlet.Common
             public const string Boom = "BOOM";
 
             /// <summary>
+            /// Played when a ball reverses direction.
+            /// </summary>
+            public const string Bounce = "BOUNCE";
+
+            /// <summary>
             /// Played as the generic player death noise.
             /// </summary>
             public const string Bummer = "BUMMER";
@@ -77,6 +80,11 @@ namespace GalaxyGauntlet.Common
             /// over ITEM and GET sound effects.
             /// </summary>
             public const string Chip = "CHIP";
+
+            /// <summary>
+            /// Played when an entity is cloned from a cloning machine.
+            /// </summary>
+            public const string Clone = "CLONE";
 
             /// <summary>
             /// Played when a dirt tile is stepped on.
@@ -125,6 +133,11 @@ namespace GalaxyGauntlet.Common
             /// Played when a recessed wall tile transforms into a wall.
             /// </summary>
             public const string NewWall = "NEWWALL";
+
+            /// <summary>
+            /// Played when the player dies from running out of time.
+            /// </summary>
+            public const string OutOfTime = "OUT_OF_TIME";
 
             /// <summary>
             /// Played when a player pushes a dirt block.
@@ -195,6 +208,12 @@ namespace GalaxyGauntlet.Common
             /// Takes precedence over EXIT sound effects.
             /// </summary>
             public const string Win = "WIN";
+
+
+            public static string EntitySoundEffectPrefix(int entityId)
+            {
+                return $"ENTITY{entityId:000}";
+            }
         }
 
 
@@ -432,7 +451,7 @@ namespace GalaxyGauntlet.Common
                 public const int GreenWall = 0x7D;
                 public const int FakeGreenWall = 0x7E;
                 public const int NotAllowedSign = 0x7F;
-                public const int DoublePointFlag = 0x80;
+                public const int PointFlag2X = 0x80;
                 public const int DirecitonalBlock = 0x81;
                 public const int FloorMimic = 0x82;
                 public const int GreenBomb = 0x83;

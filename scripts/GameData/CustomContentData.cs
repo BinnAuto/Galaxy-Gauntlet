@@ -390,115 +390,212 @@ namespace GalaxyGauntlet.scripts
                 if(fileName.StartsWith(GGConstants.SoundEffects.Beep, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Beep, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Bloop, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Bloop, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Beep, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Boom, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Boom, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Boom, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Bummer, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Bounce, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Bounce, audioStream);
+                    continue;
+                }
+                if (fileName.StartsWith(GGConstants.SoundEffects.Bummer, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Bummer, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Burn, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Burn, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Burn, audioStream);
+                    continue;
                 }
                 else if(fileName.StartsWith(GGConstants.SoundEffects.ButtonPressed, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.ButtonPressed, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Chip, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Chip, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Chip, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Dirt, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Dirt, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Dirt, audioStream);
+                    continue;
                 }
                 else if(fileName.StartsWith(GGConstants.SoundEffects.Door, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Door, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Exit, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Exit, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Exit, audioStream);
+                    continue;
                 }
                 else if(fileName.StartsWith(GGConstants.SoundEffects.Fire, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Fire, audioStream);
+                    continue;
                 }
                 else if(fileName.StartsWith(GGConstants.SoundEffects.Get, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Get, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Ice, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Ice, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Ice, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Item, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Item, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Item, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.NewWall, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.NewWall, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.NewWall, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Push, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.OutOfTime, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.OutOfTime, audioStream);
+                    continue;
+                }
+                if (fileName.StartsWith(GGConstants.SoundEffects.Push, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Push, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Slide, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Slide, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Slide, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Socket, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Socket, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Socket, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Splash, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Splash, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Splash, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.BlueTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.BlueTeleporter, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.BlueTeleporter, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.RedTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.RedTeleporter, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.RedTeleporter, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.GreenTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.GreenTeleporter, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.GreenTeleporter, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.YellowTeleporter, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.YellowTeleporter, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.YellowTeleporter, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Teleporter, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Teleporter, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Teleporter, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Thief, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Thief, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Thief, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Wall, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Wall, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Wall, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Water, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Water, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Water, audioStream);
+                    continue;
                 }
-                else if (fileName.StartsWith(GGConstants.SoundEffects.Win, StringComparison.InvariantCultureIgnoreCase))
+                if (fileName.StartsWith(GGConstants.SoundEffects.Win, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Win, audioStream);
+                    continue;
                 }
+
+                #region Register sound effects by entity id
+
+                int[] itemIDs = [
+                    // Items
+                    GGConstants.ByteCodes.Entities.RedKey,
+                    GGConstants.ByteCodes.Entities.BlueKey,
+                    GGConstants.ByteCodes.Entities.YellowKey,
+                    GGConstants.ByteCodes.Entities.GreenKey,
+                    GGConstants.ByteCodes.Entities.IceSkates,
+                    GGConstants.ByteCodes.Entities.SuctionBoots,
+                    GGConstants.ByteCodes.Entities.FireBoots,
+                    GGConstants.ByteCodes.Entities.Flippers,
+                    GGConstants.ByteCodes.Entities.TimeBonus,
+                    GGConstants.ByteCodes.Entities.Stopwatch,
+                    GGConstants.ByteCodes.Entities.Helmet,
+                    GGConstants.ByteCodes.Entities.HikingBoots,
+                    GGConstants.ByteCodes.Entities.BowlingBall,
+                    GGConstants.ByteCodes.Entities.RailroadSign,
+                    GGConstants.ByteCodes.Entities.PointFlag10,
+                    GGConstants.ByteCodes.Entities.PointFlag100,
+                    GGConstants.ByteCodes.Entities.PointFlag1000,
+                    GGConstants.ByteCodes.Entities.PointFlag2X,
+                    GGConstants.ByteCodes.Entities.SteelFoil,
+                    GGConstants.ByteCodes.Entities.SecretEye,
+                    GGConstants.ByteCodes.Entities.Bribe,
+                    GGConstants.ByteCodes.Entities.SpeedBoots,
+                    GGConstants.ByteCodes.Entities.Hook,
+                    // Creatures
+                    GGConstants.ByteCodes.Entities.Walker,
+                    GGConstants.ByteCodes.Entities.Glider,
+                    GGConstants.ByteCodes.Entities.BlueTank,
+                    GGConstants.ByteCodes.Entities.Bug,
+                    GGConstants.ByteCodes.Entities.Paramecium,
+                    GGConstants.ByteCodes.Entities.Ball,
+                    GGConstants.ByteCodes.Entities.Blob,
+                    GGConstants.ByteCodes.Entities.DirtBlock,
+                    GGConstants.ByteCodes.Entities.IceBlock,
+                    GGConstants.ByteCodes.Entities.Teeth,
+                    GGConstants.ByteCodes.Entities.Fireball,
+                    GGConstants.ByteCodes.Entities.RedBomb,
+                    GGConstants.ByteCodes.Entities.TimidTeeth,
+                    GGConstants.ByteCodes.Entities.YellowTank,
+                    GGConstants.ByteCodes.Entities.Rover,
+                    GGConstants.ByteCodes.Entities.Ghost,
+                    GGConstants.ByteCodes.Entities.MirrorPlayer,
+                    GGConstants.ByteCodes.Entities.MirrorMelinda
+                ];
+                foreach (var id in itemIDs)
+                {
+                    string prefix = GGConstants.SoundEffects.EntitySoundEffectPrefix(id);
+                    if (fileName.StartsWith(prefix, StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        AddSoundEffect(prefix, audioStream);
+                        continue;
+                    }
+                }
+
+                #endregion
             }
         }
 

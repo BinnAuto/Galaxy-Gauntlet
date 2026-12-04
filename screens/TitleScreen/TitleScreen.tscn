@@ -27,6 +27,7 @@ texture = ExtResource("3_kbihu")
 [node name="Music" parent="." unique_id=1124690937 instance=ExtResource("5_1dai7")]
 SourceFolder = "./custom/music/menu"
 IncludeSharedFiles = false
+LoopMusic = false
 
 [node name="SettingsMenu" parent="." unique_id=734651977 instance=ExtResource("7_uow2s")]
 visible = false

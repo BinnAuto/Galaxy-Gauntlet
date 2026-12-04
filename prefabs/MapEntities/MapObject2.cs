@@ -25,6 +25,11 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	private AudioStreamPlayer2D Audio;
 
+	/// <summary>
+	/// The audio stream to play once the object has been readied.
+	/// </summary>
+	private AudioStream QueuedAudioStream;
+
 
 	#region Godot Overrides
 
@@ -49,11 +54,17 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 			Audio = new()
 			{
 				Bus = "Sound Effects",
-				MaxDistance = 100,
+				MaxDistance = 300,
 				Attenuation = 1.7f
 			};
             AddChild(Audio);
 			Audio.Position = Vector2I.Zero;
+			if(QueuedAudioStream is not null)
+			{
+				Audio.Stream = QueuedAudioStream;
+				Audio.Play();
+				QueuedAudioStream = null;
+			}
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(MapObject2)} prefab.");
 		}
 		catch(Exception error)
@@ -121,14 +132,28 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public void PlaySoundEffect(params string[] soundNames)
 	{
-		var audioStream = GameData.CustomContent.GetSoundEffect(soundNames);
-		if(audioStream is null)
+		try
 		{
-			return;
-		}
+			var audioStream = GameData.CustomContent.GetSoundEffect(soundNames);
+			if(audioStream is null)
+			{
+				return;
+			}
 
-		Audio.Stream = audioStream;
-		Audio.Play();
+			if(Audio == null)
+			{
+				QueuedAudioStream = audioStream;
+				return;
+			}
+
+
+			Audio.Stream = audioStream;
+			Audio.Play();
+		}
+		catch(Exception error)
+		{
+			GGLogger.LogException("Error occurred while trying to play sound effect", error);
+		}
 	}
 
 
@@ -152,17 +177,15 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 			? mapDimensions.Y - viewportSize
 			: Mathf.Max(playerCoordinate.Y - offset, 0);
 		int maxY = Mathf.Min(minY + viewportSize - 1, mapDimensions.Y);
-		if(minX > Coordinate.X || Coordinate.X > maxX
-			|| minY > Coordinate.Y || Coordinate.Y > maxY)
-		{
-			Visible = false;
-			return;
-		}
-
 		Visible = true;
 		int xDelta = Coordinate.X - minX;
 		int yDelta = Coordinate.Y - minY;
 		Position = 32 * new Vector2I(xDelta - 1, yDelta - 1);
+		if(minX > Coordinate.X || Coordinate.X > maxX
+			|| minY > Coordinate.Y || Coordinate.Y > maxY)
+		{
+			Visible = false;
+		}
 	}
 
 

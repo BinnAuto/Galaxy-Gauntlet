@@ -9,6 +9,9 @@ public partial class MusicPlayer : Node
 	[Export]
 	private bool IncludeSharedFiles = true;
 
+	[Export]
+	private bool LoopMusic = true;
+
 
 	private AudioStreamPlayer2D Music;
 
@@ -20,7 +23,10 @@ public partial class MusicPlayer : Node
 		{
 			GGLogger.LogToFile($"Readying {nameof(MusicPlayer)} prefab...");
 			Music = (AudioStreamPlayer2D)GetNode(nameof(Music));
-			Music.Finished += LoadMusic;
+			if(false == LoopMusic)
+			{
+				Music.Finished += LoadMusic;
+			}
 			LoadMusic();
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(MusicPlayer)} prefab.");
         }
@@ -87,7 +93,7 @@ public partial class MusicPlayer : Node
 	}
 
 
-	private static AudioStream BuildAudioStream(string filePath)
+	private AudioStream BuildAudioStream(string filePath)
 	{
 		try
 		{
@@ -98,7 +104,10 @@ public partial class MusicPlayer : Node
 			{
 				case ".mp3":
                     GGLogger.DebugLogToFile("Building MP3 stream");
-                    return new AudioStreamMP3() { Data = fileBytes };
+                    return new AudioStreamMP3() { 
+						Data = fileBytes
+						, Loop = LoopMusic
+					};
 
 				case ".wav":
                     GGLogger.DebugLogToFile("Building WAV stream");
@@ -106,12 +115,18 @@ public partial class MusicPlayer : Node
 					{
 						Data = fileBytes,
 						Format = AudioStreamWav.FormatEnum.Format16Bits,
+						LoopMode = LoopMusic
+							? AudioStreamWav.LoopModeEnum.Forward
+							: AudioStreamWav.LoopModeEnum.Disabled,
 						MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(filePath)
 					};
 
 				case ".ogg":
 					GGLogger.DebugLogToFile("Building Ogg Vorbis stream");
-					return new AudioStreamOggVorbis() { ResourcePath = filePath };
+					return new AudioStreamOggVorbis() { 
+						ResourcePath = filePath 
+						, Loop = LoopMusic
+                    };
 
 				default:
 					GGLogger.DebugLogToFile($"File extension {extension} is not supported.");

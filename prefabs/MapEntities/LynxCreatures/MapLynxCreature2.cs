@@ -33,15 +33,6 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 	}
 
 
-	public string CreatureSoundEffect
-	{
-		get
-		{
-			return $"Creature{EntityID}";
-		}
-	}
-
-
 	/*
 	 * 1: North
 	 * 2: West?
@@ -427,6 +418,10 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			FocusCreatureLog($"Testing move choice of {TDir} from {Coordinate}");
 			if (CanMakeMove(moveChoices[i], CanMakeMoveFlags.ClearAnimations))
 			{
+				if(i == 1 && EntityID == GGConstants.ByteCodes.Entities.Ball)
+				{
+					GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Bounce);
+				}
 				return;
 			}
 		}
@@ -604,7 +599,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		{
 			GGLogger.LogToAll($"Player has died at {GameData.Level.PlayerCoordinate} by a {MapObjectName} that was already at {Coordinate}.");
 			Global.AssertEqual(Coordinate, GameData.Level.PlayerCoordinate, "Uh oh! The player died from a monster that wasn't even there!");
-			PlaySoundEffect(CreatureSoundEffect, GGConstants.SoundEffects.Bummer);
+            GameData.Map.PlaySoundEffect(destinationCreature.Coordinate
+				, GGConstants.SoundEffects.EntitySoundEffectPrefix(EntityID)
+				, GGConstants.SoundEffects.Bummer);
 			GameData.Level.DeathMessage = (EntityID == GGConstants.ByteCodes.Entities.DirtBlock)
 				? GGConstants.DeathMessages.MovingBlocks
 				: GGConstants.DeathMessages.Monsters;
@@ -618,7 +615,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			if(otherCreature is not null && otherCreature.CreatureID != CreatureID)
 			{
 				GGLogger.LogToAll($"Player has died by walking into a {otherCreature.MapObjectName}");
-				otherCreature.PlaySoundEffect(otherCreature.CreatureSoundEffect, GGConstants.SoundEffects.Bummer);
+                GameData.Map.PlaySoundEffect(destinationCreature.Coordinate
+					, GGConstants.SoundEffects.EntitySoundEffectPrefix(otherCreature.EntityID)
+					, GGConstants.SoundEffects.Bummer);
 				GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 				return -1;
 			}
@@ -637,15 +636,21 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			switch (destinationCreature.EntityID)
 			{
 				case GGConstants.ByteCodes.Entities.RedBomb:
-                    destinationCreature.PlaySoundEffect(GGConstants.SoundEffects.Boom, GGConstants.SoundEffects.Bummer); 
 					if (IsThePlayer)
-					{
-						GGLogger.LogToAll($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
+                    {
+                        GameData.Map.PlaySoundEffect(destinationCreature.Coordinate
+                            , GGConstants.SoundEffects.EntitySoundEffectPrefix(destinationCreature.EntityID)
+                            , GGConstants.SoundEffects.Boom
+                            , GGConstants.SoundEffects.Bummer);
+                        GGLogger.LogToAll($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
 					}
 					else
-					{
-						destinationCreature.IsHidden = true;
+                    {
+                        GameData.Map.PlaySoundEffect(destinationCreature.Coordinate
+                            , GGConstants.SoundEffects.EntitySoundEffectPrefix(destinationCreature.EntityID)
+                            , GGConstants.SoundEffects.Boom);
+                        destinationCreature.IsHidden = true;
 						Kill();
 						GameData.Map.RemoveLynxCreature(destinationCreature.Coordinate);
 					}
@@ -661,8 +666,10 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 						if (destinationCreature.IsThePlayer && false == destinationCreature.HasItem(GGConstants.ByteCodes.Entities.Helmet))
 						{
 							GGLogger.LogToAll($"Player has died from a {MapObjectName} at {Coordinate} walking into them.");
-							PlaySoundEffect(destinationCreature.CreatureSoundEffect, GGConstants.SoundEffects.Bummer);
-							GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
+                            GameData.Map.PlaySoundEffect(destinationCreature.Coordinate
+								, GGConstants.SoundEffects.EntitySoundEffectPrefix(destinationCreature.EntityID)
+								, GGConstants.SoundEffects.Bummer);
+                            GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 						}
 					}
 					break;
@@ -673,7 +680,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 						&& destinationCreature is not LynxDirtBlockCreature2)
 					{
 						GGLogger.LogToAll($"Player has died by walking into a {destinationCreature.MapObjectName} at {destinationCreature.Coordinate}.");
-						PlaySoundEffect(destinationCreature.CreatureSoundEffect, GGConstants.SoundEffects.Bummer);
+						GameData.Map.PlaySoundEffect(destinationCreature.Coordinate
+							, GGConstants.SoundEffects.EntitySoundEffectPrefix(destinationCreature.EntityID)
+							, GGConstants.SoundEffects.Bummer);
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Monsters;
 					}
 					break;
@@ -765,9 +774,15 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					if(false == HasItem(GGConstants.ByteCodes.Entities.Flippers))
 					{
 						GGLogger.LogToAll("Player has died from water.");
-						currentTile.PlaySoundEffect(GGConstants.SoundEffects.Splash, GGConstants.SoundEffects.Bummer);
+						GameData.Map.PlaySoundEffect(currentTile.Coordinate
+							, GGConstants.SoundEffects.Splash
+							, GGConstants.SoundEffects.Bummer);
 						GameData.Level.DeathMessage = GGConstants.DeathMessages.Water;
 						survived = false;
+					}
+					else
+					{
+						GameData.Map.PlaySoundEffect(currentTile.Coordinate, GGConstants.SoundEffects.Water);
 					}
 					break;
 
@@ -776,20 +791,31 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 						&& false == HasItem(GGConstants.ByteCodes.Entities.FireBoots))
                     {
                         GGLogger.LogToAll("Player has died from fire.");
-						currentTile.PlaySoundEffect(GGConstants.SoundEffects.Fire, GGConstants.SoundEffects.Bummer);
+                        GameData.Map.PlaySoundEffect(currentTile.Coordinate
+                            , GGConstants.SoundEffects.Burn
+                            , GGConstants.SoundEffects.Bummer);
                         GameData.Level.DeathMessage = GGConstants.DeathMessages.Fire;
 						survived = false;
+					}
+					else
+					{
+						GameData.Map.PlaySoundEffect(currentTile.Coordinate, GGConstants.SoundEffects.Fire);
 					}
 					break;
 
 				case GGConstants.ByteCodes.Entities.Dirt:
+					GameData.Map.SetTile(new FloorTile2(Coordinate));
+					GameData.Map.PlaySoundEffect(currentTile.Coordinate, GGConstants.SoundEffects.Dirt);
+					break;
+
 				case GGConstants.ByteCodes.Entities.FakeBlueWall:
 					GameData.Map.SetTile(new FloorTile2(Coordinate));
 					break;
 
 				case GGConstants.ByteCodes.Entities.RecessedWall:
 					GameData.Map.SetTile(new WallTile2(Coordinate));
-					break;
+					GameData.Map.PlaySoundEffect(currentTile.Coordinate, GGConstants.SoundEffects.NewWall);
+                    break;
 
 				case GGConstants.ByteCodes.Entities.RedDoor:
 				case GGConstants.ByteCodes.Entities.BlueDoor:
@@ -798,7 +824,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					var keyDoor = (KeyDoorTile2)currentTile;
 					keyDoor.CanCreatureOpenDoor(this, true);
 					GameData.Map.SetTile(new FloorTile2(Coordinate));
-					PlaySoundEffect(GGConstants.SoundEffects.KeyDoor, GGConstants.SoundEffects.Door);
+					GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.KeyDoor, GGConstants.SoundEffects.Door);
 					break;
 
 				case GGConstants.ByteCodes.Entities.ToolThief:
@@ -830,9 +856,11 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					case GGConstants.ByteCodes.Entities.Flippers:
 					case GGConstants.ByteCodes.Entities.Helmet:
 					case GGConstants.ByteCodes.Entities.SecretEye:
-						PlaySoundEffect($"Entity{currentItem.EntityID}", GGConstants.SoundEffects.Get);
 						PickUpItem(currentItem);
-						GameData.Map.Tiles2[currentItem.Coordinate.X, currentItem.Coordinate.Y].PlaySoundEffect($"Entity{currentItem.EntityID}", GGConstants.SoundEffects.Get);
+						GameData.Map.PlaySoundEffect(currentItem.Coordinate
+							, GGConstants.SoundEffects.EntitySoundEffectPrefix(currentItem.EntityID)
+							, GGConstants.SoundEffects.Item
+							, GGConstants.SoundEffects.Get);
 						break;
 
 					case GGConstants.ByteCodes.Entities.Chip:
@@ -842,7 +870,11 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 							var chipItem = (ChipItem2)currentItem;
 							GameData.OnChipCollected(chipItem);
                         }
-                        GameData.Map.Tiles2[currentItem.Coordinate.X, currentItem.Coordinate.Y].PlaySoundEffect(GGConstants.SoundEffects.Chip, GGConstants.SoundEffects.Get);
+						GameData.Map.PlaySoundEffect(currentItem.Coordinate
+							, GGConstants.SoundEffects.EntitySoundEffectPrefix(currentItem.EntityID)
+							, GGConstants.SoundEffects.Chip
+							, GGConstants.SoundEffects.Item
+							, GGConstants.SoundEffects.Get);
 						break;
 				}
 			}
@@ -852,7 +884,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				switch (currentCreature.EntityID)
 				{
 					case GGConstants.ByteCodes.Entities.RedBomb:
-                        currentCreature.PlaySoundEffect(GGConstants.SoundEffects.Boom, GGConstants.SoundEffects.Bummer);
+                        GameData.Map.PlaySoundEffect(currentCreature.Coordinate
+                            , GGConstants.SoundEffects.EntitySoundEffectPrefix(currentCreature.EntityID)
+                            , GGConstants.SoundEffects.Bummer);
                         GameData.Level.DeathMessage = GGConstants.DeathMessages.Bombs;
 						survived = false;
 						break;
@@ -860,7 +894,9 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					default:
 						if (false == thisPlayer.HasItem(GGConstants.ByteCodes.Entities.Helmet))
                         {
-							currentCreature.PlaySoundEffect(currentCreature.CreatureSoundEffect, GGConstants.SoundEffects.Bummer);
+							GameData.Map.PlaySoundEffect(currentCreature.Coordinate
+								, GGConstants.SoundEffects.EntitySoundEffectPrefix(currentCreature.EntityID)
+								, GGConstants.SoundEffects.Bummer);
                             GameData.Level.DeathMessage = (currentCreature is LynxDirtBlockCreature2)
 								? GGConstants.DeathMessages.MovingBlocks
 								: GGConstants.DeathMessages.Monsters;
@@ -876,7 +912,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			{
 				case GGConstants.ByteCodes.Entities.Water:
 					GameData.Map.SetTile(new DirtTile2(Coordinate));
-					currentTile.PlaySoundEffect(GGConstants.SoundEffects.Splash);
+					GameData.Map.PlaySoundEffect(currentTile.Coordinate, GGConstants.SoundEffects.Splash);
 					FocusCreatureLog("Dirt block is sinking in the water");
 					survived = false;
 					break;
@@ -899,7 +935,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				case GGConstants.ByteCodes.Entities.Water:
 					if(EntityID != GGConstants.ByteCodes.Entities.Glider)
 					{
-						PlaySoundEffect(GGConstants.SoundEffects.Splash);
+						GameData.Map.PlaySoundEffect(currentTile.Coordinate, GGConstants.SoundEffects.Splash);
 						FocusCreatureLog($"{MapObjectName} is drowning in the water");
 						survived = false;
 					}
@@ -977,6 +1013,11 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			if(false == currentThinWall.CreatureCanExit(direction))
             {
                 FocusCreatureLog($"No, it cannot leave {currentThinWall.MapObjectName} from that direction");
+				if(IsThePlayer)
+				{
+					GameData.Map.PlaySoundEffect(Coordinate
+						, GGConstants.SoundEffects.Wall);
+				}
                 return false;
             }
 		}
@@ -987,6 +1028,11 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			if(false == destinationThinWall.CreatureCanEnter(direction))
             {
                 FocusCreatureLog($"No, it cannot enter {destinationThinWall.MapObjectName} from that direction");
+                if (IsThePlayer)
+                {
+                    GameData.Map.PlaySoundEffect(Coordinate
+                        , GGConstants.SoundEffects.Wall);
+                }
                 return false;
             }
 		}
@@ -1023,7 +1069,12 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		if(false == GameData.Map.IsWithinBoundaries(destinationCoordinate))
 		{
 			FocusCreatureLog($"No, {destinationCoordinate} is not within the bounds of the map!");
-			return false;
+            if (IsThePlayer)
+            {
+                GameData.Map.PlaySoundEffect(Coordinate
+                    , GGConstants.SoundEffects.Wall);
+            }
+            return false;
 		}
 
 		var destinationTile = GameData.Map.GetTile2(destinationCoordinate);
@@ -1037,29 +1088,34 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				&& destinationCreature is not LynxDirtBlockCreature2)
             {
                 FocusCreatureLog($"No, you have a helmet and are approaching a {destinationCreature.MapObjectName}");
+				GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
 				return false;
             }
             if (false == EntryLaws.CanPlayerEnter(destinationTile.EntityID, direction))
 			{
 				FocusCreatureLog($"No, you cannot enter {destinationTile.MapObjectName} from that direction");
-				return false;
+                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                return false;
 			}
 			if(destinationTile is SocketTile2 && false == GameData.Level.ChipRequirementMet)
 			{
 				FocusCreatureLog($"No, you have not gotten the required amount of Chips");
-				return false;
+                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                return false;
 			}
 			if(destinationTile is KeyDoorTile2 keyDoor && false == keyDoor.CanCreatureOpenDoor(this, false))
 			{
 				FocusCreatureLog($"No, you cannot open the {keyDoor.MapObjectName}");
-				return false;
+                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                return false;
 			}
 			if(destinationTile is HiddenWallTile2 
 				|| (destinationTile is BlueWallTile2 blueWall && blueWall.IsReal))
 			{
 				GameData.Map.SetTile(new WallTile2(destinationCoordinate));
 				FocusCreatureLog($"No, there is a {destinationTile.MapObjectName} there");
-				return false;
+                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                return false;
 			}
             // IsMarkedAnimated
 
@@ -1069,7 +1125,12 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				if(false == dirtBlock.CanPushBlock(direction, flags & ~(CanMakeMoveFlags.Releasing)))
 				{
 					FocusCreatureLog($"No, the dirt block cannot be pushed");
-					return false;
+                    GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                    return false;
+				}
+				else
+				{
+					GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Push);
 				}
 			}
         }
@@ -1381,7 +1442,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		FocusCreatureLog($"Encountered blue teleporter at {Coordinate}");
 		var currentTile = GameData.Map.GetTile2(Coordinate);
 		Global.AssertTrue(currentTile is BlueTeleporterTile2, $"Uh oh! This tile is a {currentTile.MapObjectName}, not a blue teleporter!");
-		currentTile.PlaySoundEffect(GGConstants.SoundEffects.BlueTeleporter, GGConstants.SoundEffects.Teleporter);
+		GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.BlueTeleporter, GGConstants.SoundEffects.Teleporter);
 
 		Vector2I originalCoordinate = Coordinate.Clone();
 		Vector2I searchCoordinate = Coordinate.Clone();

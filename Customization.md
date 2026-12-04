@@ -9,29 +9,58 @@ The Archipelago item icons can similarly be customized by adding a file at ``cus
 <img width="64" height="64" alt="image" src="https://github.com/user-attachments/assets/cfda170d-1224-4bac-911d-c70519e74691" />
 
 ## Music
-Galaxy Gauntlet does not come with its own music, but it does support loading custom MP3** files from the folders in ``custom/music``. The game will randomly select a file to play, and then automatically play another random file once that file is completed. The different subfolders indicate which screens will play the contained music files:
+Galaxy Gauntlet does not come with its own music. However, it does support loading custom MP3** files from the folders in ``custom/music``. The game will randomly select a file to play, and then automatically play another random file once that file is completed. The different subfolders indicate which screens will play the contained music files:
 
- - ``game`` - Files in this folder will only be played when the player is in a level.
+ - ``game`` - Files in this folder will only be played when the player is in a level. The selected song will loop until the player leaves the level.
  - ``level_select`` - Files in this folder will only be played when the player is on the level select screen.
  - ``menu`` - Files in this folder will only be played when the player is on the title menu or other menu screens.
  - Music files in the root ``custom/music`` folder are added to all three music pools.
 
 ## Sound Effects
-Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; Galaxy Gauntlet will randomly pick one to play when needed.
+Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; in which case Galaxy Gauntlet will randomly pick one to play when needed. 
 
-The prefix names are as follows:
- - ``BOOM`` - Sound played when a red bomb explodes; or when the player dies from a red bomb, defaulting to files starting with ``BUMMER`` if no files are found.
- - ``BUMMER`` - Sound played when the player dies.
- - ``BUTTON`` - Sound played when a button is pressed.
- - ``CHIP`` - Sound played when the player picks up a Chip item, defaulting to files starting with ``ITEM`` if no files are found.
- - ``DOOR`` - Sound played when the player opens a key door.
- - ``FIRE`` - Sound played when the player dies from a fire tile, defaulting to files starting with ``BUMMER`` if no files are found.
- - ``ITEM`` - Sound played when the player picks up an item.
- - ``SPLASH`` - Sound played when a monster dies from a water tile; or when the player dies from water, defaulting to files starting with ``BUMMER`` if no files are found.
- - ``BLUE_TELEPORT`` - Sound played when an entity reaches a blue teleporter tile, defaulting to files starting with ``TELEPORT`` if no files are found.
- - ``TELEPORT`` - Sound played when an entity reaches a teleporter tile.
- - ``UNLOCK_DOOR`` - Sound played when the player opens a key door, defaulting to files starting with ``DOOR`` if no files are found.
- - ``WIN`` - Sound played when the player reaches the exit tile.
+A wide variety of events can play sound effects. These events and their related prefixes are listed in the table below. If an event has multiple prefixes, they are listed in order of precedence.
+
+<details>
+<summary><b>Sound Effect Table</b></summary>
+
+| Event | File name prefixes |
+| --- | --- |
+| Red bomb explodes | ``ENTITY064``, ``BOOM`` |
+| Player dies to Red Bomb | ``ENTITY064``, ``BOOM``, ``BUMMER`` |
+| Ball changes direction | ``BOUNCE`` |
+| Player dies | ``BUMMER`` |
+| Player dies to fire | ``BURN``, ``BUMMER`` |
+| Button is pressed | ``BUTTON`` |
+| Chip item is collected | ``ENTITY[ID]``†,  ``CHIP``, ``ITEM``, ``GET`` |
+| Creature is cloned from cloning machine | ``CLONE`` |
+| Player steps on dirt | ``DIRT`` |
+| General door events (key door unlocked, revolving walls) | ``DOOR`` |
+| Player completes the level | ``WIN``, ``EXIT`` |
+| Player steps on fire with fire boots | ``FIRE`` |
+| Player collects an item | ``ENTITY[ID]``†, ``ITEM``, ``GET`` |
+| Player dies to a creature | ``ENTITY[ID]``†, ``BUMMER`` |
+| Player steps on ice with ice skates | ``ICE`` |
+| A key door is unlocked | ``KEY_DOOR``, ``DOOR`` |
+| A recessed wall tile turns into a wall | ``NEWWALL`` |
+| Player pushes a dirt block | ``PUSH`` |
+| Creature is slipping on ice | ``SLIDE`` |
+| Player opens the socket door | ``SOCKET``, ``DOOR`` |
+| Player dies to water | ``SPLASH``, ``BUMMER`` |
+| Creature dies to water | ``SPLASH`` |
+| Creature travels through a blue teleporter | ``BLUETELEPORT``, ``TELEPORT`` |
+| Player loses items to a thief | ``THIEF`` |
+| Player walks into an immovable wall | ``WALL`` |
+| Player walks into a creature while wearing a helmet | ``WALL`` |
+| Player walks on a water tile with flippers | ``WATER`` |
+
+† This prefix is dynamic, depending on the creature or item the player is interacting with. [ID] represents the decimal (base 10) C2M tile specification value for the creature or item, written to three digits with leading zeroes as necessary.
+
+<sup>what?</sup>
+<br />
+Take the Red Bomb sound effects at the top of the table as an example of a dynamic prefix. Red Bombs are saved in C2M files as the hexadecimal value 0x40, which is equal to the number 64. Because this is not three digits long, put a 0 in front, making it 064, resulting in the prefix ``ENTITY064``. A complete list of C2M tile specifications can be found [here](https://wiki.bitbusters.club/C2M#Tile_specification) under the **Value** column.
+
+</details>
 
 ## Remarks
 **The Chip's Challenge sprite sheet does not have transparency, which would make a majority of the map look green if it were imported directly into Galaxy Gauntlet. Remove this green background in an image editor to make the sprites appear correctly. It is a goal in a future version of Galaxy Gauntlet to handle this issue automatically.*

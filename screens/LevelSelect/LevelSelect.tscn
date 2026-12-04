@@ -172,3 +172,4 @@ FontSize = 30
 
 [node name="Music" parent="." unique_id=1124690937 instance=ExtResource("9_4lbje")]
 SourceFolder = "./custom/music/level_select"
+LoopMusic = false
