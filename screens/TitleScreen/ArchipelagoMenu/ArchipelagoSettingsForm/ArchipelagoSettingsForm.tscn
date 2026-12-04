@@ -73,12 +73,12 @@ atlas = ExtResource("5_4aab2")
 region = Rect2(480, 448, 32, 32)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gwsq"]
-bg_color = Color(0, 0, 0, 0.5882353)
+bg_color = Color(0, 0, 0, 0.8627451)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color(0, 0, 0, 0.5882353)
+border_color = Color(0, 0, 0, 0.8627451)
 
 [node name="ArchipelagoSettingsForm" type="Node2D" unique_id=1241673755]
 script = ExtResource("1_jre0s")

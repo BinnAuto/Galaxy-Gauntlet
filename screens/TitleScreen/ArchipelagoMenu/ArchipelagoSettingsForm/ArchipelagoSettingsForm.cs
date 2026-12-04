@@ -67,12 +67,12 @@ public partial class ArchipelagoSettingsForm : Node2D
 	private readonly string HelpText_ScoreGoal = string.Join("\r\n", [
 		"[b][color=\"deep_sky_blue\"]Score Goal[/color][/b]",
 		string.Empty,
-		"Sets the minimum score needed to release the game. Set this to 0 to disable the score goal."
+		"Sets the minimum score needed to release the game. To disable the score goal, set this value to 0."
 	]);
 	private readonly string HelpText_LevelCompletionGoal = string.Join("\r\n", [
 		"[b][color=\"deep_sky_blue\"]Level Completion Goal[/color][/b]",
 		string.Empty,
-        "Sets the number of levels to complete before the game can be released. Setting this to 0 will disable the level goal."
+        "Sets the number of levels to complete before the game can be released. To disable the level goal, set this value to 0."
 	]);
 
 	private readonly string HelpText_ChipLocationsPerLevel = string.Join("\r\n", [
