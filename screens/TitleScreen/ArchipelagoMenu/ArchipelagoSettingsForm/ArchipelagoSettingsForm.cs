@@ -67,12 +67,12 @@ public partial class ArchipelagoSettingsForm : Node2D
 	private readonly string HelpText_ScoreGoal = string.Join("\r\n", [
 		"[b][color=\"deep_sky_blue\"]Score Goal[/color][/b]",
 		string.Empty,
-		"Sets the minimum score needed to release the game. Set this to 0 to disable the score goal."
+		"Sets the minimum score needed to release the game. To disable the score goal, set this value to 0."
 	]);
 	private readonly string HelpText_LevelCompletionGoal = string.Join("\r\n", [
 		"[b][color=\"deep_sky_blue\"]Level Completion Goal[/color][/b]",
 		string.Empty,
-        "Sets the number of levels to complete before the game can be released. Setting this to 0 will disable the level goal."
+        "Sets the number of levels to complete before the game can be released. To disable the level goal, set this value to 0."
 	]);
 
 	private readonly string HelpText_ChipLocationsPerLevel = string.Join("\r\n", [
@@ -241,14 +241,17 @@ public partial class ArchipelagoSettingsForm : Node2D
 		try
 		{
 			GGLogger.DebugLogToFile("Creating Archipelago settings...");
+			OnRemoveHelpText();
 			string slotName = SlotNameInput.Text;
 			if(string.IsNullOrEmpty(slotName))
 			{
+				OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is missing.");
 				return;
 			}
 			if(slotName.Length > 16)
-			{
-				return;
+            {
+                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is too long.");
+                return;
 			}
 
 			Directory.CreateDirectory(OutputRelativePath);
@@ -315,18 +318,21 @@ public partial class ArchipelagoSettingsForm : Node2D
 
 			string slotName = SlotNameInput.Text;
 			if (string.IsNullOrEmpty(slotName))
-			{
-				return;
+            {
+                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is missing.");
+                return;
 			}
 			if (slotName.Length > 16)
-			{
-				return;
+            {
+                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is too long.");
+                return;
 			}
 
 			string gameName = GameNameInput.Text;
 			if (string.IsNullOrEmpty(gameName))
-			{
-				return;
+            {
+                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Game Name is missing.");
+                return;
 			}
 
 			int scoreGoal = (int)ScoreGoalInput.Value;
@@ -398,11 +404,13 @@ public partial class ArchipelagoSettingsForm : Node2D
 			#endregion
 
 			DialogWindow2.HideDialog();
+			OnSetHelpText("[color=\"green\"]Archipelago settings created successfully![/color]\r\n\r\nClick on the Open Folder button to find the yaml file.");
 			GGLogger.DebugLogToFile("Archipelago settings created successfully.");
 		}
 		catch(Exception error)
-		{
-			GGLogger.LogException("Error occurred while creating Archipelago settings", error);
+        {
+            OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Failed to create Archipelago settings file.");
+            GGLogger.LogException("Error occurred while creating Archipelago settings", error);
 		}
 	}
 }
