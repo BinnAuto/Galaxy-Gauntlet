@@ -181,7 +181,8 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			return;
 		}
 
-		Inventory = Inventory.Where(e => e is not KeyItem2).ToList();
+        GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Thief);
+        Inventory = Inventory.Where(e => e is not KeyItem2).ToList();
 		GameData.Level.UpdatePlayerItems(Inventory);
 	}
 
@@ -195,6 +196,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
             return;
 		}
 
+		GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Thief);
 		Inventory = Inventory.Where(e => e is KeyItem2).ToList();
 		GameData.Level.UpdatePlayerItems(Inventory);
 	}
@@ -752,13 +754,22 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		if (currentTile is IceTile2 iceTile)
 		{
 			var iceDirection = iceTile.SetCreatureDirection(Forward);
-			if(IsThePlayer && false == HasItem(GGConstants.ByteCodes.Entities.IceSkates))
+			if(IsThePlayer)
 			{
-				SetOrientation(iceDirection);
+				if(HasItem(GGConstants.ByteCodes.Entities.IceSkates))
+				{
+					GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Ice);
+				}
+				else
+				{
+					GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Slide);
+					SetOrientation(iceDirection);
+				}
 			}
 			if(false == IsThePlayer && false == isStationary)
-			{
-				SetOrientation(iceDirection);
+            {
+                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Slide);
+                SetOrientation(iceDirection);
 			}
 		}
 
@@ -839,6 +850,10 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 					if(GameData.Level.ChipRequirementMet)
 					{
 						GameData.Map.SetTile(new FloorTile2(Coordinate));
+						GameData.Map.PlaySoundEffect(Coordinate
+							, GGConstants.SoundEffects.Socket
+							, GGConstants.SoundEffects.KeyDoor
+							, GGConstants.SoundEffects.Door);
 					}
 					break;
 			}
@@ -1013,11 +1028,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			if(false == currentThinWall.CreatureCanExit(direction))
             {
                 FocusCreatureLog($"No, it cannot leave {currentThinWall.MapObjectName} from that direction");
-				if(IsThePlayer)
-				{
-					GameData.Map.PlaySoundEffect(Coordinate
-						, GGConstants.SoundEffects.Wall);
-				}
+				OnPlayerCantMove();
                 return false;
             }
 		}
@@ -1028,11 +1039,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			if(false == destinationThinWall.CreatureCanEnter(direction))
             {
                 FocusCreatureLog($"No, it cannot enter {destinationThinWall.MapObjectName} from that direction");
-                if (IsThePlayer)
-                {
-                    GameData.Map.PlaySoundEffect(Coordinate
-                        , GGConstants.SoundEffects.Wall);
-                }
+                OnPlayerCantMove();
                 return false;
             }
 		}
@@ -1069,11 +1076,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		if(false == GameData.Map.IsWithinBoundaries(destinationCoordinate))
 		{
 			FocusCreatureLog($"No, {destinationCoordinate} is not within the bounds of the map!");
-            if (IsThePlayer)
-            {
-                GameData.Map.PlaySoundEffect(Coordinate
-                    , GGConstants.SoundEffects.Wall);
-            }
+            OnPlayerCantMove();
             return false;
 		}
 
@@ -1088,25 +1091,25 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				&& destinationCreature is not LynxDirtBlockCreature2)
             {
                 FocusCreatureLog($"No, you have a helmet and are approaching a {destinationCreature.MapObjectName}");
-				GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
-				return false;
+                OnPlayerCantMove();
+                return false;
             }
             if (false == EntryLaws.CanPlayerEnter(destinationTile.EntityID, direction))
 			{
 				FocusCreatureLog($"No, you cannot enter {destinationTile.MapObjectName} from that direction");
-                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                OnPlayerCantMove();
                 return false;
 			}
 			if(destinationTile is SocketTile2 && false == GameData.Level.ChipRequirementMet)
 			{
 				FocusCreatureLog($"No, you have not gotten the required amount of Chips");
-                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                OnPlayerCantMove();
                 return false;
 			}
 			if(destinationTile is KeyDoorTile2 keyDoor && false == keyDoor.CanCreatureOpenDoor(this, false))
 			{
 				FocusCreatureLog($"No, you cannot open the {keyDoor.MapObjectName}");
-                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                OnPlayerCantMove();
                 return false;
 			}
 			if(destinationTile is HiddenWallTile2 
@@ -1114,7 +1117,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 			{
 				GameData.Map.SetTile(new WallTile2(destinationCoordinate));
 				FocusCreatureLog($"No, there is a {destinationTile.MapObjectName} there");
-                GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                OnPlayerCantMove();
                 return false;
 			}
             // IsMarkedAnimated
@@ -1125,7 +1128,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				if(false == dirtBlock.CanPushBlock(direction, flags & ~(CanMakeMoveFlags.Releasing)))
 				{
 					FocusCreatureLog($"No, the dirt block cannot be pushed");
-                    GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+                    OnPlayerCantMove();
                     return false;
 				}
 				else
@@ -1562,4 +1565,22 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		GD.Print(message);
 		GGLogger.DebugLogToFile(message);
 	}
+
+
+	private void OnPlayerCantMove()
+	{
+		if(false == IsThePlayer)
+		{
+			return;
+		}
+
+		var thisPlayer = (LynxPlayer2)this;
+		if(thisPlayer.CouldntMove)
+		{
+			return;
+		}
+
+		thisPlayer.CouldntMove = true;
+        GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.Wall);
+    }
 }

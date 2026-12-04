@@ -45,10 +45,10 @@ A wide variety of events can play sound effects. These events and their related 
 | A recessed wall tile turns into a wall | ``NEWWALL`` |
 | Player pushes a dirt block | ``PUSH`` |
 | Creature is slipping on ice | ``SLIDE`` |
-| Player opens the socket door | ``SOCKET``, ``DOOR`` |
+| Player opens the socket door | ``SOCKET``, ``KEY_DOOR``, ``DOOR`` |
 | Player dies to water | ``SPLASH``, ``BUMMER`` |
 | Creature dies to water | ``SPLASH`` |
-| Creature travels through a blue teleporter | ``BLUETELEPORT``, ``TELEPORT`` |
+| Creature travels through a blue teleporter | ``BLUE_TELEPORT``, ``TELEPORT`` |
 | Player loses items to a thief | ``THIEF`` |
 | Player walks into an immovable wall | ``WALL`` |
 | Player walks into a creature while wearing a helmet | ``WALL`` |

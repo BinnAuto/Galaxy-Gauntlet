@@ -468,6 +468,7 @@ namespace GalaxyGauntlet.scripts
 			LynxCreatures2[cloneCreature.Coordinate.X, cloneCreature.Coordinate.Y] = cloneCreature;
 			AddLynxCreatureToProcess(cloneCreature);
 			LynxCreatures2[sourceCoordinate.X, sourceCoordinate.Y] = creature; // Replace display creature
+			GameData.Map.PlaySoundEffect(sourceCoordinate, GGConstants.SoundEffects.Clone);
 			return true;
 		}
 

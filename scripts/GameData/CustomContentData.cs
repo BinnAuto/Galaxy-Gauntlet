@@ -427,6 +427,11 @@ namespace GalaxyGauntlet.scripts
                     AddSoundEffect(GGConstants.SoundEffects.Chip, audioStream);
                     continue;
                 }
+                if (fileName.StartsWith(GGConstants.SoundEffects.Clone, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.Clone, audioStream);
+                    continue;
+                }
                 if (fileName.StartsWith(GGConstants.SoundEffects.Dirt, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Dirt, audioStream);
@@ -442,12 +447,12 @@ namespace GalaxyGauntlet.scripts
                     AddSoundEffect(GGConstants.SoundEffects.Exit, audioStream);
                     continue;
                 }
-                else if(fileName.StartsWith(GGConstants.SoundEffects.Fire, StringComparison.InvariantCultureIgnoreCase))
+                if(fileName.StartsWith(GGConstants.SoundEffects.Fire, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Fire, audioStream);
                     continue;
                 }
-                else if(fileName.StartsWith(GGConstants.SoundEffects.Get, StringComparison.InvariantCultureIgnoreCase))
+                if(fileName.StartsWith(GGConstants.SoundEffects.Get, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Get, audioStream);
                     continue;
@@ -460,6 +465,11 @@ namespace GalaxyGauntlet.scripts
                 if (fileName.StartsWith(GGConstants.SoundEffects.Item, StringComparison.InvariantCultureIgnoreCase))
                 {
                     AddSoundEffect(GGConstants.SoundEffects.Item, audioStream);
+                    continue;
+                }
+                if (fileName.StartsWith(GGConstants.SoundEffects.KeyDoor, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    AddSoundEffect(GGConstants.SoundEffects.KeyDoor, audioStream);
                     continue;
                 }
                 if (fileName.StartsWith(GGConstants.SoundEffects.NewWall, StringComparison.InvariantCultureIgnoreCase))

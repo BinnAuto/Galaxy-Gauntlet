@@ -163,25 +163,25 @@ namespace GalaxyGauntlet.Common
             /// Played when a creature goes through a blue teleporter.
             /// Takes precedence over TELEPORT sound effects.
             /// </summary>
-            public const string BlueTeleporter = "BLUETELEPORT";
+            public const string BlueTeleporter = "BLUE_TELEPORT";
 
             /// <summary>
             /// Played when a creature goes through a red teleporter.
             /// Takes precedence over TELEPORT sound effects.
             /// </summary>
-            public const string RedTeleporter = "REDTELEPORT";
+            public const string RedTeleporter = "RED_TELEPORT";
 
             /// <summary>
             /// Played when a creature goes through a green teleporter.
             /// Takes precedence over TELEPORT sound effects.
             /// </summary>
-            public const string GreenTeleporter = "GREENTELEPORT";
+            public const string GreenTeleporter = "GREEN_TELEPORT";
 
             /// <summary>
             /// Played when a creature goes through a yellow teleporter.
             /// Takes precedence over TELEPORT sound effects.
             /// </summary>
-            public const string YellowTeleporter = "YELLOWTELEPORT";
+            public const string YellowTeleporter = "YELLOW_TELEPORT";
 
             /// <summary>
             /// Played when a creature goes through a teleporter.
