@@ -22,6 +22,8 @@ public partial class SettingsMenu2 : Node2D
 
 	private UIButton ReloadCustomContentButton;
 
+	private Label ReloadCustomContentLabel;
+
     private AudioStreamPlayer2D SFXPlayer;
 
 	private DialogWindow2 DialogWindow2;
@@ -83,6 +85,8 @@ public partial class SettingsMenu2 : Node2D
 
 			ReloadCustomContentButton = (UIButton)GetNode(nameof(ReloadCustomContentButton));
 			ReloadCustomContentButton.Pressed += OnReloadCustomContent;
+
+			ReloadCustomContentLabel = (Label)GetNode(nameof(ReloadCustomContentLabel));
 
             WindowSize = (UISlider)GetNode(nameof(WindowSize));
 			WindowSize.Value = GameData.WindowMagnifier;
@@ -180,7 +184,17 @@ public partial class SettingsMenu2 : Node2D
 
 	private void OnReloadCustomContent()
 	{
-		GameData.CustomContent.ReloadCustomContent();
+		ReloadCustomContentLabel.Text = "Loading content...";
+		try
+		{
+			GameData.CustomContent.ReloadCustomContent();
+			ReloadCustomContentLabel.Text = "Custom content reloaded!";
+		}
+		catch(Exception error)
+		{
+			GGLogger.LogException("Error occurred while reloading custom content", error);
+			ReloadCustomContentLabel.Text = "Error";
+		}
 	}
 
 	#endregion

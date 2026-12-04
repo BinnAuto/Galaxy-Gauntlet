@@ -74,6 +74,12 @@ offset_bottom = 402.0
 ButtonText = "Reload Custom Content"
 FontSize = 30
 
+[node name="ReloadCustomContentLabel" type="Label" parent="." unique_id=1645574148]
+offset_left = 26.0
+offset_top = 458.0
+offset_right = 66.0
+offset_bottom = 481.0
+
 [node name="SFXTestButton" parent="." unique_id=1889430417 instance=ExtResource("2_xuvnv")]
 offset_left = 339.0
 offset_top = 287.0
