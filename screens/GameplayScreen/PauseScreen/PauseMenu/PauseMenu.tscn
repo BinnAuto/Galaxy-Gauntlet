@@ -16,14 +16,14 @@ border_color = Color(0, 0, 0, 0.8627451)
 script = ExtResource("1_g5tsh")
 
 [node name="Label" type="Label" parent="." unique_id=1983746921]
-offset_left = 82.0
-offset_top = 83.0
-offset_right = 661.0
-offset_bottom = 288.0
+offset_left = 195.0
+offset_top = 150.0
+offset_right = 523.0
+offset_bottom = 266.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 20
-theme_override_font_sizes/font_size = 150
+theme_override_font_sizes/font_size = 85
 text = "PAUSED"
 
 [node name="SettingsButton" parent="." unique_id=1721704438 instance=ExtResource("2_4w6it")]

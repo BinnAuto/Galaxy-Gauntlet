@@ -12,14 +12,14 @@ public partial class PauseMenu : Node2D
 
 	private DialogWindow2 DialogWindow2;
 
-    private RichTextLabel HelpText;
+	private RichTextLabel HelpText;
 
-    #endregion
+	#endregion
 
 
-    #region Delegates and Events
+	#region Delegates and Events
 
-    public delegate void OnMenuChangeHandler(int menuIndex);
+	public delegate void OnMenuChangeHandler(int menuIndex);
 
 	public event OnMenuChangeHandler OnMenuChange = menuIndex => { };
 
@@ -41,15 +41,15 @@ public partial class PauseMenu : Node2D
 
 		ResumeButton = (UIButton)GetNode(nameof(ResumeButton));
 		ResumeButton.Pressed += OnResumeButton;
-        ResumeButton.Hovered += () => OnSetHelpText("Return to the game.");
-        ResumeButton.MouseExited += OnRemoveHelpText;
+		ResumeButton.Hovered += () => OnSetHelpText("Return to the game.");
+		ResumeButton.MouseExited += OnRemoveHelpText;
 
-        ExitButton = (UIButton)GetNode(nameof(ExitButton));
+		ExitButton = (UIButton)GetNode(nameof(ExitButton));
 		ExitButton.Pressed += OnExitButton;
-        ExitButton.Hovered += OnRemoveHelpText;
-        ExitButton.MouseExited += OnRemoveHelpText;
+		ExitButton.Hovered += OnRemoveHelpText;
+		ExitButton.MouseExited += OnRemoveHelpText;
 
-        DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
+		DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
 		HelpText = (RichTextLabel)GetNode(nameof(HelpText));
 	}
@@ -77,19 +77,19 @@ public partial class PauseMenu : Node2D
 		DialogWindow2.ShowDialog("Are you sure you want to leave this level?", DialogButtonType.YesNo);
 		DialogWindow2.YesButtonPressed += OnExit.Invoke;
 		DialogWindow2.NoButtonPressed += DialogWindow2.HideDialog;
-    }
+	}
 
 
-    private void OnSetHelpText(string content)
-    {
-        HelpText.Text = content;
-    }
+	private void OnSetHelpText(string content)
+	{
+		HelpText.Text = content;
+	}
 
 
-    private void OnRemoveHelpText()
-    {
-        OnSetHelpText(string.Empty);
-    }
+	private void OnRemoveHelpText()
+	{
+		OnSetHelpText(string.Empty);
+	}
 
-    #endregion
+	#endregion
 }
