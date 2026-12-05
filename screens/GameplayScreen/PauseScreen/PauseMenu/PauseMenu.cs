@@ -36,17 +36,17 @@ public partial class PauseMenu : Node2D
 	{
 		SettingsButton = (UIButton)GetNode(nameof(SettingsButton));
 		SettingsButton.Pressed += OnSettingsButton;
-		SettingsButton.Hovered += () => OnSetHelpText("Open the game's settings menu.");
+		SettingsButton.Hovered += () => OnSetHelpText("Open the game's settings menu");
 		SettingsButton.MouseExited += OnRemoveHelpText;
 
 		ResumeButton = (UIButton)GetNode(nameof(ResumeButton));
 		ResumeButton.Pressed += OnResumeButton;
-		ResumeButton.Hovered += () => OnSetHelpText("Return to the game.");
+		ResumeButton.Hovered += () => OnSetHelpText("Return to the game");
 		ResumeButton.MouseExited += OnRemoveHelpText;
 
 		ExitButton = (UIButton)GetNode(nameof(ExitButton));
 		ExitButton.Pressed += OnExitButton;
-		ExitButton.Hovered += OnRemoveHelpText;
+		ExitButton.Hovered += () => OnSetHelpText("Exit the current level");
 		ExitButton.MouseExited += OnRemoveHelpText;
 
 		DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));

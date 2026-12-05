@@ -16,45 +16,46 @@ border_color = Color(0, 0, 0, 0.8627451)
 script = ExtResource("1_g5tsh")
 
 [node name="Label" type="Label" parent="." unique_id=1983746921]
-offset_left = 195.0
-offset_top = 150.0
-offset_right = 523.0
-offset_bottom = 266.0
+offset_left = 391.0
+offset_top = 131.0
+offset_right = 719.0
+offset_bottom = 247.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 85
 text = "PAUSED"
 
+[node name="HelpText" type="RichTextLabel" parent="." unique_id=1402716118]
+offset_left = 411.0
+offset_top = 260.0
+offset_right = 706.0
+offset_bottom = 570.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_majmi")
+horizontal_alignment = 1
+
 [node name="SettingsButton" parent="." unique_id=1721704438 instance=ExtResource("2_4w6it")]
-offset_left = 290.0
-offset_top = 329.0
-offset_right = 298.0
-offset_bottom = 337.0
+offset_left = 486.0
+offset_top = 400.0
+offset_right = 494.0
+offset_bottom = 408.0
 ButtonText = "Settings"
 FontSize = 30
 
 [node name="ResumeButton" parent="." unique_id=534641775 instance=ExtResource("2_4w6it")]
-offset_left = 290.0
-offset_top = 418.0
-offset_right = 298.0
-offset_bottom = 426.0
+offset_left = 486.0
+offset_top = 310.0
+offset_right = 494.0
+offset_bottom = 318.0
 ButtonText = "Resume"
 FontSize = 30
 
 [node name="ExitButton" parent="." unique_id=2109754207 instance=ExtResource("2_4w6it")]
-offset_left = 320.0
-offset_top = 507.0
-offset_right = 328.0
-offset_bottom = 515.0
+offset_left = 516.0
+offset_top = 488.0
+offset_right = 524.0
+offset_bottom = 496.0
 ButtonText = "Exit"
 FontSize = 30
-
-[node name="HelpText" type="RichTextLabel" parent="." unique_id=1402716118]
-offset_left = 734.0
-offset_top = 92.0
-offset_right = 1029.0
-offset_bottom = 570.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_majmi")
 
 [node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("3_majmi")]
