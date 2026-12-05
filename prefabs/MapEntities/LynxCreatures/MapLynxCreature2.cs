@@ -1445,7 +1445,6 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 		FocusCreatureLog($"Encountered blue teleporter at {Coordinate}");
 		var currentTile = GameData.Map.GetTile2(Coordinate);
 		Global.AssertTrue(currentTile is BlueTeleporterTile2, $"Uh oh! This tile is a {currentTile.MapObjectName}, not a blue teleporter!");
-		GameData.Map.PlaySoundEffect(Coordinate, GGConstants.SoundEffects.BlueTeleporter, GGConstants.SoundEffects.Teleporter);
 
 		Vector2I originalCoordinate = Coordinate.Clone();
 		Vector2I searchCoordinate = Coordinate.Clone();
@@ -1475,13 +1474,15 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 				Coordinate = searchCoordinate;
 				if(false == GameData.Map.IsTileClaimed(searchCoordinate)
 					&& CanMakeMove(Forward, 0))
-				{
-					FocusCreatureLog($"Successfully teleporting to {searchCoordinate}");
+                {
+                    GameData.Map.PlaySoundEffect(searchCoordinate, GGConstants.SoundEffects.BlueTeleporter, GGConstants.SoundEffects.Teleporter);
+                    FocusCreatureLog($"Successfully teleporting to {searchCoordinate}");
 					break;
 				}
 				if(searchCoordinate == originalCoordinate)
-				{
-					FocusCreatureLog("Teleport failed");
+                {
+                    GameData.Map.PlaySoundEffect(originalCoordinate, GGConstants.SoundEffects.BlueTeleporter, GGConstants.SoundEffects.Teleporter);
+                    FocusCreatureLog("Teleport failed");
 					if(IsThePlayer)
 					{
 						// ChipStuck = true
@@ -1489,6 +1490,7 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
                     ForceSetCoordinate(originalCoordinate);
                     FocusCreatureLog($"Exiting teleporter at {Coordinate} (fail)");
                     return; // false
+			
 				}
 			}
 		}
