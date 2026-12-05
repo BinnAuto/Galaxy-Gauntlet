@@ -24,7 +24,7 @@ namespace GalaxyGauntlet.Common
     {
         public static string GameName = "Galaxy Gauntlet";
 
-        public static VersionNumber GameVersion = new("0.1.1");
+        public static VersionNumber GameVersion = new("0.1.2");
 
         public static VersionNumber APWorldVersion = new("0.1.1");
 
@@ -39,7 +39,7 @@ namespace GalaxyGauntlet.Common
 
         public static class MenuIndexes
         {
-            public const int TitleMenu = 0;
+            public const int TitleOrPauseMenu = 0;
             public const int SettingsMenu = 1;
             public const int ArchipelagoMenu = 2;
         }

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="5_gpxbn"]
 [ext_resource type="PackedScene" uid="uid://b6pydbmm1hn8c" path="res://prefabs/DigitDisplay/DigitDisplay.tscn" id="6_c82dq"]
 [ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="6_cms3p"]
+[ext_resource type="PackedScene" uid="uid://mc18hxe01pq6" path="res://screens/GameplayScreen/PauseScreen/PauseScreen.tscn" id="9_c82dq"]
 
 [node name="GameplayScreen" type="Node2D" unique_id=43287349]
 script = ExtResource("1_ed854")
@@ -95,3 +96,6 @@ text = "Game Tick:"
 position = Vector2(123, 14.00001)
 scale = Vector2(24.249977, 24.75002)
 texture = ExtResource("2_lwhh6")
+
+[node name="PauseScreen" parent="." unique_id=1647767998 instance=ExtResource("9_c82dq")]
+visible = false

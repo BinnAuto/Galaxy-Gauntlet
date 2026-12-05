@@ -33,6 +33,8 @@ public partial class GameplayScreen : Node
 
 	private DigitDisplay TimerDisplay;
 
+	private PauseScreen PauseScreen;
+
 
 	#region Godot Overrides
 
@@ -60,7 +62,10 @@ public partial class GameplayScreen : Node
 
 			TimerDisplay = (DigitDisplay)GetNode(nameof(TimerDisplay));
 
-			GameData.LoadCurrentLevel();
+            PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
+			PauseScreen.OnBack += OnExit;
+
+            GameData.LoadCurrentLevel();
 			HintLabel.Text = GameData.Level.Hint;
 			GameData.Level.Timer = GameData.Map.TimeLimit + 0.99999;
 			UpdateLabels();
@@ -87,17 +92,14 @@ public partial class GameplayScreen : Node
 		}
 		if (Input.IsActionJustPressed("player_pause"))
 		{
-			GameData.Level.ProcessMobs = false;
-			GameData.Level.TimerEnabled = false;
-			GameData.Level.AcceptingPlayerInput = false;
-			// TODO: Proper pause processing
-			OnExit();
-		}
+			GameData.Level.TogglePause();
+        }
 		if(Input.IsActionJustPressed("debug_logging"))
 		{
 			GGLogger.ToggleDebugLogging();
 		}
 
+        PauseScreen.Visible = GameData.Level.IsPaused;
 		GameData.Level.ConfusionTimer = Mathf.Max(GameData.Level.ConfusionTimer - delta, 0);
 		CheckForInitialPlayerInput();
 		if(GameData.Level.ProcessMobs)

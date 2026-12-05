@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="5_1dai7"]
 [ext_resource type="PackedScene" uid="uid://bry1dtc33llfs" path="res://screens/TitleScreen/TitleMenu/TitleMenu.tscn" id="6_dvbc1"]
 [ext_resource type="PackedScene" uid="uid://bwojv6t5j1nxu" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoMenu.tscn" id="7_mqb86"]
-[ext_resource type="PackedScene" uid="uid://v3ubcpqlnx7o" path="res://screens/TitleScreen/SettingsMenu/SettingsMenu.tscn" id="7_uow2s"]
+[ext_resource type="PackedScene" uid="uid://v3ubcpqlnx7o" path="res://prefabs/SettingsMenu/SettingsMenu.tscn" id="7_uow2s"]
 
 [node name="TitleScreen" type="Node2D" unique_id=2080773549]
 script = ExtResource("1_3uaeq")

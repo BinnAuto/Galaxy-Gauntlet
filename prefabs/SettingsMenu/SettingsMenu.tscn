@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://v3ubcpqlnx7o"]
 
-[ext_resource type="Script" uid="uid://cd6deh2yniwxv" path="res://screens/TitleScreen/SettingsMenu/SettingsMenu2.cs" id="1_wlkdg"]
+[ext_resource type="Script" uid="uid://cd6deh2yniwxv" path="res://prefabs/SettingsMenu/SettingsMenu2.cs" id="1_wlkdg"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="2_xuvnv"]
 [ext_resource type="PackedScene" uid="uid://b0l44g3u1jlr4" path="res://prefabs/UISlider/UISlider.tscn" id="3_pkwe3"]
 [ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="4_prd03"]
@@ -19,10 +19,10 @@ FontSize = 30
 
 [node name="SaveButton" parent="." unique_id=1160826997 instance=ExtResource("2_xuvnv")]
 modulate = Color(0.15294118, 1, 0.10980392, 1)
-offset_left = 1041.0
-offset_top = 571.0
-offset_right = 1049.0
-offset_bottom = 579.0
+offset_left = 1040.0
+offset_top = 570.0
+offset_right = 1048.0
+offset_bottom = 578.0
 ButtonText = "Save"
 FontSize = 30
 

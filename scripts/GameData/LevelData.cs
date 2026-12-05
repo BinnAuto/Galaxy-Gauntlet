@@ -29,6 +29,7 @@ namespace GalaxyGauntlet.scripts
 		public bool AcceptingPlayerInput = true;
 		public bool ProcessMobs = false;
 		public bool PlayerAlive = true;
+		public bool IsPaused = false;
 		public string DeathMessage = string.Empty;
 		public int SteppingOffset = 4; // Odd or Even Step
 		public Vector2I PlayerCoordinate = -Vector2I.One;
@@ -86,6 +87,7 @@ namespace GalaxyGauntlet.scripts
 			Hint = string.Empty;
 			ProcessMobs = false;
 			TimerEnabled = false;
+			IsPaused = false;
 			AcceptingPlayerInput = true;
 			ConfusionTimer = 0;
 			MapViewportSize = StandardMapViewportSize;
@@ -115,6 +117,15 @@ namespace GalaxyGauntlet.scripts
 
 			OnLoadCurrentLevel.Invoke();
 			return false;
+		}
+
+
+		public void TogglePause()
+		{
+			ProcessMobs = IsPaused;
+			TimerEnabled = IsPaused;
+			AcceptingPlayerInput = IsPaused;
+			IsPaused = !IsPaused;
 		}
 
 

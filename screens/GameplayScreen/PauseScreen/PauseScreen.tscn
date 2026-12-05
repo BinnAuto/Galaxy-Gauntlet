@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://mc18hxe01pq6"]
+
+[ext_resource type="Script" uid="uid://c167gj2u1cx0d" path="res://screens/GameplayScreen/PauseScreen/PauseScreen.cs" id="1_aqd2m"]
+[ext_resource type="Texture2D" uid="uid://bsxrhutvmotpj" path="res://images/ui/pixel.png" id="2_rkl2w"]
+[ext_resource type="PackedScene" uid="uid://cnyolcj4rfh3t" path="res://screens/GameplayScreen/PauseScreen/PauseMenu/PauseMenu.tscn" id="3_aqd2m"]
+[ext_resource type="PackedScene" uid="uid://v3ubcpqlnx7o" path="res://prefabs/SettingsMenu/SettingsMenu.tscn" id="3_ua5p7"]
+
+[node name="PauseScreen" type="Node2D" unique_id=1647767998]
+z_index = 100
+script = ExtResource("1_aqd2m")
+
+[node name="InputBlocker" type="Button" parent="." unique_id=139807376]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1159.0
+offset_bottom = 655.0
+
+[node name="Overlay" type="Sprite2D" parent="." unique_id=960180554]
+self_modulate = Color(0, 0, 0, 0.5019608)
+position = Vector2(577.99994, 326.75003)
+scale = Vector2(1168, 654.50006)
+texture = ExtResource("2_rkl2w")
+
+[node name="PauseMenu" parent="." unique_id=1036248012 instance=ExtResource("3_aqd2m")]
+
+[node name="SettingsMenu" parent="." unique_id=734651977 instance=ExtResource("3_ua5p7")]
+visible = false

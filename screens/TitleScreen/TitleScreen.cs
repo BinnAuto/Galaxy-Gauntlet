@@ -47,7 +47,7 @@ public partial class TitleScreen : Node2D
 
 	public override void _Process(double delta)
 	{
-		TitleMenu.Visible = (ActiveMenuIndex == GGConstants.MenuIndexes.TitleMenu);
+		TitleMenu.Visible = (ActiveMenuIndex == GGConstants.MenuIndexes.TitleOrPauseMenu);
 		SettingsMenu.Visible = (ActiveMenuIndex == GGConstants.MenuIndexes.SettingsMenu);
 		ArchipelagoMenu.Visible = (ActiveMenuIndex == GGConstants.MenuIndexes.ArchipelagoMenu);
 	}

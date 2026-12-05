@@ -134,7 +134,7 @@ public partial class SettingsMenu2 : Node2D
 		GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, GameData.MasterVolume);
 		GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, GameData.MusicVolume);
 		GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.SoundEffects, GameData.SFXVolume);
-		OnMenuChange.Invoke(GGConstants.MenuIndexes.TitleMenu);
+		OnMenuChange.Invoke(GGConstants.MenuIndexes.TitleOrPauseMenu);
 	}
 
 
@@ -160,7 +160,7 @@ public partial class SettingsMenu2 : Node2D
 				GGLogger.DisableDebugLogging();
 			}
 			GameData.SaveSettings();
-			OnMenuChange.Invoke(GGConstants.MenuIndexes.TitleMenu);
+			OnMenuChange.Invoke(GGConstants.MenuIndexes.TitleOrPauseMenu);
 		}
 		catch(Exception error)
 		{

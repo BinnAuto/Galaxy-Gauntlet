@@ -134,7 +134,7 @@ public partial class ArchipelagoMenu2 : Node2D
 
 	private void OnBack()
 	{
-		OnMenuChange.Invoke(GGConstants.MenuIndexes.TitleMenu);
+		OnMenuChange.Invoke(GGConstants.MenuIndexes.TitleOrPauseMenu);
 	}
 
 	#endregion
