@@ -44,98 +44,6 @@ public partial class ArchipelagoSettingsForm : Node2D
 	#endregion
 
 
-	#region Help Text
-
-	private readonly string HelpText_CreateYaml = "Generates a YAML settings file from the given settings.";
-
-	private readonly string HelpText_OutputButton = "Opens the folder containing the generated YAML files.";
-
-	private readonly string HelpText_Cancel = "Returns to the Archipelago menu.";
-
-    private readonly string HelpText_SlotName = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Slot Name[/color][/b]",
-		string.Empty,
-        "Sets the player name for the Archipelago game."
-	]);
-
-	private readonly string HelpText_GameName = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Game Name[/color][/b]",
-		string.Empty,
-        "Sets the name of the Archipelago game."
-	]);
-
-	private readonly string HelpText_ScoreGoal = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Score Goal[/color][/b]",
-		string.Empty,
-		"Sets the minimum score needed to release the game. To disable the score goal, set this value to 0."
-	]);
-	private readonly string HelpText_LevelCompletionGoal = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Level Completion Goal[/color][/b]",
-		string.Empty,
-        "Sets the number of levels to complete before the game can be released. To disable the level goal, set this value to 0."
-	]);
-
-	private readonly string HelpText_ChipLocationsPerLevel = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Maximum Chip Locations per Level[/color][/b]",
-		string.Empty,
-		"Sets the most amount of chips in any level that can be a location in Archipelago. To disable chips from becoming locations, set this value to 0."
-	]);
-
-	private readonly string HelpText_ChipLocationDisplay = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Chip Location Display[/color][/b]",
-		string.Empty,
-		"Sets how chip locations should appear in game. Chips that are not Archipelago locations always appear as regular chips.",
-		string.Empty,
-		"[b]True[/b] - The icon for uncollected locations will appear according to the item's type.",
-		"[b]Vague[/b] - All uncollected locations will appear as a Helpful item.",
-		"[b]Hidden[/b] - All chips display as regular chips."
-	]);
-
-	private readonly string HelpText_PlayerSprite = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Player Sprite[/color][/b]",
-		string.Empty,
-		"Sets the sprite to use for the player character. This is a cosmetic setting and does not affect gameplay."
-	]);
-
-	private readonly string HelpText_PropFillerAsItems = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Proportion of Filler as Items[/color][/b]",
-		string.Empty,
-		"Sets the percentage of filler items to be used for helpful items."
-	]);
-
-	private readonly string HelpText_PropFillerAsTraps = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Proportion of Filler as Traps[/color][/b]",
-		string.Empty,
-        "After helpful items are set, this value sets the percentage of remaining filler items to be used for trap items."
-	]);
-
-	private readonly string HelpText_DeathlinkSendProb = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Death Link Send Probability[/color][/b]",
-		string.Empty,
-		"Sets the odds out of 100 that a death will send a death link message to the Archipelago server.",
-		string.Empty,
-		" - To disable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Receive Probability[/color] to 0.",
-        " - To enable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Receive Probability[/color] to 100."
-	]);
-
-	private readonly string HelpText_DeathlinkReceiveProb = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Death Link Receive Probability[/color][/b]",
-		string.Empty,
-		"Sets the odds out of 100 that a death from another player will result in a death.",
-		string.Empty,
-		" - To disable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Send Probability[/color] to 0.",
-        " - To enable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Send Probability[/color] to 100."
-	]);
-
-	private readonly string HelpText_CruelTimeItems = string.Join("\r\n", [
-		"[b][color=\"deep_sky_blue\"]Enable Cruel Time Items[/color][/b]",
-		string.Empty,
-		"If enabled, Time Bonus and Time Penalty items will affect the timer on levels without a time limit."
-	]);
-
-	#endregion
-
-
 	#region Delegates and Events
 
 	public delegate void OnCancelHandler();
@@ -154,68 +62,68 @@ public partial class ArchipelagoSettingsForm : Node2D
 			GGLogger.DebugLogToFile($"Readying {nameof(ArchipelagoSettingsForm)} prefab...");
 
 			CreateButton = (UIButton)GetNode(nameof(CreateButton));
-			CreateButton.Hovered += () => OnSetHelpText(HelpText_CreateYaml);
+			CreateButton.Hovered += () => OnSetHelpText(GGConstants.HelpText.ArchipelagoSettingsCreateYAMLButton);
 			CreateButton.MouseExited += OnRemoveHelpText;
 			CreateButton.Pressed += OnCreateSettings;
 
 			OutputButton = (UIButton)GetNode(nameof(OutputButton));
-			OutputButton.Hovered += () => OnSetHelpText(HelpText_OutputButton);
+			OutputButton.Hovered += () => OnSetHelpText(GGConstants.HelpText.ArchipelagoSettingsOutputButton);
 			OutputButton.MouseExited += OnRemoveHelpText;
 			OutputButton.Pressed += OnGoToOutputFolder;
 
 			CancelButton = (UIButton)GetNode(nameof(CancelButton));
-            CancelButton.Hovered += () => OnSetHelpText(HelpText_Cancel);
-            CancelButton.MouseExited += OnRemoveHelpText;
-            CancelButton.Pressed += OnCancel;
+			CancelButton.Hovered += () => OnSetHelpText(GGConstants.HelpText.ArchipelagoSettingsCancelButton);
+			CancelButton.MouseExited += OnRemoveHelpText;
+			CancelButton.Pressed += OnCancel;
 
 			var formContainer = (VBoxContainer)GetNode("Form/ScrollContainer/FormContainer");
 
 			SlotNameInput = (LineEdit)formContainer.GetNode("Names/SlotName/Input");
-			SlotNameInput.FocusEntered += () => OnSetHelpText(HelpText_SlotName);
+			SlotNameInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.SlotName);
 			SlotNameInput.FocusExited += OnRemoveHelpText;
 
 			GameNameInput = (LineEdit)formContainer.GetNode("Names/GameName/Input");
-			GameNameInput.FocusEntered += () => OnSetHelpText(HelpText_GameName);
-            GameNameInput.FocusExited += OnRemoveHelpText;
+			GameNameInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.GameName);
+			GameNameInput.FocusExited += OnRemoveHelpText;
 
 			ScoreGoalInput = (SpinBox)formContainer.GetNode("Goals/ScoreGoal/Input");
-            ScoreGoalInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_ScoreGoal);
+			ScoreGoalInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.ScoreGoal);
 			ScoreGoalInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			LevelCompletionGoalInput = (SpinBox)formContainer.GetNode("Goals/LevelCompletionGoal/Input");
-			LevelCompletionGoalInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_LevelCompletionGoal);
+			LevelCompletionGoalInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.LevelCompletionGoal);
 			LevelCompletionGoalInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			ChipLocationsPerLevelInput = (SpinBox)formContainer.GetNode(nameof(ChipLocationsPerLevelInput));
-			ChipLocationsPerLevelInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_ChipLocationsPerLevel);
+			ChipLocationsPerLevelInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.ChipLocationsPerLevel);
 			ChipLocationsPerLevelInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			ChipLocationDisplayInput = (OptionButton)formContainer.GetNode("DisplaySettings/ChipLocationDisplay/Input");
-			ChipLocationDisplayInput.FocusEntered += () => OnSetHelpText(HelpText_ChipLocationDisplay);
+			ChipLocationDisplayInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.ChipLocationDisplay);
 			ChipLocationDisplayInput.FocusExited += OnRemoveHelpText;
 
 			PlayerSpriteInput = (OptionButton)formContainer.GetNode("DisplaySettings/PlayerSprite/Input");
-			PlayerSpriteInput.FocusEntered += () => OnSetHelpText(HelpText_PlayerSprite);
+			PlayerSpriteInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.PlayerSprite);
 			PlayerSpriteInput.FocusExited += OnRemoveHelpText;
 
 			PropOfFillerAsItemsInput = (SpinBox)formContainer.GetNode("FillerModifiers/AsItems/Input");
-			PropOfFillerAsItemsInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_PropFillerAsItems);
+			PropOfFillerAsItemsInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.PropFillerAsItems);
 			PropOfFillerAsItemsInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			PropOfFillerAsTrapsInput = (SpinBox)formContainer.GetNode("FillerModifiers/AsTraps/Input");
-			PropOfFillerAsTrapsInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_PropFillerAsTraps);
+			PropOfFillerAsTrapsInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.PropFillerAsTraps);
 			PropOfFillerAsTrapsInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			DLSendProbabilityInput = (SpinBox)formContainer.GetNode("DeathLink/SendProbability/Input");
-			DLSendProbabilityInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_DeathlinkSendProb);
+			DLSendProbabilityInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.DeathlinkSendProb);
 			DLSendProbabilityInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			DLReceiveProbabilityInput = (SpinBox)formContainer.GetNode("DeathLink/ReceiveProbability/Input");
-			DLReceiveProbabilityInput.GetLineEdit().FocusEntered += () => OnSetHelpText(HelpText_DeathlinkReceiveProb);
+			DLReceiveProbabilityInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.DeathlinkReceiveProb);
 			DLReceiveProbabilityInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
 			CruelTimeItemsInput = (OptionButton)formContainer.GetNode(nameof(CruelTimeItemsInput));
-			CruelTimeItemsInput.FocusEntered += () => OnSetHelpText(HelpText_CruelTimeItems);
+			CruelTimeItemsInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.CruelTimeItems);
 			CruelTimeItemsInput.FocusExited += OnRemoveHelpText;
 
 			HelpText = (RichTextLabel)GetNode(nameof(HelpText));
@@ -249,9 +157,9 @@ public partial class ArchipelagoSettingsForm : Node2D
 				return;
 			}
 			if(slotName.Length > 16)
-            {
-                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is too long.");
-                return;
+			{
+				OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is too long.");
+				return;
 			}
 
 			Directory.CreateDirectory(OutputRelativePath);
@@ -318,21 +226,21 @@ public partial class ArchipelagoSettingsForm : Node2D
 
 			string slotName = SlotNameInput.Text;
 			if (string.IsNullOrEmpty(slotName))
-            {
-                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is missing.");
-                return;
+			{
+				OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is missing.");
+				return;
 			}
 			if (slotName.Length > 16)
-            {
-                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is too long.");
-                return;
+			{
+				OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Slot Name is too long.");
+				return;
 			}
 
 			string gameName = GameNameInput.Text;
 			if (string.IsNullOrEmpty(gameName))
-            {
-                OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Game Name is missing.");
-                return;
+			{
+				OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Game Name is missing.");
+				return;
 			}
 
 			int scoreGoal = (int)ScoreGoalInput.Value;
@@ -408,9 +316,9 @@ public partial class ArchipelagoSettingsForm : Node2D
 			GGLogger.DebugLogToFile("Archipelago settings created successfully.");
 		}
 		catch(Exception error)
-        {
-            OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Failed to create Archipelago settings file.");
-            GGLogger.LogException("Error occurred while creating Archipelago settings", error);
+		{
+			OnSetHelpText("[b][color=\"red\"]ERROR[/color][/b]: Failed to create Archipelago settings file.");
+			GGLogger.LogException("Error occurred while creating Archipelago settings", error);
 		}
 	}
 }

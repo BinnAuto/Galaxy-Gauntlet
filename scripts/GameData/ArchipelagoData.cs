@@ -90,7 +90,7 @@ namespace GalaxyGauntlet.scripts
 
 		public int NumLevelsCompleted = 0;
 
-		public long PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Player;
+		public long PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 
 		/// <summary>
 		/// A list of level file names to ignore when displaying the level select list.
@@ -206,7 +206,7 @@ namespace GalaxyGauntlet.scripts
 			LocationsChecked = [];
 			EnableCruelTimeItems = false;
 			LevelFilesToIgnore = [];
-			PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Player;
+			PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 
 			NumLevelsCompleted = 0;
 			SlotId = null;
@@ -240,16 +240,9 @@ namespace GalaxyGauntlet.scripts
 
 				// Load from Slot Data
 				await LoadGameSaveFromSlotData();
-				BuildFileIgnoreList();
-				GetPlayerSprite();
-				ConfigureDeathLink();
-				long cruelTimeItems = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.CruelTimeItems, 0);
-				EnableCruelTimeItems = (cruelTimeItems == 1);
-				ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
-                await ScoutAPLocations();
-				string apWorldVersion = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.APWorldVersion, "0.1.0 or earlier");
-				GGLogger.LogToFile($"AP World version {apWorldVersion}");
+				LoadArchipelagoGameSettings();
 				InitialProcessingComplete = true;
+                await ScoutAPLocations();
                 GGLogger.LogToFile("Successfully connected to Archipelago server");
 			}
 			catch (Exception e)
@@ -359,10 +352,23 @@ namespace GalaxyGauntlet.scripts
 		}
 
 
+		public void LoadArchipelagoGameSettings()
+		{
+            BuildFileIgnoreList();
+            GetPlayerSprite();
+            ConfigureDeathLink();
+            long cruelTimeItems = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.CruelTimeItems, 0);
+            EnableCruelTimeItems = (cruelTimeItems == 1);
+            ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
+            string apWorldVersion = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.APWorldVersion, "0.1.0 or earlier");
+            GGLogger.LogToFile($"AP World version {apWorldVersion}");
+        }
+
+
 		private void BuildFileIgnoreList()
 		{
 			LevelFilesToIgnore = [];
-			string ignoreFiles = SlotData[GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles].ToString();
+			string ignoreFiles = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.IgnoreLevelFiles, string.Empty);
 			if (false == string.IsNullOrEmpty(ignoreFiles))
 			{
 				LevelFilesToIgnore = ignoreFiles.Split('|');
@@ -375,12 +381,12 @@ namespace GalaxyGauntlet.scripts
 			try
 			{
 				GGLogger.DebugLogToFile("Loading player sprite from Archipelago settings...");
-				PlayerSpriteIndex = (long)SlotData[GGConstants.Archipelago.SlotDataKeys.PlayerSprite];
+				PlayerSpriteIndex = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.PlayerSprite, GGConstants.Archipelago.PlayerSpriteIndexes.Chip);
 			}
 			catch (Exception error)
 			{
 				GGLogger.LogException("Error occurred while determining player sprite", error);
-				PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Player;
+				PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 			}
 			GGLogger.DebugLogToFile($"Player sprite index set to {PlayerSpriteIndex}");
 		}

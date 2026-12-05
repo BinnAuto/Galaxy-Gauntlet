@@ -37,6 +37,101 @@ namespace GalaxyGauntlet.Common
         }
 
 
+        public static class HelpText
+        {
+            public static readonly string ArchipelagoSettingsCancelButton = "Returns to the Archipelago menu.";
+
+            public static readonly string ArchipelagoSettingsCreateYAMLButton = "Generates a YAML settings file from the given settings.";
+
+            public static readonly string ArchipelagoSettingsOutputButton = "Opens the folder containing the generated YAML files.";
+
+            public static readonly string ArchipelagoEditSaveButton = "Saves your changes to the Archipelago server.";
+
+            public static readonly string ArchipelagoEditBackButton = "Returns to the Level Select screen without saving changes.";
+
+            public static readonly string SlotName = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Slot Name[/color][/b]",
+                string.Empty,
+                "Sets the player name for the Archipelago game."
+            ]);
+
+            public static readonly string GameName = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Game Name[/color][/b]",
+                string.Empty,
+                "Sets the name of the Archipelago game."
+            ]);
+
+            public static readonly string ScoreGoal = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Score Goal[/color][/b]",
+                string.Empty,
+                "Sets the minimum score needed to release the game. To disable the score goal, set this value to 0."
+            ]);
+            public static readonly string LevelCompletionGoal = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Level Completion Goal[/color][/b]",
+                string.Empty,
+                "Sets the number of levels to complete before the game can be released. To disable the level goal, set this value to 0."
+            ]);
+
+            public static readonly string ChipLocationsPerLevel = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Maximum Chip Locations per Level[/color][/b]",
+                string.Empty,
+                "Sets the most amount of chips in any level that can be a location in Archipelago. To disable chips from becoming locations, set this value to 0."
+            ]);
+
+            public static readonly string ChipLocationDisplay = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Chip Location Display[/color][/b]",
+                string.Empty,
+                "Sets how chip locations should appear in game. Chips that are not Archipelago locations always appear as regular chips.",
+                string.Empty,
+                "[b]True[/b] - The icon for uncollected locations will appear according to the item's type.",
+                "[b]Vague[/b] - All uncollected locations will appear as a Helpful item.",
+                "[b]Hidden[/b] - All chips display as regular chips."
+            ]);
+
+            public static readonly string PlayerSprite = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Player Sprite[/color][/b]",
+                string.Empty,
+                "Sets the sprite to use for the player character. This is a cosmetic setting and does not affect gameplay."
+            ]);
+
+            public static readonly string PropFillerAsItems = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Proportion of Filler as Items[/color][/b]",
+                string.Empty,
+                "Sets the percentage of filler items to be used for helpful items."
+            ]);
+
+            public static readonly string PropFillerAsTraps = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Proportion of Filler as Traps[/color][/b]",
+                string.Empty,
+                "After helpful items are set, this value sets the percentage of remaining filler items to be used for trap items."
+            ]);
+
+            public static readonly string DeathlinkSendProb = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Death Link Send Probability[/color][/b]",
+                string.Empty,
+                "Sets the odds out of 100 that a death will send a death link message to the Archipelago server.",
+                string.Empty,
+                " - To disable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Receive Probability[/color] to 0.",
+                " - To enable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Receive Probability[/color] to 100."
+            ]);
+
+            public static readonly string DeathlinkReceiveProb = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Death Link Receive Probability[/color][/b]",
+                string.Empty,
+                "Sets the odds out of 100 that a death from another player will result in a death.",
+                string.Empty,
+                " - To disable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Send Probability[/color] to 0.",
+                " - To enable traditional death link, set both this value and [color=\"deep_sky_blue\"]Death Link Send Probability[/color] to 100."
+            ]);
+
+            public static readonly string CruelTimeItems = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Enable Cruel Time Items[/color][/b]",
+                string.Empty,
+                "If enabled, Time Bonus and Time Penalty items will affect the timer on levels without a time limit."
+            ]);
+        }
+
+
         public static class MenuIndexes
         {
             public const int TitleOrPauseMenu = 0;
@@ -309,7 +404,7 @@ namespace GalaxyGauntlet.Common
 
             public static class PlayerSpriteIndexes
             {
-                public const int Player = 0;
+                public const int Chip = 0;
                 public const int Teeth = 1;
                 public const int BlueTank = 2;
                 public const int Glider = 3;
