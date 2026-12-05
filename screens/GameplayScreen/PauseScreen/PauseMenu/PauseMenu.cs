@@ -3,10 +3,11 @@ using GalaxyGauntlet.scripts;
 public partial class PauseMenu : Node2D
 {
 	#region Child Nodes
+	private UIButton ResumeButton;
+
+	private UIButton RestartButton;
 
 	private UIButton SettingsButton;
-
-	private UIButton ResumeButton;
 
 	private UIButton ExitButton;
 
@@ -27,6 +28,10 @@ public partial class PauseMenu : Node2D
 
 	public event OnExitHandler OnExit = () => { };
 
+	public delegate void OnRestartHandler();
+
+	public event OnRestartHandler OnRestart = () => { };
+
 	#endregion
 
 
@@ -34,25 +39,38 @@ public partial class PauseMenu : Node2D
 
 	public override void _Ready()
 	{
-		SettingsButton = (UIButton)GetNode(nameof(SettingsButton));
-		SettingsButton.Pressed += OnSettingsButton;
-		SettingsButton.Hovered += () => OnSetHelpText("Open the game's settings menu");
-		SettingsButton.MouseExited += OnRemoveHelpText;
+		try
+		{
+			GGLogger.LogToFile($"Readying {nameof(PauseMenu)} scene...");
+			ResumeButton = (UIButton)GetNode(nameof(ResumeButton));
+			ResumeButton.Pressed += OnResumeButton;
+			ResumeButton.Hovered += () => OnSetHelpText("Return to the game");
+			ResumeButton.MouseExited += OnRemoveHelpText;
 
-		ResumeButton = (UIButton)GetNode(nameof(ResumeButton));
-		ResumeButton.Pressed += OnResumeButton;
-		ResumeButton.Hovered += () => OnSetHelpText("Return to the game");
-		ResumeButton.MouseExited += OnRemoveHelpText;
+			RestartButton = (UIButton)GetNode(nameof(RestartButton));
+			RestartButton.Pressed += OnRestartButton;
+			RestartButton.Hovered += () => OnSetHelpText("Restart the current level");
+			RestartButton.MouseExited += OnRemoveHelpText;
 
-		ExitButton = (UIButton)GetNode(nameof(ExitButton));
-		ExitButton.Pressed += OnExitButton;
-		ExitButton.Hovered += () => OnSetHelpText("Exit the current level");
-		ExitButton.MouseExited += OnRemoveHelpText;
+			SettingsButton = (UIButton)GetNode(nameof(SettingsButton));
+			SettingsButton.Pressed += OnSettingsButton;
+			SettingsButton.Hovered += () => OnSetHelpText("Open the game's settings menu");
+			SettingsButton.MouseExited += OnRemoveHelpText;
 
-		DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
+			ExitButton = (UIButton)GetNode(nameof(ExitButton));
+			ExitButton.Pressed += OnExitButton;
+			ExitButton.Hovered += () => OnSetHelpText("Exit the current level");
+			ExitButton.MouseExited += OnRemoveHelpText;
 
-		HelpText = (RichTextLabel)GetNode(nameof(HelpText));
-	}
+			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
+
+			HelpText = (RichTextLabel)GetNode(nameof(HelpText));
+        }
+        catch (Exception e)
+        {
+            GGLogger.LogException($"Error readying {nameof(PauseMenu)}", e);
+        }
+    }
 
 	#endregion
 
@@ -68,6 +86,12 @@ public partial class PauseMenu : Node2D
 	private void OnResumeButton()
 	{
 		GameData.Level.TogglePause();
+	}
+
+
+	private void OnRestartButton()
+	{
+		OnRestart.Invoke();
 	}
 
 

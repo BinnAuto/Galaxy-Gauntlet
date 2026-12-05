@@ -1,3 +1,5 @@
+using GalaxyGauntlet.scripts;
+
 public partial class PauseScreen : Node2D
 {
 	#region Child Nodes
@@ -11,26 +13,40 @@ public partial class PauseScreen : Node2D
 
 	#region Delegates and Events
 
-	public delegate void OnBackHandler();
+	public delegate void OnExitHandler();
 
-	public event OnBackHandler OnBack = () => { };
+	public event OnExitHandler OnExit = () => { };
 
-	#endregion
+    public delegate void OnRestartHandler();
 
-	private int ActiveMenuIndex;
+    public event OnRestartHandler OnRestart = () => { };
+
+    #endregion
+
+    private int ActiveMenuIndex;
 
 
 	#region Godot Overrides
 
 	public override void _Ready()
 	{
-		PauseMenu = (PauseMenu)GetNode(nameof(PauseMenu));
-		PauseMenu.OnMenuChange += OnSetMenuIndex;
-		PauseMenu.OnExit += _OnBack;
+		try
+		{
+			GGLogger.DebugLogToFile($"Readying {nameof(PauseScreen)} prefab...");
+			PauseMenu = (PauseMenu)GetNode(nameof(PauseMenu));
+			PauseMenu.OnMenuChange += OnSetMenuIndex;
+			PauseMenu.OnRestart += OnRestartLevel;
+			PauseMenu.OnExit += OnExitLevel;
 
-		SettingsMenu = (SettingsMenu2)GetNode(nameof(SettingsMenu));
-		SettingsMenu.OnMenuChange += OnSetMenuIndex;
-	}
+			SettingsMenu = (SettingsMenu2)GetNode(nameof(SettingsMenu));
+			SettingsMenu.OnMenuChange += OnSetMenuIndex;
+            GGLogger.DebugLogToFile($"Successfully readied {nameof(PauseScreen)} prefab.");
+        }
+        catch (Exception e)
+        {
+            GGLogger.LogException($"Error readying {nameof(PauseScreen)}", e);
+        }
+    }
 
 
 	public override void _Process(double delta)
@@ -53,8 +69,16 @@ public partial class PauseScreen : Node2D
 	}
 
 
-	private void _OnBack()
+	private void OnRestartLevel()
 	{
-		OnBack.Invoke();
+		GameData.Level.TogglePause();
+		OnRestart.Invoke();
+	}
+
+
+	private void OnExitLevel()
+	{
+		GameData.Level.TogglePause();
+		OnExit.Invoke();
 	}
 }

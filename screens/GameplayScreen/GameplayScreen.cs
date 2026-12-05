@@ -63,7 +63,8 @@ public partial class GameplayScreen : Node
 			TimerDisplay = (DigitDisplay)GetNode(nameof(TimerDisplay));
 
             PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
-			PauseScreen.OnBack += OnExit;
+			PauseScreen.OnExit += OnExit;
+			PauseScreen.OnRestart += RestartLevel;
 
             GameData.LoadCurrentLevel();
 			HintLabel.Text = GameData.Level.Hint;
@@ -78,7 +79,7 @@ public partial class GameplayScreen : Node
 		}
 		catch (Exception e)
 		{
-			GGLogger.LogException("Error readying Gameplay screen", e);
+			GGLogger.LogException($"Error readying {nameof(GameplayScreen)}", e);
 		}
 	}
 
