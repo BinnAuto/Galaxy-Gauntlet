@@ -92,7 +92,10 @@ public partial class GameplayScreen : Node
 		}
 		if (Input.IsActionJustPressed("player_pause"))
 		{
-			GameData.Level.TogglePause();
+			if(false == DialogWindow2.Visible)
+			{
+				GameData.Level.TogglePause();
+			}
         }
 		if(Input.IsActionJustPressed("debug_logging"))
 		{
