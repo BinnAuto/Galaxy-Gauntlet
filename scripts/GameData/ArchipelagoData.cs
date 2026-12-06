@@ -10,7 +10,6 @@ using System.Linq;
 using System.Net.WebSockets;
 using System.Text.Json;
 using System.Threading.Tasks;
-using static System.Collections.Specialized.BitVector32;
 using DeathLinkData = Archipelago.MultiClient.Net.BounceFeatures.DeathLink.DeathLink;
 
 namespace GalaxyGauntlet.scripts
@@ -70,9 +69,15 @@ namespace GalaxyGauntlet.scripts
 		 */
 		#region Archipelago Data
 
+		/// <summary>
+		/// The odds that a player death will send a death link message to the server. Represented as
+		/// odds out of 100.
+		/// </summary>
 		public long DeathLinkSendProbability = 0;
 
-
+		/// <summary>
+		/// The odds that an incoming death link message is processed. Represented as odds out of 100.
+		/// </summary>
 		public long DeathLinkReceiveProbability = 0;
 
 		/// <summary>
@@ -90,7 +95,18 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public long ChipLocationDisplay = 0;
 
+		/// <summary>
+		/// Stores the number of levels that the player has completed. This can be used
+		/// toward checking if the win condition has been met.
+		/// </summary>
 		public int NumLevelsCompleted = 0;
+
+		/// <summary>
+		/// Stores the number of Archipelago traps and items the player has already received.
+		/// This is used to prevent the player from receiving the same item again when reconnecting.
+		/// </summary>
+		public int NumItemsReceived = 0;
+		private int _NumItemsReceived = 0;
 
 		public long PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 
@@ -144,7 +160,7 @@ namespace GalaxyGauntlet.scripts
 			get
 			{
 				long result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.LevelCompletionGoal, 0);
-				if(result == 0)
+				if(result == 0 && ScoreGoal == 0)
 				{
 					result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.TotalLevelCount, 0);
 				}
@@ -211,6 +227,8 @@ namespace GalaxyGauntlet.scripts
 			PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 
 			NumLevelsCompleted = 0;
+			NumItemsReceived = 0;
+			_NumItemsReceived = 0;
 			SlotId = null;
 			SlotData = [];
 			PendingItems = [];
@@ -352,13 +370,22 @@ namespace GalaxyGauntlet.scripts
 		{
 			GGLogger.DebugLogToFile("Loading Archipelago save from server slot data...");
 			SaveSlot apSaveSlot = new(GGConstants.SaveSlotNames.Archipelago);
-			var saveData = Session.DataStorage[GGConstants.Archipelago.SlotDataKeys.SaveData];
+			var saveData = Session.DataStorage[GGConstants.Archipelago.DataStorageKeys.SaveData];
 			string saveDataJson = $"{await saveData.GetAsync()}";
 			if (false == string.IsNullOrEmpty(saveDataJson))
 			{
 				apSaveSlot = JsonSerializer.Deserialize<SaveSlot>(saveDataJson);
 			}
 			SaveData.SaveData.WriteSaveSlot(apSaveSlot);
+
+			var numItemsReceivedData = Session.DataStorage[GGConstants.Archipelago.DataStorageKeys.NumItemsReceived];
+			string numItemsReceived = $"{await numItemsReceivedData.GetAsync()}";
+			if(string.IsNullOrEmpty(numItemsReceived) || false == int.TryParse(numItemsReceived, out NumItemsReceived)) {
+				NumItemsReceived = 0;
+				SetDataStorageKey(GGConstants.Archipelago.DataStorageKeys.NumItemsReceived, "0");
+			}
+			GGLogger.DebugLogToFile($"Number of items already received: {NumItemsReceived}");
+
 			GGLogger.LogToFile("Successfully loaded Archipelago save data.");
 		}
 
@@ -459,13 +486,6 @@ namespace GalaxyGauntlet.scripts
 		{
 			if(IsReleased)
 			{
-				return;
-			}
-
-			if(ScoreGoal == 0 && LevelCompletionGoal == 0)
-			{
-				// No automatic goal.
-				// TODO: Implement "complete all levels" fallback goal
 				return;
 			}
 
@@ -628,9 +648,17 @@ namespace GalaxyGauntlet.scripts
 		{
 			var itemInfo = helper.DequeueItem();
 			while(itemInfo is not null) {
-				if(InitialProcessingComplete)
+				_NumItemsReceived++;
+				GGLogger.DebugLogToFile($"Processing archipelago item #{_NumItemsReceived} ({itemInfo.ItemName})");
+				if(_NumItemsReceived > NumItemsReceived)
 				{
 					ProcessNewItem(itemInfo.ItemName);
+					NumItemsReceived = _NumItemsReceived;
+					SetDataStorageKey(GGConstants.Archipelago.DataStorageKeys.NumItemsReceived, _NumItemsReceived.ToString());
+				}
+				else
+				{
+					GGLogger.DebugLogToFile($"Player has already received the first {NumItemsReceived} items.");
 				}
 				itemInfo = helper.DequeueItem();
 			}

@@ -373,7 +373,7 @@ public partial class GameplayScreen : Node
 				if(GameData.GameMode == GameMode.Archipelago)
 				{
 					string saveSlotJson = JsonSerializer.Serialize(saveSlot);
-					GameData.Archipelago.SetDataStorageKey(GGConstants.Archipelago.SlotDataKeys.SaveData, saveSlotJson);
+					GameData.Archipelago.SetDataStorageKey(GGConstants.Archipelago.DataStorageKeys.SaveData, saveSlotJson);
 				}
 				break;
 

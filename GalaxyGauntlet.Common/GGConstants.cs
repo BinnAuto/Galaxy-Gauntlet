@@ -356,6 +356,11 @@ namespace GalaxyGauntlet.Common
 
         public static class Archipelago
         {
+            public static class DataStorageKeys
+            {
+                public const string SaveData = "save_data";
+            }
+
 
             public static class SlotDataKeys
             {
@@ -368,7 +373,6 @@ namespace GalaxyGauntlet.Common
                 public const string TotalLevelCount = "total_level_count";
                 public const string APWorldVersion = "ap_world_version";
                 public const string IgnoreLevelFiles = "ignore_level_files";
-                public const string SaveData = "save_data";
                 public const string CruelTimeItems = "cruel_time_items";
                 public const string ChipLocationDisplay = "chip_location_display";
                 public const string MaximumChipLocationsPerLevel = "maximum_chip_locations_per_level";
@@ -391,6 +395,7 @@ namespace GalaxyGauntlet.Common
                 public const string BigMap = "Big Map";
                 public const string Filler = "Filler";
             }
+
 
             public static class TrapNames {
                 public const string TimePenalty = "Time Penalty";
