@@ -75,6 +75,11 @@ public partial class TitleScreen : Node2D
 
 	private void OnSetMenuIndex(int menuIndex)
 	{
+		if(ActiveMenuIndex == GGConstants.MenuIndexes.SettingsMenu)
+		{
+			SetWindowSize();
+		}
+
 		ActiveMenuIndex = menuIndex;
 		switch(ActiveMenuIndex)
 		{
