@@ -208,6 +208,27 @@ namespace GalaxyGauntlet.scripts
 
                         #endregion
 
+                        #region Build Digit animation frames
+
+                        GGLogger.DebugLogToFile("Building animation \"digits\"...");
+                        if(false == spriteFrames.HasAnimation("digits"))
+                        {
+                            spriteFrames.AddAnimation("digits");
+                        }
+                        spriteFrames.SetAnimationSpeed("digits", 0);
+                        spriteFrames.SetAnimationLoop("digits", false);
+                        for(int i = 0; i < 11; i++)
+                        {
+                            AtlasTexture atlas = new()
+                            {
+                                Atlas = spriteSheet,
+                                Region = new(24 * i, 96, 24, 32)
+                            };
+                            spriteFrames.AddFrame("digits", atlas);
+                        }
+
+                        #endregion
+
                         #region Build Letter animation frames
 
                         GGLogger.DebugLogToFile("Building animation \"letters\"...");

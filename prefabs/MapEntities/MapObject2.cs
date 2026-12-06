@@ -40,8 +40,7 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 			GGLogger.DebugLogToFile($"Readying {nameof(MapObject2)} prefab. ({MapObjectName} at {Coordinate})");
 			// Construct Sprite object
 			Name = $"GG_{MapObjectName}";
-			var spriteFrames = GameData.CustomContent.SpriteFrames 
-				?? (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
+			var spriteFrames = GameData.CustomContent.SpriteFrames;
 			Sprite = new()
 			{
 				SpriteFrames = spriteFrames,

@@ -65,12 +65,12 @@ public partial class PauseMenu : Node2D
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
 			HelpText = (RichTextLabel)GetNode(nameof(HelpText));
-        }
-        catch (Exception e)
-        {
-            GGLogger.LogException($"Error readying {nameof(PauseMenu)}", e);
-        }
-    }
+		}
+		catch (Exception e)
+		{
+			GGLogger.LogException($"Error readying {nameof(PauseMenu)}", e);
+		}
+	}
 
 	#endregion
 

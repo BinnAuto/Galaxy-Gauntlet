@@ -17,13 +17,13 @@ public partial class PauseScreen : Node2D
 
 	public event OnExitHandler OnExit = () => { };
 
-    public delegate void OnRestartHandler();
+	public delegate void OnRestartHandler();
 
-    public event OnRestartHandler OnRestart = () => { };
+	public event OnRestartHandler OnRestart = () => { };
 
-    #endregion
+	#endregion
 
-    private int ActiveMenuIndex;
+	private int ActiveMenuIndex;
 
 
 	#region Godot Overrides
@@ -40,13 +40,13 @@ public partial class PauseScreen : Node2D
 
 			SettingsMenu = (SettingsMenu2)GetNode(nameof(SettingsMenu));
 			SettingsMenu.OnMenuChange += OnSetMenuIndex;
-            GGLogger.DebugLogToFile($"Successfully readied {nameof(PauseScreen)} prefab.");
-        }
-        catch (Exception e)
-        {
-            GGLogger.LogException($"Error readying {nameof(PauseScreen)}", e);
-        }
-    }
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(PauseScreen)} prefab.");
+		}
+		catch (Exception e)
+		{
+			GGLogger.LogException($"Error readying {nameof(PauseScreen)}", e);
+		}
+	}
 
 
 	public override void _Process(double delta)

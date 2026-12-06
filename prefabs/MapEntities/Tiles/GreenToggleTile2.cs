@@ -1,3 +1,5 @@
+using GalaxyGauntlet.scripts;
+
 public partial class GreenToggleTile2(bool isWall, Vector2I coordinate) : MapTile2(coordinate)
 {
 	public bool IsWall { get; set; } = isWall;
@@ -23,7 +25,7 @@ public partial class GreenToggleTile2(bool isWall, Vector2I coordinate) : MapTil
 		base._Ready();
 		Wall = new()
 		{
-			SpriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres"),
+			SpriteFrames = GameData.CustomContent.SpriteFrames,
 			TextureFilter = TextureFilterEnum.Nearest,
 			Frame = GGConstants.SpriteFrameIndexes.ToggleWall,
 			ZIndex = ZIndex + 1
