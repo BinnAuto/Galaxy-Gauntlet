@@ -7,8 +7,10 @@ using GalaxyGauntlet.scripts.SaveData;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net.WebSockets;
 using System.Text.Json;
 using System.Threading.Tasks;
+using static System.Collections.Specialized.BitVector32;
 using DeathLinkData = Archipelago.MultiClient.Net.BounceFeatures.DeathLink.DeathLink;
 
 namespace GalaxyGauntlet.scripts
@@ -284,11 +286,20 @@ namespace GalaxyGauntlet.scripts
 		private void OnSocketClosed(string reason)
 		{
             GGLogger.LogToFile($"Socket closed with reason {reason}");
+			GameData.Level.DeathMessage = GGConstants.DeathMessages.ArchipelagoDisconnect;
 		}
 
 
 		private void OnSocketError(Exception error, string message)
 		{
+			string type = error.GetType().FullName;
+			if(error is WebSocketException webSocketException)
+			{
+				if(webSocketException.WebSocketErrorCode == WebSocketError.ConnectionClosedPrematurely)
+                {
+                    GameData.Level.DeathMessage = GGConstants.DeathMessages.ArchipelagoDisconnect;
+                }
+			}
             GGLogger.LogException($"Socket error occurred: {message}", error);
 		}
 

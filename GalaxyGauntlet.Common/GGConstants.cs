@@ -729,6 +729,8 @@ namespace GalaxyGauntlet.Common
 
         public static class DeathMessages
         {
+            public static string ArchipelagoDisconnect = "Ooops! The connection to Archipelago was lost!";
+
             public static string MovingBlocks = "Ooops! Watch out for moving blocks!";
 
             public static string OutOfTime = "Ooops! Out of time!";

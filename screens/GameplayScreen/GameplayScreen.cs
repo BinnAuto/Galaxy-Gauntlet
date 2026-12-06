@@ -2,6 +2,7 @@ using GalaxyGauntlet.scripts;
 using GalaxyGauntlet.scripts.SaveData;
 using System.Linq;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 public partial class GameplayScreen : Node
 {
@@ -63,7 +64,7 @@ public partial class GameplayScreen : Node
 			TimerDisplay = (DigitDisplay)GetNode(nameof(TimerDisplay));
 
             PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
-			PauseScreen.OnExit += OnExit;
+			PauseScreen.OnExit += async () => await OnExit();
 			PauseScreen.OnRestart += RestartLevel;
 
             GameData.LoadCurrentLevel();
@@ -249,7 +250,14 @@ public partial class GameplayScreen : Node
 		GameData.OnPlayerDeath();
 		DialogWindow2.ClearAllButtonEvents();
 		DialogWindow2.ShowDialog(GameData.Level.DeathMessage, DialogButtonType.OK);
-		DialogWindow2.OKButtonPressed += RestartLevel;
+		if(GameData.Level.DeathMessage == GGConstants.DeathMessages.ArchipelagoDisconnect)
+		{
+			DialogWindow2.OKButtonPressed += async () => await OnExitToTitleScreen();
+		}
+		else
+		{
+			DialogWindow2.OKButtonPressed += RestartLevel;
+		}
 		GameData.Archipelago.IsProcessingDeathLink = false;
 	}
 
@@ -282,7 +290,7 @@ public partial class GameplayScreen : Node
 		DialogWindow2.ClearAllButtonEvents();
 		DialogWindow2.ShowDialog("Complete!", DialogButtonType.OK);
 		SaveData.DeleteSaveSlot(GGConstants.SaveSlotNames.Autosave);
-		DialogWindow2.OKButtonPressed += OnExit;
+		DialogWindow2.OKButtonPressed += async () => await OnExit();
 	}
 
 
@@ -297,14 +305,13 @@ public partial class GameplayScreen : Node
 	}
 
 
-	private void OnExit()
+	private async Task OnExit()
 	{
 		DialogWindow2.HideDialog();
 		switch (GameData.GameMode)
 		{
 			case GameMode.Campaign:
-				GGLogger.LogToFile("Loading title menu screen.");
-				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
+				await OnExitToTitleScreen();
 				break;
 
 			case GameMode.QuickPlay:
@@ -314,6 +321,15 @@ public partial class GameplayScreen : Node
 				break;
 		}
 	}
+
+
+	private async Task OnExitToTitleScreen()
+	{
+		await GameData.Archipelago.DisconnectFromServer();
+		DialogWindow2.HideDialog();
+        GGLogger.LogToFile("Loading title menu screen.");
+        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
+    }
 
 
 	private static string GetLevelScoreMessage()

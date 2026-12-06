@@ -46,7 +46,7 @@ public partial class LevelSelect : Node2D
 			ReloadButton.Pressed += BuildButtonList;
 			
 			BackButton = (UIButton)GetNode(nameof(BackButton));
-			BackButton.Pressed += async () => await ToTitleScreen();
+			BackButton.Pressed += async () => await ConfirmToTitleScreen();
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 			DialogWindow2.Visible = false;
@@ -85,6 +85,21 @@ public partial class LevelSelect : Node2D
             GGLogger.LogException($"Error occurred while readying {nameof(LevelSelect)} scene", error);
         }
 	}
+
+
+    public override void _Process(double delta)
+    {
+		if (GameData.Level.DeathMessage == GGConstants.DeathMessages.ArchipelagoDisconnect)
+		{
+			GameData.Level.DeathMessage = string.Empty;
+			DialogWindow2.ClearAllButtonEvents();
+			DialogWindow2.ShowDialog(GGConstants.DeathMessages.ArchipelagoDisconnect, DialogButtonType.OK);
+			DialogWindow2.OKButtonPressed += async () => {
+                await GameData.Archipelago.DisconnectFromServer();
+                ToTitleScreen();
+			};
+        }
+    }
 
 	#endregion
 
@@ -243,12 +258,11 @@ public partial class LevelSelect : Node2D
 	}
 
 
-	private async Task ToTitleScreen()
+	private async Task ConfirmToTitleScreen()
 	{
 		if(GameData.GameMode == GameMode.QuickPlay)
         {
-            GGLogger.LogToFile("Loading title menu screen.");
-            GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
+			ToTitleScreen();
 			return;
 		}
 
@@ -258,9 +272,15 @@ public partial class LevelSelect : Node2D
 		DialogWindow2.YesButtonPressed += async () =>
 		{
 			await GameData.Archipelago.DisconnectFromServer();
-			GGLogger.LogToFile("Loading title menu screen.");
-			GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
+			ToTitleScreen();
 		};
 		DialogWindow2.NoButtonPressed += DialogWindow2.HideDialog;
 	}
+
+
+	private void ToTitleScreen()
+    {
+        GGLogger.LogToFile("Loading title menu screen.");
+        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
+    }
 }
