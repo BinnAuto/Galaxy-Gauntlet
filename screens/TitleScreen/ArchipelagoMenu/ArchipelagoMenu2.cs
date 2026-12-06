@@ -33,7 +33,7 @@ public partial class ArchipelagoMenu2 : Node2D
 	{
 		try
 		{
-			GGLogger.LogToFile($"Readying {nameof(ArchipelagoMenu2)} prefab...");
+			GGLogger.DebugLogToFile($"Readying {nameof(ArchipelagoMenu2)} prefab...");
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 

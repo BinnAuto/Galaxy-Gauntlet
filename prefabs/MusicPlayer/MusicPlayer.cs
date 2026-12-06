@@ -21,7 +21,7 @@ public partial class MusicPlayer : Node
 	{
 		try
 		{
-			GGLogger.LogToFile($"Readying {nameof(MusicPlayer)} prefab...");
+			GGLogger.DebugLogToFile($"Readying {nameof(MusicPlayer)} prefab...");
 			Music = (AudioStreamPlayer2D)GetNode(nameof(Music));
 			if(false == LoopMusic)
 			{

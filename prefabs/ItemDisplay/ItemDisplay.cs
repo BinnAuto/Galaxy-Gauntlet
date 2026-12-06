@@ -51,7 +51,7 @@ public partial class ItemDisplay : Node
 	{
         try
         {
-            GGLogger.LogToFile($"Readying {nameof(ItemDisplay)} prefab...");
+            GGLogger.DebugLogToFile($"Readying {nameof(ItemDisplay)} prefab...");
             RedKey = (AnimatedSprite2D)GetNode(nameof(RedKey));
             RedKey.SpriteFrames = GameData.CustomContent.SpriteFrames;
             RedKey.Animation = "default";

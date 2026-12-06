@@ -38,7 +38,7 @@ public partial class TitleMenu2 : Node2D
 	{
 		try
 		{
-			GGLogger.LogToFile($"Readying {nameof(TitleMenu2)} prefab...");
+			GGLogger.DebugLogToFile($"Readying {nameof(TitleMenu2)} prefab...");
 
 			Version = (Label)GetNode(nameof(Version));
 			Version.Text = $"v{GGConstants.GameVersion.ToRawString()}";

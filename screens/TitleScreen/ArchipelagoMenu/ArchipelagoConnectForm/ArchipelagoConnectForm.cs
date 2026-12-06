@@ -41,7 +41,7 @@ public partial class ArchipelagoConnectForm : Node2D
 	{
 		try
 		{
-			GGLogger.LogToFile($"Readying {nameof(ArchipelagoConnectForm)} prefab...");
+			GGLogger.DebugLogToFile($"Readying {nameof(ArchipelagoConnectForm)} prefab...");
 			GameName = (LineEdit)GetNode(nameof(GameName) + "/" + nameof(GameName));
 			Server = (LineEdit)GetNode(nameof(Server) + "/" + nameof(Server));
 			Port = (LineEdit)GetNode(nameof(Port) + "/" + nameof(Port));

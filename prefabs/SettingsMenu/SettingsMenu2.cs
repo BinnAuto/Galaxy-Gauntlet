@@ -53,7 +53,7 @@ public partial class SettingsMenu2 : Node2D
 	{
 		try
 		{
-			GGLogger.LogToFile($"Readying {nameof(SettingsMenu2)} prefab...");
+			GGLogger.DebugLogToFile($"Readying {nameof(SettingsMenu2)} prefab...");
 			GameData.LoadSettings();
 
 			CancelButton = (UIButton)GetNode(nameof(CancelButton));

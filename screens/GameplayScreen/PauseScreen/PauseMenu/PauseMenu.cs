@@ -41,7 +41,7 @@ public partial class PauseMenu : Node2D
 	{
 		try
 		{
-			GGLogger.LogToFile($"Readying {nameof(PauseMenu)} scene...");
+			GGLogger.DebugLogToFile($"Readying {nameof(PauseMenu)} prefab...");
 			ResumeButton = (UIButton)GetNode(nameof(ResumeButton));
 			ResumeButton.Pressed += OnResumeButton;
 			ResumeButton.Hovered += () => OnSetHelpText("Return to the game");
@@ -65,6 +65,7 @@ public partial class PauseMenu : Node2D
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
 			HelpText = (RichTextLabel)GetNode(nameof(HelpText));
+			GGLogger.DebugLogToFile($"Successfully readied {nameof(PauseMenu)} prefab.");
 		}
 		catch (Exception e)
 		{
