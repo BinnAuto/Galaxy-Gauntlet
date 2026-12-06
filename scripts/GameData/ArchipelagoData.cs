@@ -142,7 +142,7 @@ namespace GalaxyGauntlet.scripts
 			get
 			{
 				long result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.LevelCompletionGoal, 0);
-				if(result == 0)
+				if(result == 0 && ScoreGoal == 0)
 				{
 					result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.TotalLevelCount, 0);
 				}
@@ -442,13 +442,6 @@ namespace GalaxyGauntlet.scripts
 		{
 			if(IsReleased)
 			{
-				return;
-			}
-
-			if(ScoreGoal == 0 && LevelCompletionGoal == 0)
-			{
-				// No automatic goal.
-				// TODO: Implement "complete all levels" fallback goal
 				return;
 			}
 
