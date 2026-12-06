@@ -101,13 +101,6 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public int NumLevelsCompleted = 0;
 
-		/// <summary>
-		/// Stores the number of Archipelago traps and items the player has already received.
-		/// This is used to prevent the player from receiving the same item again when reconnecting.
-		/// </summary>
-		public int NumItemsReceived = 0;
-		private int _NumItemsReceived = 0;
-
 		public long PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 
 		/// <summary>
@@ -227,8 +220,6 @@ namespace GalaxyGauntlet.scripts
 			PlayerSpriteIndex = GGConstants.Archipelago.PlayerSpriteIndexes.Chip;
 
 			NumLevelsCompleted = 0;
-			NumItemsReceived = 0;
-			_NumItemsReceived = 0;
 			SlotId = null;
 			SlotData = [];
 			PendingItems = [];
@@ -377,14 +368,6 @@ namespace GalaxyGauntlet.scripts
 				apSaveSlot = JsonSerializer.Deserialize<SaveSlot>(saveDataJson);
 			}
 			SaveData.SaveData.WriteSaveSlot(apSaveSlot);
-
-			var numItemsReceivedData = Session.DataStorage[GGConstants.Archipelago.DataStorageKeys.NumItemsReceived];
-			string numItemsReceived = $"{await numItemsReceivedData.GetAsync()}";
-			if(string.IsNullOrEmpty(numItemsReceived) || false == int.TryParse(numItemsReceived, out NumItemsReceived)) {
-				NumItemsReceived = 0;
-				SetDataStorageKey(GGConstants.Archipelago.DataStorageKeys.NumItemsReceived, "0");
-			}
-			GGLogger.DebugLogToFile($"Number of items already received: {NumItemsReceived}");
 
 			GGLogger.LogToFile("Successfully loaded Archipelago save data.");
 		}
@@ -648,17 +631,9 @@ namespace GalaxyGauntlet.scripts
 		{
 			var itemInfo = helper.DequeueItem();
 			while(itemInfo is not null) {
-				_NumItemsReceived++;
-				GGLogger.DebugLogToFile($"Processing archipelago item #{_NumItemsReceived} ({itemInfo.ItemName})");
-				if(_NumItemsReceived > NumItemsReceived)
+				if(InitialProcessingComplete)
 				{
 					ProcessNewItem(itemInfo.ItemName);
-					NumItemsReceived = _NumItemsReceived;
-					SetDataStorageKey(GGConstants.Archipelago.DataStorageKeys.NumItemsReceived, _NumItemsReceived.ToString());
-				}
-				else
-				{
-					GGLogger.DebugLogToFile($"Player has already received the first {NumItemsReceived} items.");
 				}
 				itemInfo = helper.DequeueItem();
 			}

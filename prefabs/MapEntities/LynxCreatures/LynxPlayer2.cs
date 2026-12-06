@@ -26,14 +26,109 @@ public partial class LynxPlayer2(bool isRealPlayer, Vector2I coordinate) : MapLy
 
 	public override int EntityID => GGConstants.ByteCodes.Entities.Player;
 
-	public override int SpriteFrameIndex => Orientation switch
+	public override int SpriteFrameIndex
 	{
-		EntityOrientation.North => GGConstants.SpriteFrameIndexes.Player_N,
-		EntityOrientation.East => GGConstants.SpriteFrameIndexes.Player_E,
-		EntityOrientation.South => GGConstants.SpriteFrameIndexes.Player_S,
-		EntityOrientation.West => GGConstants.SpriteFrameIndexes.Player_W,
-		_ => GGConstants.SpriteFrameIndexes.DebugSprite
-	};
+		get
+		{
+			if(GameData.GameMode != GameMode.Archipelago)
+			{
+				return Orientation switch
+				{
+					EntityOrientation.North => GGConstants.SpriteFrameIndexes.Player_N,
+					EntityOrientation.East => GGConstants.SpriteFrameIndexes.Player_E,
+					EntityOrientation.South => GGConstants.SpriteFrameIndexes.Player_S,
+					EntityOrientation.West => GGConstants.SpriteFrameIndexes.Player_W,
+					_ => GGConstants.SpriteFrameIndexes.DebugSprite
+				};
+            }
+
+			switch(GameData.Archipelago.PlayerSpriteIndex)
+			{
+				case GGConstants.Archipelago.PlayerSpriteIndexes.Chip:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.Player_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.Player_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.Player_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.Player_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+
+				case GGConstants.Archipelago.PlayerSpriteIndexes.Teeth:
+					return Orientation switch
+					{
+						EntityOrientation.North => GGConstants.SpriteFrameIndexes.Teeth_N,
+						EntityOrientation.East => GGConstants.SpriteFrameIndexes.Teeth_E,
+						EntityOrientation.South => GGConstants.SpriteFrameIndexes.Teeth_N,
+						EntityOrientation.West => GGConstants.SpriteFrameIndexes.Teeth_W,
+						_ => GGConstants.SpriteFrameIndexes.DebugSprite
+					};
+
+                case GGConstants.Archipelago.PlayerSpriteIndexes.BlueTank:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.BlueTank_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.BlueTank_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.BlueTank_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.BlueTank_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+
+                case GGConstants.Archipelago.PlayerSpriteIndexes.Glider:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.Glider_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.Glider_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.Glider_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.Glider_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+
+                case GGConstants.Archipelago.PlayerSpriteIndexes.Bug:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.Bug_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.Bug_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.Bug_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.Bug_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+
+                case GGConstants.Archipelago.PlayerSpriteIndexes.Paramecium:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.Paramecium_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.Paramecium_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.Paramecium_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.Paramecium_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+
+                case GGConstants.Archipelago.PlayerSpriteIndexes.Fireball:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.Fireball_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.Fireball_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.Fireball_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.Fireball_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+
+                case GGConstants.Archipelago.PlayerSpriteIndexes.Walker:
+					return GGConstants.SpriteFrameIndexes.Walker;
+
+				default:
+                    return Orientation switch
+                    {
+                        EntityOrientation.North => GGConstants.SpriteFrameIndexes.Player_N,
+                        EntityOrientation.East => GGConstants.SpriteFrameIndexes.Player_E,
+                        EntityOrientation.South => GGConstants.SpriteFrameIndexes.Player_S,
+                        EntityOrientation.West => GGConstants.SpriteFrameIndexes.Player_W,
+                        _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                    };
+            }
+		}
+	}
 
 	public bool CouldntMove = false;
 

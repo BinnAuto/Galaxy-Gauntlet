@@ -359,7 +359,6 @@ namespace GalaxyGauntlet.Common
             public static class DataStorageKeys
             {
                 public const string SaveData = "save_data";
-                public const string NumItemsReceived = "num_items_received";
             }
 
 

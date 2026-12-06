@@ -30,11 +30,11 @@ ButtonText = "New Game"
 FontSize = 30
 
 [node name="ContinueButton" parent="." unique_id=1245090074 instance=ExtResource("2_d6b33")]
-offset_left = 470.0
+offset_left = 429.0
 offset_top = 259.0
-offset_right = 478.0
+offset_right = 437.0
 offset_bottom = 267.0
-ButtonText = "Continue"
+ButtonText = "Continue Game"
 FontSize = 30
 
 [node name="QuickPlayButton" parent="." unique_id=1746287230 instance=ExtResource("2_d6b33")]
