@@ -21,7 +21,7 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public virtual int EntityID => GGConstants.ByteCodes.Entities.None;
 
-	private AnimatedSprite2D Sprite;
+	protected AnimatedSprite2D Sprite;
 
 	private AudioStreamPlayer2D Audio;
 
