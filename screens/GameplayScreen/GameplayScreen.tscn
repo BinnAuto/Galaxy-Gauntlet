@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="5_gpxbn"]
 [ext_resource type="PackedScene" uid="uid://b6pydbmm1hn8c" path="res://prefabs/DigitDisplay/DigitDisplay.tscn" id="6_c82dq"]
 [ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="6_cms3p"]
+[ext_resource type="SpriteFrames" uid="uid://dj5tkm4mtwdun" path="res://sprite_frames/tile_sprites.tres" id="7_bhtuf"]
 [ext_resource type="PackedScene" uid="uid://mc18hxe01pq6" path="res://screens/GameplayScreen/PauseScreen/PauseScreen.tscn" id="9_c82dq"]
 
 [node name="GameplayScreen" type="Node2D" unique_id=43287349]
@@ -17,6 +18,24 @@ script = ExtResource("1_ed854")
 modulate = Color(0.65012825, 0.6501283, 0.65012825, 1)
 position = Vector2(570, 322)
 texture = ExtResource("2_c82dq")
+
+[node name="ChipIcon" type="AnimatedSprite2D" parent="." unique_id=1927475270]
+texture_filter = 1
+position = Vector2(64, 75)
+sprite_frames = ExtResource("7_bhtuf")
+frame = 59
+
+[node name="ChipCountDisplay" parent="." unique_id=2048376881 instance=ExtResource("6_c82dq")]
+position = Vector2(120, 75)
+
+[node name="TimerIcon" type="AnimatedSprite2D" parent="." unique_id=1395758012]
+texture_filter = 1
+position = Vector2(201, 75)
+sprite_frames = ExtResource("7_bhtuf")
+frame = 238
+
+[node name="TimerDisplay" parent="." unique_id=209148784 instance=ExtResource("6_c82dq")]
+position = Vector2(250, 75)
 
 [node name="MapDisplay2" parent="." unique_id=1864321287 instance=ExtResource("5_cms3p")]
 position = Vector2(192, 192)
@@ -29,26 +48,6 @@ offset_top = 61.0
 offset_right = 891.0
 offset_bottom = 84.0
 text = "Level"
-
-[node name="ChipCount" type="Label" parent="." unique_id=6881082]
-offset_left = 850.0
-offset_top = 109.0
-offset_right = 979.0
-offset_bottom = 132.0
-text = "Chips Remaining"
-
-[node name="ChipCountDisplay" parent="." unique_id=1030589051 instance=ExtResource("6_c82dq")]
-position = Vector2(884, 155)
-
-[node name="Timer" type="Label" parent="." unique_id=1650194281]
-offset_left = 850.0
-offset_top = 200.0
-offset_right = 895.0
-offset_bottom = 223.0
-text = "Timer"
-
-[node name="TimerDisplay" parent="." unique_id=1494717662 instance=ExtResource("6_c82dq")]
-position = Vector2(884, 243.425)
 
 [node name="StepOffset" type="Label" parent="." unique_id=1781871773]
 offset_left = 854.0
