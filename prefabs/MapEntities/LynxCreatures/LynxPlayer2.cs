@@ -165,6 +165,17 @@ public partial class LynxPlayer2(bool isRealPlayer, Vector2I coordinate) : MapLy
 			GameData.Archipelago.PendingItems.Clear();
 			GameData.Level.UpdatePlayerItems(Inventory);
 		}
+		if(GameData.Archipelago.PlayerSpriteIndex == GGConstants.Archipelago.PlayerSpriteIndexes.Walker)
+        {
+            Sprite.RotationDegrees = Orientation switch
+            {
+                EntityOrientation.East => 0,
+                EntityOrientation.South => 90,
+                EntityOrientation.West => 180,
+                EntityOrientation.North => 270,
+                _ => 0
+            };
+        }
 	}
 
 	#endregion
