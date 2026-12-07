@@ -150,6 +150,7 @@ public partial class SettingsMenu2 : Node2D
 
 			GameData.MasterVolume = MasterVolume.Value;
 			GameData.MusicVolume = MusicVolume.Value;
+			GameData.SFXVolume = SoundEffectsVolume.Value;
 			GameData.WindowMagnifier = WindowSize.Value;
 			if (DebugLogging.ButtonPressed)
 			{

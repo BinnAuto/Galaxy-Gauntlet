@@ -85,6 +85,7 @@ namespace GalaxyGauntlet.scripts
 				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.ArchipelagoPassword, Archipelago.Password);
 				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.MasterVolume, MasterVolume);
 				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.MusicVolume, MusicVolume);
+				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.SoundEffectsVolume, SFXVolume);
 				ConfigFile.SetValue(GameDataConfigSection, GGConstants.Settings.WindowMagnifier, WindowMagnifier);
 				ConfigFile.Save(GameConfigFilePath);
 
