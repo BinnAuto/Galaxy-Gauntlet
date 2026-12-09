@@ -15,9 +15,9 @@ offset_right = 1159.0
 offset_bottom = 655.0
 
 [node name="Overlay" type="Sprite2D" parent="." unique_id=960180554]
-self_modulate = Color(0, 0, 0, 0.7058824)
-position = Vector2(577.99994, 326.75003)
-scale = Vector2(1168, 654.50006)
+self_modulate = Color(0, 0, 0, 0.8627451)
+position = Vector2(454, 306.25)
+scale = Vector2(920.0001, 613.5)
 texture = ExtResource("2_rkl2w")
 
 [node name="PauseMenu" parent="." unique_id=1036248012 instance=ExtResource("3_aqd2m")]

@@ -16,10 +16,10 @@ border_color = Color(0, 0, 0, 0.8627451)
 script = ExtResource("1_g5tsh")
 
 [node name="Label" type="Label" parent="." unique_id=1983746921]
-offset_left = 400.0
-offset_top = 87.0
-offset_right = 728.0
-offset_bottom = 203.0
+offset_left = 289.0
+offset_top = 53.0
+offset_right = 617.0
+offset_bottom = 169.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 20
@@ -27,42 +27,42 @@ theme_override_font_sizes/font_size = 85
 text = "PAUSED"
 
 [node name="HelpText" type="RichTextLabel" parent="." unique_id=1402716118]
-offset_left = 420.0
-offset_top = 216.0
-offset_right = 715.0
-offset_bottom = 589.0
+offset_left = 309.0
+offset_top = 182.0
+offset_right = 604.0
+offset_bottom = 555.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_majmi")
 horizontal_alignment = 1
 
 [node name="ResumeButton" parent="." unique_id=534641775 instance=ExtResource("2_4w6it")]
-offset_left = 495.0
-offset_top = 266.0
-offset_right = 503.0
-offset_bottom = 274.0
+offset_left = 384.0
+offset_top = 232.0
+offset_right = 392.0
+offset_bottom = 240.0
 ButtonText = "Resume"
 FontSize = 30
 
 [node name="RestartButton" parent="." unique_id=1721704438 instance=ExtResource("2_4w6it")]
-offset_left = 500.0
-offset_top = 344.0
-offset_right = 508.0
-offset_bottom = 352.0
+offset_left = 389.0
+offset_top = 310.0
+offset_right = 397.0
+offset_bottom = 318.0
 ButtonText = "Restart"
 FontSize = 30
 
 [node name="SettingsButton" parent="." unique_id=400509627 instance=ExtResource("2_4w6it")]
-offset_left = 495.0
-offset_top = 422.0
-offset_right = 503.0
-offset_bottom = 430.0
+offset_left = 384.0
+offset_top = 388.0
+offset_right = 392.0
+offset_bottom = 396.0
 ButtonText = "Settings"
 FontSize = 30
 
 [node name="ExitButton" parent="." unique_id=2109754207 instance=ExtResource("2_4w6it")]
-offset_left = 525.0
-offset_top = 500.0
-offset_right = 533.0
-offset_bottom = 508.0
+offset_left = 414.0
+offset_top = 466.0
+offset_right = 422.0
+offset_bottom = 474.0
 ButtonText = "Exit"
 FontSize = 30
 

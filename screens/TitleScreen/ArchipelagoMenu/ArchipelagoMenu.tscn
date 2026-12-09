@@ -14,18 +14,18 @@ script = ExtResource("1_saha0")
 
 [node name="ArchipelagoIcon" type="Sprite2D" parent="." unique_id=390054133]
 self_modulate = Color(1, 1, 1, 0.23529412)
-position = Vector2(329.99994, 507)
+position = Vector2(268, 348)
 scale = Vector2(0.72147655, 0.7214765)
 texture = ExtResource("2_8tm66")
 
-[node name="Logo" type="Sprite2D" parent="." unique_id=2042796530]
+[node name="Logo" type="Sprite2D" parent="." unique_id=1181812245]
 texture_filter = 2
-position = Vector2(579, 122)
-scale = Vector2(0.63870966, 0.63870966)
+position = Vector2(451, 114.00001)
+scale = Vector2(0.6253038, 0.6253038)
 texture = ExtResource("2_e5mlh")
 
 [node name="ArchipelagoText" type="Sprite2D" parent="." unique_id=625440801]
-position = Vector2(777.547, 262.25)
+position = Vector2(635.99994, 245)
 scale = Vector2(0.72147655, 0.7214765)
 texture = ExtResource("6_w6eih")
 
