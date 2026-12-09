@@ -18,7 +18,7 @@ public partial class MapDisplay2 : Node2D
 		// Set position in world
 		int viewportSize = GameData.Level.MapViewportSize;
 		int deltaFromRegular = viewportSize - GameData.Level.StandardMapViewportSize;
-		Position = new Vector2I(192, 192) - (16 * deltaFromRegular * Vector2I.One);
+		Position = new Vector2I(256, 230) - (16 * deltaFromRegular * Vector2I.One);
 	}
 
 

@@ -11,18 +11,18 @@ script = ExtResource("1_wlkdg")
 
 [node name="CancelButton" parent="." unique_id=1721704438 instance=ExtResource("2_xuvnv")]
 offset_left = 17.0
-offset_top = 571.0
+offset_top = 519.0
 offset_right = 25.0
-offset_bottom = 579.0
+offset_bottom = 527.0
 ButtonText = "Back"
 FontSize = 30
 
 [node name="SaveButton" parent="." unique_id=1160826997 instance=ExtResource("2_xuvnv")]
 modulate = Color(0.15294118, 1, 0.10980392, 1)
-offset_left = 1040.0
-offset_top = 570.0
-offset_right = 1048.0
-offset_bottom = 578.0
+offset_left = 797.0
+offset_top = 519.0
+offset_right = 805.0
+offset_bottom = 527.0
 ButtonText = "Save"
 FontSize = 30
 
@@ -44,7 +44,7 @@ Maximum = 150.0
 ValueLabelSuffix = "%"
 
 [node name="WindowSize" parent="." unique_id=1038368583 instance=ExtResource("3_pkwe3")]
-position = Vector2(400, 0)
+position = Vector2(544, 0)
 LabelText = "Window Size"
 InitialValue = 1.0
 Minimum = 1.0
@@ -58,10 +58,10 @@ IncludeSharedFiles = false
 [node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("5_n01ia")]
 
 [node name="DebugLogging" type="CheckButton" parent="." unique_id=1846756783]
-offset_left = 400.0
-offset_top = 160.0
-offset_right = 633.0
-offset_bottom = 203.0
+offset_left = 580.0
+offset_top = 167.0
+offset_right = 813.0
+offset_bottom = 210.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "Debug Logging"

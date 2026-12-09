@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c0ysufq3x7h06"]
+
+[ext_resource type="Script" uid="uid://dd3w2xk8oo7wk" path="res://prefabs/Background/Background.cs" id="1_dtjxq"]
+[ext_resource type="Texture2D" uid="uid://wdwnt3ql8cu8" path="res://images/background.png" id="2_c3fd5"]
+
+[node name="Background" type="Node2D" unique_id=2060105820]
+script = ExtResource("1_dtjxq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1881359236]
+modulate = Color(0.50928617, 0.50928617, 0.50928617, 1)
+scale = Vector2(0.76125, 0.76125)
+texture = ExtResource("2_c3fd5")
+centered = false

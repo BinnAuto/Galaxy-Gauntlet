@@ -14,13 +14,9 @@ public partial class GameplayScreen : Node
 
 	private Label LevelName;
 
-	private Label ChipCount;
-
-	private Label Timer;
-
 	private Label StepOffset;
 
-	private Label HintLabel;
+	private RichTextLabel HintLabel;
 
 	private Node2D DebugDisplay;
 
@@ -50,24 +46,22 @@ public partial class GameplayScreen : Node
 
 			LevelName = (Label)GetNode(nameof(LevelName));
 
-			ChipCount = (Label)GetNode(nameof(ChipCount));
+			var hud = GetNode("HUD");
 
-			Timer = (Label)GetNode(nameof(Timer));
+			StepOffset = (Label)hud.GetNode(nameof(StepOffset));
 
-			StepOffset = (Label)GetNode(nameof(StepOffset));
-
-			HintLabel = (Label)GetNode(nameof(HintLabel));
+			HintLabel = (RichTextLabel)hud.GetNode(nameof(HintLabel));
 			HintLabel.Visible = false;
 
-			ChipCountDisplay = (DigitDisplay)GetNode(nameof(ChipCountDisplay));
+			ChipCountDisplay = (DigitDisplay)hud.GetNode(nameof(ChipCountDisplay));
 
-			TimerDisplay = (DigitDisplay)GetNode(nameof(TimerDisplay));
+			TimerDisplay = (DigitDisplay)hud.GetNode(nameof(TimerDisplay));
 
-            PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
+			PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
 			PauseScreen.OnExit += async () => await OnExit();
 			PauseScreen.OnRestart += RestartLevel;
 
-            GameData.LoadCurrentLevel();
+			GameData.LoadCurrentLevel();
 			HintLabel.Text = GameData.Level.Hint;
 			GameData.Level.Timer = GameData.Map.TimeLimit + 0.99999;
 			UpdateLabels();
@@ -98,13 +92,13 @@ public partial class GameplayScreen : Node
 			{
 				GameData.Level.TogglePause();
 			}
-        }
+		}
 		if(Input.IsActionJustPressed("debug_logging"))
 		{
 			GGLogger.ToggleDebugLogging();
 		}
 
-        PauseScreen.Visible = GameData.Level.IsPaused;
+		PauseScreen.Visible = GameData.Level.IsPaused;
 		GameData.Level.ConfusionTimer = Mathf.Max(GameData.Level.ConfusionTimer - delta, 0);
 		CheckForInitialPlayerInput();
 		if(GameData.Level.ProcessMobs)
@@ -327,9 +321,9 @@ public partial class GameplayScreen : Node
 	{
 		await GameData.Archipelago.DisconnectFromServer();
 		DialogWindow2.HideDialog();
-        GGLogger.LogToFile("Loading title menu screen.");
-        GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
-    }
+		GGLogger.LogToFile("Loading title menu screen.");
+		GetTree().ChangeSceneToFile(GGConstants.ScenePaths.TitleScreen);
+	}
 
 
 	private static string GetLevelScoreMessage()
