@@ -127,7 +127,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
         public static void ClearOutputDirectory()
         {
             Directory.CreateDirectory(OutputPath);
-            var existingFiles = Directory.GetFiles(OutputPath, "*.py");
+            var existingFiles = Directory.GetFiles(OutputPath);
             foreach(var file in existingFiles)
             {
                 File.Delete(file);
