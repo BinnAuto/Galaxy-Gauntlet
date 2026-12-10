@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dbgvv6hq3x4ar"]
+
+[ext_resource type="Script" uid="uid://mvgrd1p7ax34" path="res://prefabs/TitleDisplay/TitleDisplay.cs" id="1_lnbor"]
+[ext_resource type="Texture2D" uid="uid://fmhgcth1jcu2" path="res://images/ui/title.png" id="2_auiby"]
+
+[node name="TitleDisplay" type="Node2D" unique_id=1036878921]
+script = ExtResource("1_lnbor")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=783398786]
+texture = ExtResource("2_auiby")
+centered = false

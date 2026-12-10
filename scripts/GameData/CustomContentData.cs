@@ -14,6 +14,12 @@ namespace GalaxyGauntlet.scripts
 
         public SpriteFrames ArchipelagoSpriteFrames;
 
+        public Texture2D BackgroundTexture;
+
+        public Texture2D TitleTexture;
+
+        public Texture2D HudTexture;
+
         public Godot.Color? TileTransparentColor;
 
         public Dictionary<string, List<AudioStream>> MusicStreams = [];
@@ -24,7 +30,7 @@ namespace GalaxyGauntlet.scripts
 
         private const string AudioFolder = $"{CustomRootFolder}/audio";
 
-        private const string ImagesFolder = $"{CustomRootFolder}/images";
+        private const string CustomImagesFolder = $"{CustomRootFolder}/images";
 
         private const string MusicRootFolder = $"{CustomRootFolder}/music";
 
@@ -48,6 +54,7 @@ namespace GalaxyGauntlet.scripts
             MusicStreams.Clear();
             SoundEffects.Clear();
             LoadSpriteFrames();
+            LoadImages();
             LoadMusicFiles();
             LoadSoundEffects();
         }
@@ -120,7 +127,7 @@ namespace GalaxyGauntlet.scripts
             Directory.CreateDirectory($"{MusicRootFolder}/{LevelSelectMusicFolder}");
             Directory.CreateDirectory($"{MusicRootFolder}/{GameMusicFolder}");
             Directory.CreateDirectory(AudioFolder);
-            Directory.CreateDirectory(ImagesFolder);
+            Directory.CreateDirectory(CustomImagesFolder);
             GGLogger.DebugLogToFile("Successfully created custon content directories.");
         }
 
@@ -135,7 +142,7 @@ namespace GalaxyGauntlet.scripts
                 #region Loading Tile Sprites
 
                 SpriteFrames spriteFrames = (SpriteFrames)GD.Load("res://sprite_frames/tile_sprites.tres");
-                string customSpritePath = $"{ImagesFolder}/sprites.png";
+                string customSpritePath = $"{CustomImagesFolder}/sprites.png";
                 if (File.Exists(customSpritePath))
                 {
                     try
@@ -270,7 +277,7 @@ namespace GalaxyGauntlet.scripts
                 #region Loading Archipelago Sprites
 
                 SpriteFrames archipelagoFrames = (SpriteFrames)GD.Load("res://sprite_frames/archipelago_tile_sprites.tres");
-                string archipelagoSpritePath = $"{ImagesFolder}/archipelago.png";
+                string archipelagoSpritePath = $"{CustomImagesFolder}/archipelago.png";
                 if (File.Exists(archipelagoSpritePath))
                 {
                     try
@@ -326,6 +333,34 @@ namespace GalaxyGauntlet.scripts
             catch (Exception error)
             {
                 GGLogger.LogException("Error occurred while loading sprite frames", error);
+            }
+        }
+
+
+        public void LoadImages()
+        {
+            BackgroundTexture = (Texture2D)GD.Load("res://images/background.png");
+            string customBackgroundPath = $"{CustomImagesFolder}/background.png";
+            if (File.Exists(customBackgroundPath))
+            {
+                var backgroundImage = Image.LoadFromFile(customBackgroundPath);
+                BackgroundTexture = ImageTexture.CreateFromImage(backgroundImage);
+            }
+
+            TitleTexture = (Texture2D)GD.Load("res://images/ui/title.png");
+            string customTitlePath = $"{CustomImagesFolder}/title.png";
+            if (File.Exists(customTitlePath))
+            {
+                var titleImage = Image.LoadFromFile(customTitlePath);
+                TitleTexture = ImageTexture.CreateFromImage(titleImage);
+            }
+
+            HudTexture = (Texture2D)GD.Load("res://images/ui/HUD.png");
+            string customHudPath = $"{CustomImagesFolder}/hud.png";
+            if(File.Exists(customHudPath))
+            {
+                var hudImage = Image.LoadFromFile(customHudPath);
+                HudTexture = ImageTexture.CreateFromImage(hudImage);
             }
         }
 

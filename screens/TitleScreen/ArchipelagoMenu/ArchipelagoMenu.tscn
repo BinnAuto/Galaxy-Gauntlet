@@ -2,63 +2,52 @@
 
 [ext_resource type="Script" uid="uid://khk8hovxx6tv" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoMenu2.cs" id="1_saha0"]
 [ext_resource type="Texture2D" uid="uid://cpbpulwohmqns" path="res://images/archipelago.png" id="2_8tm66"]
-[ext_resource type="Texture2D" uid="uid://i4kd8yus7bt0" path="res://images/ui/logo.png" id="2_e5mlh"]
 [ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="2_yfos7"]
+[ext_resource type="PackedScene" uid="uid://dbgvv6hq3x4ar" path="res://prefabs/TitleDisplay/TitleDisplay.tscn" id="3_e5mlh"]
 [ext_resource type="PackedScene" uid="uid://dfbrdwt6fdgtn" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoConnectForm/ArchipelagoConnectForm.tscn" id="3_yuyhj"]
 [ext_resource type="PackedScene" uid="uid://dc14hl73qasbl" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoSettingsForm/ArchipelagoSettingsForm.tscn" id="4_fhd0x"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="4_ue2up"]
-[ext_resource type="Texture2D" uid="uid://cithtsi26u7pb" path="res://images/archipelago_text.png" id="6_w6eih"]
 
 [node name="ArchipelagoMenu" type="Node2D" unique_id=1982779258]
 script = ExtResource("1_saha0")
 
 [node name="ArchipelagoIcon" type="Sprite2D" parent="." unique_id=390054133]
-self_modulate = Color(1, 1, 1, 0.23529412)
+self_modulate = Color(1, 1, 1, 0.3137255)
 position = Vector2(268, 348)
 scale = Vector2(0.72147655, 0.7214765)
 texture = ExtResource("2_8tm66")
 
-[node name="Logo" type="Sprite2D" parent="." unique_id=1181812245]
-texture_filter = 2
-position = Vector2(451, 114.00001)
-scale = Vector2(0.6253038, 0.6253038)
-texture = ExtResource("2_e5mlh")
-
-[node name="ArchipelagoText" type="Sprite2D" parent="." unique_id=625440801]
-position = Vector2(635.99994, 245)
-scale = Vector2(0.72147655, 0.7214765)
-texture = ExtResource("6_w6eih")
+[node name="TitleDisplay" parent="." unique_id=1036878921 instance=ExtResource("3_e5mlh")]
 
 [node name="DialogWindow2" parent="." unique_id=1309426340 instance=ExtResource("2_yfos7")]
 
 [node name="BuildSettingsButton" parent="." unique_id=1721704438 instance=ExtResource("4_ue2up")]
-offset_left = 432.0
-offset_top = 379.0
-offset_right = 440.0
-offset_bottom = 387.0
+offset_left = 346.0
+offset_top = 360.0
+offset_right = 354.0
+offset_bottom = 368.0
 ButtonText = "Build Settings"
 FontSize = 30
 
 [node name="ConnectButton" parent="." unique_id=1216235183 instance=ExtResource("4_ue2up")]
-offset_left = 472.0
-offset_top = 481.0
-offset_right = 480.0
-offset_bottom = 489.0
+offset_left = 386.0
+offset_top = 462.0
+offset_right = 394.0
+offset_bottom = 470.0
 ButtonText = "Connect"
 FontSize = 30
 
 [node name="BackButton" parent="." unique_id=1404321176 instance=ExtResource("4_ue2up")]
 offset_left = 13.0
-offset_top = 580.0
+offset_top = 519.0
 offset_right = 21.00003
-offset_bottom = 588.0
+offset_bottom = 527.0
 ButtonText = "Back"
 FontSize = 30
 
 [node name="ArchipelagoSettingsForm" parent="." unique_id=1241673755 instance=ExtResource("4_fhd0x")]
 visible = false
-position = Vector2(122.545, 46)
+position = Vector2(11, 28)
 
 [node name="ArchipelagoConnectForm" parent="." unique_id=210946263 instance=ExtResource("3_yuyhj")]
-visible = false
-position = Vector2(280, 39)
+position = Vector2(147, 14)

@@ -45,6 +45,7 @@ public partial class DialogWindow2 : Node2D
 			var pressedButtonStyle = (StyleBox)GD.Load("res://styles/button_pressed_style.tres");
 			var windowStyle = (StyleBox)GD.Load("res://styles/dialog_window_content_style.tres");
 
+			OKDialog.DialogCloseOnEscape = false;
 			OKDialog.Confirmed += OnOKButtonPressed;
 			OKDialog.CloseRequested += OnOKButtonPressed;
 			OKDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
@@ -58,13 +59,14 @@ public partial class DialogWindow2 : Node2D
 			okButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
 			okButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
 
+            YesNoDialog.DialogCloseOnEscape = false;
 			YesNoDialog.Confirmed += OnYesButtonPressed;
 			YesNoDialog.Canceled += OnNoButtonPressed;
 			YesNoDialog.CloseRequested += OnNoButtonPressed;
 			YesNoDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
 			YesNoDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
 			YesNoDialog.AddThemeStyleboxOverride("panel", windowStyle);
-			var yesNoText = YesNoDialog.GetLabel();
+            var yesNoText = YesNoDialog.GetLabel();
 			yesNoText.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
 			yesNoText.HorizontalAlignment = HorizontalAlignment.Center;
 			var yesButton = YesNoDialog.GetOkButton();

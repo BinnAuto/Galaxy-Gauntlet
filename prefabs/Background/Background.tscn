@@ -6,8 +6,6 @@
 [node name="Background" type="Node2D" unique_id=2060105820]
 script = ExtResource("1_dtjxq")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1881359236]
-modulate = Color(0.50928617, 0.50928617, 0.50928617, 1)
-scale = Vector2(0.76125, 0.76125)
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1881359236]
 texture = ExtResource("2_c3fd5")
 centered = false

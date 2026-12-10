@@ -140,7 +140,7 @@ offset_right = 574.0
 offset_bottom = 52.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
-text = "Build Archipelago Settings"
+text = "Build Archipelago Player Settings"
 metadata/_edit_use_anchors_ = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Form" unique_id=786558835]
@@ -495,9 +495,9 @@ theme_override_font_sizes/font_size = 10
 metadata/_edit_use_anchors_ = true
 
 [node name="HelpText" type="RichTextLabel" parent="." unique_id=1535201420]
-offset_left = 637.0
+offset_left = 631.0
 offset_top = 35.0
-offset_right = 932.0
+offset_right = 878.0
 offset_bottom = 513.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_5gwsq")
 

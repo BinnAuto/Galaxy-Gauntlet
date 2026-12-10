@@ -90,7 +90,7 @@ position = Vector2(7, 47)
 DisplayMode = 1
 
 [node name="ArchipelagoIcon" type="Sprite2D" parent="ArchipelagoDisplay" unique_id=625308635]
-self_modulate = Color(1, 1, 1, 0.23529412)
+self_modulate = Color(1, 1, 1, 0.3137255)
 position = Vector2(268, 348)
 scale = Vector2(0.72147655, 0.7214765)
 texture = ExtResource("4_7mtpx")

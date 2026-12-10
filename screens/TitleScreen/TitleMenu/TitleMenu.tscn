@@ -1,25 +1,25 @@
 [gd_scene format=3 uid="uid://bry1dtc33llfs"]
 
-[ext_resource type="Texture2D" uid="uid://i4kd8yus7bt0" path="res://images/ui/logo.png" id="1_1tykr"]
 [ext_resource type="Script" uid="uid://bf8k1g1bft5qu" path="res://screens/TitleScreen/TitleMenu/TitleMenu2.cs" id="1_d6b33"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="2_d6b33"]
+[ext_resource type="PackedScene" uid="uid://dbgvv6hq3x4ar" path="res://prefabs/TitleDisplay/TitleDisplay.tscn" id="2_rfqyp"]
 [ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="4_rfqyp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rfqyp"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
 
 [node name="TitleMenu" type="Node2D" unique_id=1382365126]
 script = ExtResource("1_d6b33")
 
-[node name="Logo" type="Sprite2D" parent="." unique_id=1448717811]
-texture_filter = 2
-position = Vector2(451, 114.00001)
-scale = Vector2(0.6253038, 0.6253038)
-texture = ExtResource("1_1tykr")
+[node name="TitleDisplay" parent="." unique_id=1036878921 instance=ExtResource("2_rfqyp")]
 
 [node name="Version" type="Label" parent="." unique_id=568077525]
-offset_left = 989.0
-offset_top = 203.0
-offset_right = 1029.0
-offset_bottom = 226.0
-horizontal_alignment = 2
+offset_left = 6.0
+offset_top = 575.0
+offset_right = 97.0
+offset_bottom = 598.0
+label_settings = SubResource("LabelSettings_rfqyp")
 
 [node name="NewGameButton" parent="." unique_id=1721704438 instance=ExtResource("2_d6b33")]
 offset_left = 356.0

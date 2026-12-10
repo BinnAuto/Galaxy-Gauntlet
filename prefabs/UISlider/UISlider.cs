@@ -97,12 +97,12 @@ public partial class UISlider : Node2D
 			ValueLabel = (Label)GetNode(nameof(ValueLabel));
 			ValueLabel.Text = $"{Slider.Value}";
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(UISlider)} prefab.");
-        }
-        catch (Exception error)
-        {
-            GGLogger.LogException($"Error occurred while readying {nameof(UISlider)} prefab", error);
-        }
-    }
+		}
+		catch (Exception error)
+		{
+			GGLogger.LogException($"Error occurred while readying {nameof(UISlider)} prefab", error);
+		}
+	}
 
 	
 	public override void _Process(double delta)

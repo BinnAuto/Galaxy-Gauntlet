@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bmuj7viueb6xu" path="res://prefabs/UISlider/UISlider.cs" id="1_e8fp1"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_e8fp1"]
+font_size = 30
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0fxq7"]
+font_size = 20
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [node name="UiSlider" type="Node2D" unique_id=1952294329]
 script = ExtResource("1_e8fp1")
 
@@ -12,6 +22,7 @@ offset_right = 57.0
 offset_bottom = 42.0
 theme_override_font_sizes/font_size = 30
 text = "_slider_"
+label_settings = SubResource("LabelSettings_e8fp1")
 
 [node name="Slider" type="HSlider" parent="." unique_id=874144024]
 offset_left = 15.0
@@ -27,4 +38,5 @@ offset_right = 292.0
 offset_bottom = 120.0
 theme_override_font_sizes/font_size = 20
 text = "50"
+label_settings = SubResource("LabelSettings_0fxq7")
 horizontal_alignment = 1

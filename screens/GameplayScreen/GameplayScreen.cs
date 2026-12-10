@@ -47,14 +47,24 @@ public partial class GameplayScreen : Node
 			LevelName = (Label)GetNode(nameof(LevelName));
 
 			var hud = GetNode("HUD");
+			Sprite2D HudSprite = (Sprite2D)GetNode(nameof(HudSprite));
+			HudSprite.Texture = GameData.CustomContent.HudTexture;
 
 			StepOffset = (Label)hud.GetNode(nameof(StepOffset));
 
 			HintLabel = (RichTextLabel)hud.GetNode(nameof(HintLabel));
 			HintLabel.Visible = false;
 
+			AnimatedSprite2D ChipIcon = (AnimatedSprite2D)hud.GetNode(nameof(ChipIcon));
+			ChipIcon.SpriteFrames = GameData.CustomContent.SpriteFrames;
+			ChipIcon.Frame = GGConstants.SpriteFrameIndexes.Chip;
+
 			ChipCountDisplay = (DigitDisplay)hud.GetNode(nameof(ChipCountDisplay));
 
+			AnimatedSprite2D TimerIcon = (AnimatedSprite2D)hud.GetNode(nameof(TimerIcon));
+			TimerIcon.SpriteFrames = GameData.CustomContent.SpriteFrames;
+			TimerIcon.Frame = GGConstants.SpriteFrameIndexes.TimeToggle;
+			
 			TimerDisplay = (DigitDisplay)hud.GetNode(nameof(TimerDisplay));
 
 			PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
