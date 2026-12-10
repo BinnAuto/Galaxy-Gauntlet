@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cm82lxay2o711" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoSettingsForm/ArchipelagoSettingsForm.cs" id="1_jre0s"]
 [ext_resource type="StyleBox" uid="uid://c2aqfpbc0gmio" path="res://styles/dialog_window_content_style.tres" id="2_ptym0"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="3_ngt3v"]
-[ext_resource type="Texture2D" uid="uid://bbupeicd15pf0" path="res://images/map_tiles/archipelago.png" id="4_5gwsq"]
 [ext_resource type="Texture2D" uid="uid://cp3h1r0d0anvy" path="res://images/map_tiles/main_master.png" id="5_4aab2"]
 [ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="6_4aab2"]
 
@@ -11,58 +10,6 @@
 bg_color = Color(0, 0, 0, 0.09803922)
 corner_radius_top_left = 15
 corner_radius_bottom_left = 5
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8fp2m"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(0, 512, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_07bw8"]
-atlas = ExtResource("4_5gwsq")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ej0pp"]
-atlas = ExtResource("4_5gwsq")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xcp5l"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(352, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_17u8b"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(0, 512, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5gwsq"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(288, 768, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4aab2"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(0, 352, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_27pf2"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(64, 256, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_47lgs"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(320, 256, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qbvk1"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(128, 224, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3rr3i"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(96, 384, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hrj7n"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(416, 288, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s6gyk"]
-atlas = ExtResource("5_4aab2")
-region = Rect2(0, 416, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gfmu0"]
 atlas = ExtResource("5_4aab2")
@@ -298,20 +245,6 @@ focus_neighbor_right = NodePath("../../PlayerSprite/Input")
 focus_neighbor_bottom = NodePath("../../../FillerModifiers/AsItems/Input")
 focus_next = NodePath("../../PlayerSprite/Input")
 focus_previous = NodePath("../../../ChipLocationsPerLevelInput")
-selected = 0
-item_count = 4
-popup/item_0/text = "Random"
-popup/item_0/icon = SubResource("AtlasTexture_8fp2m")
-popup/item_0/id = 3
-popup/item_1/text = "True"
-popup/item_1/icon = SubResource("AtlasTexture_07bw8")
-popup/item_1/id = 0
-popup/item_2/text = "Vague"
-popup/item_2/icon = SubResource("AtlasTexture_ej0pp")
-popup/item_2/id = 1
-popup/item_3/text = "Hidden"
-popup/item_3/icon = SubResource("AtlasTexture_xcp5l")
-popup/item_3/id = 2
 
 [node name="PlayerSprite" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/DisplaySettings" unique_id=206782523]
 layout_mode = 2
@@ -331,35 +264,6 @@ focus_neighbor_top = NodePath("../../../ChipLocationsPerLevelInput")
 focus_neighbor_bottom = NodePath("../../../FillerModifiers/AsTraps/Input")
 focus_next = NodePath("../../../FillerModifiers/AsItems/Input")
 focus_previous = NodePath("../../ChipLocationDisplay/Input")
-selected = 0
-item_count = 9
-popup/item_0/text = "Random"
-popup/item_0/icon = SubResource("AtlasTexture_17u8b")
-popup/item_0/id = 8
-popup/item_1/text = "Chip"
-popup/item_1/icon = SubResource("AtlasTexture_5gwsq")
-popup/item_1/id = 0
-popup/item_2/text = "Teeth"
-popup/item_2/icon = SubResource("AtlasTexture_4aab2")
-popup/item_2/id = 1
-popup/item_3/text = "Tank"
-popup/item_3/icon = SubResource("AtlasTexture_27pf2")
-popup/item_3/id = 2
-popup/item_4/text = "Glider"
-popup/item_4/icon = SubResource("AtlasTexture_47lgs")
-popup/item_4/id = 3
-popup/item_5/text = "Bug"
-popup/item_5/icon = SubResource("AtlasTexture_qbvk1")
-popup/item_5/id = 4
-popup/item_6/text = "Paramecium"
-popup/item_6/icon = SubResource("AtlasTexture_3rr3i")
-popup/item_6/id = 5
-popup/item_7/text = "Fireball"
-popup/item_7/icon = SubResource("AtlasTexture_hrj7n")
-popup/item_7/id = 6
-popup/item_8/text = "Walker"
-popup/item_8/icon = SubResource("AtlasTexture_s6gyk")
-popup/item_8/id = 7
 
 [node name="_blank03" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=244261446]
 layout_mode = 2

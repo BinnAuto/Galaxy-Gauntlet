@@ -36,7 +36,7 @@ public partial class LevelSelect : Node2D
 			ScrollContainer ScrollContainer = (ScrollContainer)Control.GetNode(nameof(ScrollContainer));
 			GridContainer = (GridContainer)ScrollContainer.GetNode(nameof(GridContainer));
 			GridContainer.Columns = (GameData.GameMode == GameMode.QuickPlay)
-				? 1 : 3;
+				? 1 : 2;
 			LevelSearch = (LineEdit)Control.GetNode(nameof(LevelSearch));
 			LevelSearch.TextChanged += OnSearchLevels;
 
@@ -148,8 +148,6 @@ public partial class LevelSelect : Node2D
 				if (GameData.GameMode == GameMode.Archipelago)
 				{
 					string mapName = $"Map {levelIndex} - {levelName}";
-					string completeLocation = $"Complete {mapName}";
-					string noResetsLocation = $"{completeLocation} (No Resets)";
 					if (false == GameData.Archipelago.PlayerReceivedItem(mapName))
 					{
 						continue;
@@ -159,28 +157,40 @@ public partial class LevelSelect : Node2D
 					button.Pressed += () => OnLevelSelect(tempLevel);
 					GridContainer.AddChild(button);
 
-					// Complete label
-					Label levelComplete = new()
+					TextureRect levelCompleteIcon = new()
 					{
-						Text = string.Empty
+						ExpandMode = TextureRect.ExpandModeEnum.FitWidth,
+						StretchMode = TextureRect.StretchModeEnum.Keep,
+                        TextureFilter = TextureFilterEnum.Nearest,
+                        Texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.NoSprite),
+						Name = "Incomplete"
 					};
+
+					// Complete texture
+					string completeLocation = $"Complete {mapName}";
 					if (GameData.Archipelago.HasLocationBeenChecked(completeLocation))
 					{
-						levelComplete.Text = "Complete";
+                        levelCompleteIcon.Name = "Complete";
+                        levelCompleteIcon.Texture = GameData.CustomContent.SpriteFrames
+							.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Exit);
 						GameData.Archipelago.NumLevelsCompleted++;
+						
+						// No Resets texture
+						string noResetsLocation = $"{completeLocation} (No Resets)";
+						if (GameData.Archipelago.HasLocationBeenChecked(noResetsLocation))
+						{
+							TextureRect noResetsIcon = new()
+							{
+								ExpandMode = TextureRect.ExpandModeEnum.FitWidth,
+								StretchMode = TextureRect.StretchModeEnum.Keep,
+								TextureFilter = TextureFilterEnum.Nearest,
+								Texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Player_S)
+							};
+							levelCompleteIcon.AddChild(noResetsIcon);
+						}
 					}
-					GridContainer.AddChild(levelComplete);
 
-					// No Resets label
-					Label levelFirstTryComplete = new()
-					{
-						Text = string.Empty
-					};
-					if (GameData.Archipelago.HasLocationBeenChecked(noResetsLocation))
-					{
-						levelFirstTryComplete.Text = " (No Resets)";
-					}
-					GridContainer.AddChild(levelFirstTryComplete);
+					GridContainer.AddChild(levelCompleteIcon);
 				}
 			}
 			if (GameData.GameMode == GameMode.Archipelago)
@@ -242,15 +252,13 @@ public partial class LevelSelect : Node2D
 				|| levelName.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase);
 			if(GameData.GameMode == GameMode.Archipelago && hideCompletedLevels)
 			{
-				var completedLabel = (Label)children[i + 1];
-				isVisible &= string.IsNullOrWhiteSpace(completedLabel.Text);
+				var completedTexture = (TextureRect)children[i + 1];
+				isVisible = completedTexture.Name.ToString().StartsWith("Incomplete");
             }
 
             levelButton.Visible = isVisible;
             if (GameData.GameMode == GameMode.Archipelago)
             {
-                i++;
-                ((Control)children[i]).Visible = isVisible;
                 i++;
                 ((Control)children[i]).Visible = isVisible;
             }

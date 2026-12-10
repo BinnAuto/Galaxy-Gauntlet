@@ -12,7 +12,7 @@
 script = ExtResource("1_saha0")
 
 [node name="ArchipelagoIcon" type="Sprite2D" parent="." unique_id=390054133]
-self_modulate = Color(1, 1, 1, 0.3137255)
+self_modulate = Color(1, 1, 1, 0.50980395)
 position = Vector2(268, 348)
 scale = Vector2(0.72147655, 0.7214765)
 texture = ExtResource("2_8tm66")

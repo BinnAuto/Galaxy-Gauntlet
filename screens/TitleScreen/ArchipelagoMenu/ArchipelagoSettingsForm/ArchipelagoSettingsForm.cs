@@ -1,3 +1,4 @@
+using GalaxyGauntlet.scripts;
 using System.Diagnostics;
 
 public partial class ArchipelagoSettingsForm : Node2D
@@ -101,10 +102,12 @@ public partial class ArchipelagoSettingsForm : Node2D
 			ChipLocationDisplayInput = (OptionButton)formContainer.GetNode("DisplaySettings/ChipLocationDisplay/Input");
 			ChipLocationDisplayInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.ChipLocationDisplay);
 			ChipLocationDisplayInput.FocusExited += OnRemoveHelpText;
+			BuildChipLocationDisplayOptions();
 
 			PlayerSpriteInput = (OptionButton)formContainer.GetNode("DisplaySettings/PlayerSprite/Input");
 			PlayerSpriteInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.PlayerSprite);
 			PlayerSpriteInput.FocusExited += OnRemoveHelpText;
+			BuildPlayerSpriteOptions();
 
 			PropOfFillerAsItemsInput = (SpinBox)formContainer.GetNode("FillerModifiers/AsItems/Input");
 			PropOfFillerAsItemsInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.PropFillerAsItems);
@@ -140,6 +143,29 @@ public partial class ArchipelagoSettingsForm : Node2D
 	}
 
 	#endregion
+
+
+	private void BuildPlayerSpriteOptions()
+	{
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.DebugSprite), "Random", 0);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Player_E), "Chip", 1);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Teeth_E), "Teeth", 2);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.BlueTank_E), "Tank", 3);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Glider_E), "Glider", 4);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Bug_E), "Bug", 5);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Paramecium_E), "Paramecium", 6);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Fireball_E), "Fireball", 7);
+		PlayerSpriteInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Walker), "Walker", 8);
+	}
+
+
+	private void BuildChipLocationDisplayOptions()
+	{
+		ChipLocationDisplayInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.DebugSprite), "Random", 0);
+		ChipLocationDisplayInput.AddIconItem(GameData.CustomContent.ArchipelagoSpriteFrames.GetFrameTexture("default", 1), "True", 1);
+		ChipLocationDisplayInput.AddIconItem(GameData.CustomContent.ArchipelagoSpriteFrames.GetFrameTexture("default", 0), "Vague", 2);
+		ChipLocationDisplayInput.AddIconItem(GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.Chip), "Hidden", 3);
+	}
 
 
 	#region Event Handlers
