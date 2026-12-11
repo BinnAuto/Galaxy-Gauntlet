@@ -104,18 +104,58 @@ namespace GalaxyGauntlet.scripts
 		public bool OnNextLevel()
 		{
 			GGLogger.DebugLogToFile("Advancing to next level...");
-			var autosave = SaveData.SaveData.GetSaveSlot(GGConstants.SaveSlotNames.Autosave);
 			RestartCount = 0;
-			CurrentLevelIndex++;
-			autosave.CurrentLevelIndex = CurrentLevelIndex;
-			SaveData.SaveData.WriteSaveSlot(autosave);
-			if(CurrentLevelIndex > autosave.LevelCount)
+			if(GameData.GameMode == GameMode.Campaign)
 			{
-				GGLogger.LogToAll("All levels have been beaten.");
-				return true;
+				var autosave = SaveData.SaveData.GetSaveSlot(GGConstants.SaveSlotNames.Autosave);
+				CurrentLevelIndex++;
+				autosave.CurrentLevelIndex = CurrentLevelIndex;
+				SaveData.SaveData.WriteSaveSlot(autosave);
+				if(CurrentLevelIndex > autosave.LevelCount)
+				{
+					GGLogger.LogToAll("All levels have been beaten.");
+					return true;
+				}
+				OnLoadCurrentLevel.Invoke();
+				return false;
 			}
+			if(GameData.GameMode == GameMode.Archipelago)
+			{
+				int totalLevelCount = GameData.Archipelago.TotalLevelCount;
+				if(totalLevelCount > 0)
+				{
+					var itemsReceived = GameData.Archipelago.GetItemsReceived();
+					for (int i = CurrentLevelIndex + 1; i != CurrentLevelIndex; i++)
+                    {
+                        if (i >= totalLevelCount)
+                        {
+                            i = 0;
+                        }
 
-			OnLoadCurrentLevel.Invoke();
+                        if (i == CurrentLevelIndex)
+						{
+							break;
+						}
+
+						int index = itemsReceived.FindIndex(e => e.StartsWith($"MAP {i + 1} - "));
+						if(index == -1)
+						{
+							continue;
+						}
+
+						string mapName = itemsReceived[index];
+						if(GameData.Archipelago.HasLocationBeenChecked($"Complete {mapName}"))
+						{
+							continue;
+						}
+
+						CurrentLevelIndex = i;
+						OnLoadCurrentLevel.Invoke();
+						return true;
+					}
+				}
+				return false;
+			}
 			return false;
 		}
 

@@ -10,6 +10,7 @@ using System.Linq;
 using System.Net.WebSockets;
 using System.Text.Json;
 using System.Threading.Tasks;
+using static Godot.HttpRequest;
 using DeathLinkData = Archipelago.MultiClient.Net.BounceFeatures.DeathLink.DeathLink;
 
 namespace GalaxyGauntlet.scripts
@@ -155,10 +156,20 @@ namespace GalaxyGauntlet.scripts
 				long result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.LevelCompletionGoal, 0);
 				if(result == 0 && ScoreGoal == 0)
 				{
-					result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.TotalLevelCount, 0);
+					result = TotalLevelCount;
 				}
 				return result;
 			}
+		}
+
+
+		public int TotalLevelCount
+
+        {
+			get
+			{
+                return (int)GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.TotalLevelCount, 0);
+            }
 		}
 
 
@@ -548,6 +559,12 @@ namespace GalaxyGauntlet.scripts
 
 
 		#region Archipelago Item Methods
+
+		public List<string> GetItemsReceived()
+		{
+			return ItemsReceived;
+		}
+
 
 		public bool PlayerReceivedItem(string itemName)
 		{

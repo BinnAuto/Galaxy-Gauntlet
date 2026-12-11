@@ -242,18 +242,22 @@ public partial class LevelSelect : Node2D
 		for(int i = 0; i < children.Count; i++)
 		{
 			var child = children[i];
+			GD.Print($"New object: {child.GetType().FullName}");
 			if(child is not Button levelButton)
 			{
 				continue;
 			}
 
+			GD.Print($"Level name: {levelButton.Text}");
 			string levelName = levelButton.Text.Replace(" ", string.Empty);
 			bool isVisible = (string.IsNullOrEmpty(searchTerm))
 				|| levelName.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase);
 			if(GameData.GameMode == GameMode.Archipelago && hideCompletedLevels)
 			{
 				var completedTexture = (TextureRect)children[i + 1];
+				GD.Print($"Texture name: {completedTexture.Name}");
 				isVisible = completedTexture.Name.ToString().StartsWith("Incomplete");
+				GD.Print($"Visible: {isVisible}");
             }
 
             levelButton.Visible = isVisible;
