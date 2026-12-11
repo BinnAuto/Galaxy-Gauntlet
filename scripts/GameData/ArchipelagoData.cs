@@ -283,6 +283,11 @@ namespace GalaxyGauntlet.scripts
 		{
 			try
 			{
+				if(Session == null)
+				{
+					return;
+				}
+
 				GGLogger.DebugLogToFile("Disconnecting from Archipelago server...");
 				await Session.Socket.DisconnectAsync();
 				Reset();

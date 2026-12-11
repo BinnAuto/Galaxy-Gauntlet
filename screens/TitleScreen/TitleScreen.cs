@@ -11,7 +11,7 @@ public partial class TitleScreen : Node2D
 
 	private int ActiveMenuIndex = 0;
 
-	private readonly Vector2I DefaultScreenSize = new(1152, 648);
+	private readonly Vector2I DefaultScreenSize = new(900, 600);
 
 
 	#region Godot Overrides

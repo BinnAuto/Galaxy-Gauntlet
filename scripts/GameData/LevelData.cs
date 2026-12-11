@@ -115,12 +115,12 @@ namespace GalaxyGauntlet.scripts
 				{
 					GGLogger.LogToAll("All levels have been beaten.");
 					return true;
-				}
-				OnLoadCurrentLevel.Invoke();
-				return false;
+                }
+                return false;
 			}
 			if(GameData.GameMode == GameMode.Archipelago)
 			{
+				GGLogger.DebugLogToFile("Searching for next Archipelago level.");
 				int totalLevelCount = GameData.Archipelago.TotalLevelCount;
 				if(totalLevelCount > 0)
 				{
@@ -137,20 +137,22 @@ namespace GalaxyGauntlet.scripts
 							break;
 						}
 
-						int index = itemsReceived.FindIndex(e => e.StartsWith($"MAP {i + 1} - "));
+						int index = itemsReceived.FindIndex(e => e.StartsWith($"Map {i + 1} - "));
 						if(index == -1)
 						{
 							continue;
 						}
 
+						GGLogger.DebugLogToFile($"Map {i + 1} received as item");
 						string mapName = itemsReceived[index];
 						if(GameData.Archipelago.HasLocationBeenChecked($"Complete {mapName}"))
-						{
-							continue;
+                        {
+							GGLogger.DebugLogToFile($"Map {i + 1} has already been completd. Skipping...");
+                            continue;
 						}
 
-						CurrentLevelIndex = i;
-						OnLoadCurrentLevel.Invoke();
+						GGLogger.DebugLogToFile($"Map {i + 1} selected.");
+                        CurrentLevelIndex = i;
 						return true;
 					}
 				}
