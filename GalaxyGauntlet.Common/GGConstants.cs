@@ -24,9 +24,9 @@ namespace GalaxyGauntlet.Common
     {
         public static string GameName = "Galaxy Gauntlet";
 
-        public static VersionNumber GameVersion = new("0.1.2");
+        public static VersionNumber GameVersion = new("0.1.3");
 
-        public static VersionNumber APWorldVersion = new("0.1.1");
+        public static VersionNumber APWorldVersion = new("0.1.3");
 
 
         public static class AudioBuses
@@ -404,7 +404,21 @@ namespace GalaxyGauntlet.Common
                 public const string BlobTrap = "Blob";
                 public const string ConfusionTrap = "Confusion";
                 public const string SmallMapTrap = "Small Map";
+                public const string DispatchTrap = "Dispatch";
             }
+
+
+            public static readonly string[] DispatchMessages = [
+                "Dear Chip, In order to outsmart the spies, I built a secret wall panel, but I can't remember where I put it. I also added a lot of anti-spy bombs. If you come across any, detonate them with blocks. Blocks are also great for holding open bear traps. Sincerely, Melinda."
+                , "Dear Chip, This level reminds me of my elementary school days when I experienced the burning fires of passion to learn, the keys to wisdom, and the bombs and bear traps of my first social encounters. Just remember that blocks come through again in the end. Reminiscently, Melinda."
+                , "Dear Chip, Sorry about all the green blobs. They came from a genetics experiment that didn't quite go right. I walled off this lab quite some time ago, and wouldn't dream of asking you to go in, except that I left 88 chips there. This level requires patience, good timing, patience, and patience. Patiently, Melinda."
+                , "Dear Chip, I stutter with excitement when I think of the 170 chips I left in this area! Timing is important. You'll no doubt run across, or be run over by, my pet paramecium. He's been all alone in the lab for too long. You'll have to move fast to snatch the last chip away from him. I expect you might be trampled a few times, but believe me, Chip, it can be done! Apologetically, Melinda"
+                , "Dear Chip, In some ways this will be the most important level for you. So, cypher, Chip, cypher! Secretly, Melinda."
+                , "Dear Chip, If only we lived in a more perfect world. The bad news is I posted 12 terrible monsters here to guard my chips from spies! But the good news is you only have to make one of them chase you. My advice: Be ready to run and know where you're running to. I hope the monsters don't kill you too many times. Hopefully Yours, Melinda"
+                , "Dear Chip, This level will seem more fair if you take the time to read the hint. This is a level that could become Totally Fair! In the meantime, Chip, it's important for you to know that when you get caught in those bear traps, it causes me pain, too! Commiseratingly Yours, Melinda"
+                , "Dear Chip, Yes, I returned to my genetic engineering even after having sworn it off. Once again things have gotten out of control. I wouldn't ask anyone but you, Chip, to go in there. There is no time limit for this level, so learn from your mistakes and have patience and perseverance. Loyally, Melinda."
+                , "Dear Chip, This level is so high that it officially doesn't exist, so I can't even tell you its number. But, toward the very end of your journey you might come upon my Force Field laboratory. Slide around and get a feel for how to best get to where you want to go. You'll have to be quick when you transfer from one force field direction to another, but remember there is no time limit. Forcefully, Melinda."
+            ];
 
 
             public static class PlayerSpriteIndexes

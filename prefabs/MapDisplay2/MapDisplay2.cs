@@ -83,7 +83,6 @@ public partial class MapDisplay2 : Node2D
 
 		#endregion
 
-
 		#region Advance Creatures
 
 		creaturesToProcess = GameData.Map.GetLynxCreaturesToProcess();

@@ -234,6 +234,11 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 
 	public void ChooseChipMove(bool discard)
 	{
+		if(GameData.Level.DispatchMessages.Count > 0)
+		{
+			return;
+		}
+
 		LynxPlayer2.ChipPushing = false;
 		Vector2I dir = GameData.GetPlayerInput();
 

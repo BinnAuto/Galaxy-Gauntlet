@@ -75,6 +75,12 @@ namespace GalaxyGauntlet.scripts
 
         public event OnLoadCurrentLevelHandler OnLoadCurrentLevel = () => { };
 
+		/// <summary>
+		/// Queue of dispatch messages to populate whenever the player receives
+		/// the Dispatch trap in Archipelago.
+		/// </summary>
+		public List<string> DispatchMessages = [];
+
 		private List<MapItem2> PlayerItems = [];
 
 
@@ -94,6 +100,7 @@ namespace GalaxyGauntlet.scripts
 			CurrentTick = 0;
 			ChipTick = 0;
 			PlayerItems = [];
+			DispatchMessages = [];
 
 			ChipsRequired = 0;
 			ChipsCollected = 0;
@@ -186,6 +193,18 @@ namespace GalaxyGauntlet.scripts
 		public int ItemCount(int entityID)
 		{
 			return PlayerItems.Count(e => e.EntityID == entityID);
+		}
+
+
+		public void PopulateDispatchMessages()
+		{
+			RandomNumberGenerator rng = new();
+			int messageCount = rng.RandiRange(20, 30);
+			for (int i = 0; i < messageCount; i++)
+			{
+				int index = rng.RandiRange(0, GGConstants.Archipelago.DispatchMessages.Length - 1);
+				DispatchMessages.Add(GGConstants.Archipelago.DispatchMessages[index]);
+			}
 		}
 	}
 }

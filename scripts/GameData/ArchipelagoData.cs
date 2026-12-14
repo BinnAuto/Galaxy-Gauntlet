@@ -224,7 +224,7 @@ namespace GalaxyGauntlet.scripts
 			SlotName = string.Empty;
 			Password = string.Empty;
 
-			DeathLinkService = null;
+            DeathLinkService = null;
 			LocationsChecked = [];
 			EnableCruelTimeItems = false;
 			LevelFilesToIgnore = [];

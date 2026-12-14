@@ -121,7 +121,8 @@ public partial class GameplayScreen : Node
 			{
 				OnPlayerDeath();
 			}
-		}
+			CheckForDispatchMessages();
+        }
 	}
 
 	#endregion
@@ -405,5 +406,30 @@ public partial class GameplayScreen : Node
 		}
 
 		return result;
+	}
+
+
+	private void CheckForDispatchMessages()
+	{
+		if(GameData.Level.DispatchMessages.Count == 0)
+		{
+			GameData.Level.AcceptingPlayerInput = true;
+            return;
+		}
+
+		if(DialogWindow2.Visible)
+		{
+			return;
+		}
+
+		GameData.Level.AcceptingPlayerInput = false;
+		DialogWindow2.ClearAllButtonEvents();
+		string message = GameData.Level.DispatchMessages[0];
+		DialogWindow2.ShowDialog(message, DialogButtonType.OK);
+		DialogWindow2.OKButtonPressed += () =>
+		{
+			GameData.Level.DispatchMessages.RemoveAt(0);
+            DialogWindow2.HideDialog();
+        };
 	}
 }

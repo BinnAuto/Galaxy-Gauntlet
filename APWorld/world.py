@@ -56,7 +56,7 @@ class ChipsChallengeWorld(World):
     def fill_slot_data(self):
         slot_data = {option_name: getattr(self.options, option_name).value for option_name in self.options.__dict__.keys()}
         slot_data["level_hash"] = "c397123dc964a413a130488368371d4178c2a8009165d56ef2ad7e7dae0b37ae"
-        slot_data["ap_world_version"] = "0.1.1"
+        slot_data["ap_world_version"] = "0.1.3"
         slot_data["ignore_level_files"] = "map001c.c2m|map007b.c2m"
         slot_data["total_level_count"] = len(level_names)
         return slot_data

@@ -35,7 +35,8 @@ trap_items:dict[str, int] = {
     "Walker": 102,
     "Blob": 103,
     "Confusion": 104,
-    "Small Map": 105
+    "Small Map": 105,
+    "Dispatch": 106
 }
 
 item_name_to_id:dict[str, int] = { key: value for key, value in {**level_names, **game_items, **extra_items, **trap_items, **{"Filler": 1}}.items() }

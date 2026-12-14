@@ -353,6 +353,10 @@ namespace GalaxyGauntlet.scripts
 					Level.ConfusionTimer = rng.RandiRange(20, 40);
 					break;
 
+				case GGConstants.Archipelago.TrapNames.DispatchTrap:
+					Level.PopulateDispatchMessages();
+					break;
+
 				case GGConstants.Archipelago.ItemNames.TimeBonus:
 					if(Map.TimeLimit == 0)
 					{
