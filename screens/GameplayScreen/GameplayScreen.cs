@@ -272,25 +272,25 @@ public partial class GameplayScreen : Node
 		switch(GameData.GameMode)
 		{
 			case GameMode.Campaign:
-                var gameComplete = GameData.Level.OnNextLevel();
+				var gameComplete = GameData.Level.OnNextLevel();
 				if(gameComplete)
 				{
 					OnGameComplete();
 					return;
 				}
 
-                MapDisplay2.ClearChildren();
-                GameData.LoadCurrentLevel();
-                break;
+				MapDisplay2.ClearChildren();
+				GameData.LoadCurrentLevel();
+				break;
 
-            case GameMode.Archipelago:
+			case GameMode.Archipelago:
 				var nextLevelFound = GameData.Level.OnNextLevel();
 				if (nextLevelFound)
 				{
-                    MapDisplay2.ClearChildren();
-                    GameData.LoadCurrentLevel();
-                    return;
-                }
+					MapDisplay2.ClearChildren();
+					GameData.LoadCurrentLevel();
+					return;
+				}
 
 				GGLogger.LogToFile("Loading level select screen.");
 				GetTree().ChangeSceneToFile(GGConstants.ScenePaths.LevelSelect);

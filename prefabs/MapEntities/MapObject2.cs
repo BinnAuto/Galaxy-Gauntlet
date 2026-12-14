@@ -21,6 +21,11 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public virtual int EntityID => GGConstants.ByteCodes.Entities.None;
 
+	/// <summary>
+	/// Is the sprite display being overridden by a child class?
+	/// </summary>
+	protected virtual bool SpriteDisplayOverridden => false;
+
 	protected AnimatedSprite2D Sprite;
 
 	private AudioStreamPlayer2D Audio;
@@ -74,7 +79,10 @@ public partial class MapObject2(Vector2I coordinate) : Node2D
 
 	public override void _Process(double delta)
 	{
-		Sprite.Frame = SpriteFrameIndex;
+		if(false == SpriteDisplayOverridden)
+		{
+			Sprite.Frame = SpriteFrameIndex;
+		}
 		SetDisplayPosition();
 	}
 

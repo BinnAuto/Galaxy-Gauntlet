@@ -4,6 +4,8 @@ public partial class ForceFloorTile2(int entityId, Vector2I coordinate) : MapTil
 {
 	public override int EntityID => entityId;
 
+	protected override bool SpriteDisplayOverridden => true;
+
 	public override string MapObjectName => entityId switch
 	{
 		GGConstants.ByteCodes.Entities.ForceFloor_N => "Force Floor (N)",
@@ -54,5 +56,59 @@ public partial class ForceFloorTile2(int entityId, Vector2I coordinate) : MapTil
 			default:
 				return EntityOrientation.North.ToVector();
         }
+    }
+
+
+    public override void _Ready()
+    {
+		base._Ready();
+		string animationName = EntityID.ToString();
+		if(false == Sprite.SpriteFrames.HasAnimation(animationName))
+		{
+			Sprite.SpriteFrames.AddAnimation(animationName);
+		}
+
+		Texture2D texture;
+		switch(EntityID)
+		{
+			case GGConstants.ByteCodes.Entities.ForceFloor_N:
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_N);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_N + 16);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                break;
+
+            case GGConstants.ByteCodes.Entities.ForceFloor_E:
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_E);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_E + 1);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                break;
+
+            case GGConstants.ByteCodes.Entities.ForceFloor_S:
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_S);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_S + 16);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                break;
+
+            case GGConstants.ByteCodes.Entities.ForceFloor_W:
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_W);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_W + 1);
+                Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+                break;
+
+            case GGConstants.ByteCodes.Entities.ForceFloor_R:
+				for(int i = 0; i < 8; i++)
+				{
+					texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.ForceFloor_R + i);
+					Sprite.SpriteFrames.AddFrame(animationName, texture, 1);
+				}
+                break;
+        }
+        Sprite.SpriteFrames.SetAnimationLoop(animationName, true);
+        Sprite.SpriteFrames.SetAnimationSpeed(animationName, 8);
+        Sprite.Play(animationName, 1);
     }
 }

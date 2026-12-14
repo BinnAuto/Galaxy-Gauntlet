@@ -16,6 +16,8 @@ public partial class GreenToggleTile2(bool isWall, Vector2I coordinate) : MapTil
 
 	public override int SpriteFrameIndex => GGConstants.SpriteFrameIndexes.GreenToggleFloor;
 
+    protected override bool SpriteDisplayOverridden => true;
+
 
 	private AnimatedSprite2D Wall;
 
@@ -31,7 +33,21 @@ public partial class GreenToggleTile2(bool isWall, Vector2I coordinate) : MapTil
 			ZIndex = ZIndex + 1
 		};
 		AddChild(Wall);
-	}
+
+        if (false == Sprite.SpriteFrames.HasAnimation("toggle_floor")) // ???
+        {
+            Sprite.SpriteFrames.AddAnimation("toggle_floor");
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            var texture = GameData.CustomContent.SpriteFrames.GetFrameTexture("default", GGConstants.SpriteFrameIndexes.GreenToggleFloor + i);
+            Sprite.SpriteFrames.AddFrame("toggle_floor", texture, 1);
+        }
+        Sprite.SpriteFrames.SetAnimationLoop("toggle_floor", true);
+        Sprite.SpriteFrames.SetAnimationSpeed("toggle_floor", 8);
+        Sprite.Play("toggle_floor", 1);
+
+    }
 
 
 	public override void _Process(double delta)
