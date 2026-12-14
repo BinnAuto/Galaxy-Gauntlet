@@ -23,34 +23,6 @@ namespace GalaxyGauntlet.Common
         }
 
 
-        public static int GetWAVSampleRate(string wavFilePath)
-        {
-            int result = 32000;
-            return result;
-            /*
-             * TODO later
-            try
-            {
-                if(false == File.Exists(wavFilePath))
-                {
-                    throw new FileNotFoundException($"File not found at {wavFilePath}");
-                }
-
-                var bytes = File.ReadAllBytes(wavFilePath);
-                byte[] rateBytes = bytes[23..27];
-                rateBytes = rateBytes.Reverse().ToArray();
-                result = BitConverter.ToInt32(rateBytes);
-            }
-            catch(Exception error)
-            {
-                GGLogger.LogException($"Error occurred while finding sample rate for {wavFilePath}", error);
-                result = 32000;
-            }
-            return result;
-            */
-        }
-
-
         public static string[] GetLevelList(GameMode gameMode)
         {
             return gameMode switch

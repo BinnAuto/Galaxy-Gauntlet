@@ -40,7 +40,13 @@ namespace GalaxyGauntlet.scripts
 
         private const string LevelSelectMusicFolder = "level_select";
 
-        private readonly string[] AudioFileExtensions = [".mp3"]; //, ".wav", ".ogg"];
+        public string[] AudioFileExtensions
+        {
+            get
+            {
+                return [".mp3", ".wav", ".ogg"];
+            }
+        }
 
         public CustomContentData()
         {
@@ -130,7 +136,6 @@ namespace GalaxyGauntlet.scripts
             Directory.CreateDirectory(CustomImagesFolder);
             GGLogger.DebugLogToFile("Successfully created custon content directories.");
         }
-
 
 
         private void LoadSpriteFrames()
@@ -682,25 +687,19 @@ namespace GalaxyGauntlet.scripts
             {
                 GGLogger.DebugLogToFile($"Building audio stream from file {filePath}...");
                 string extension = Path.GetExtension(filePath).ToLower();
-                byte[] fileBytes = File.ReadAllBytes(filePath);
                 switch (extension)
                 {
                     case ".mp3":
                         GGLogger.DebugLogToFile("Building MP3 stream");
-                        return new AudioStreamMP3() { Data = fileBytes };
+                        return AudioStreamMP3.LoadFromFile(filePath);
 
                     case ".wav":
                         GGLogger.DebugLogToFile("Building WAV stream");
-                        return new AudioStreamWav()
-                        {
-                            Data = fileBytes,
-                            Format = AudioStreamWav.FormatEnum.Format16Bits,
-                            MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(filePath)
-                        };
+                        return AudioStreamWav.LoadFromFile(filePath);
 
                     case ".ogg":
                         GGLogger.DebugLogToFile("Building Ogg Vorbis stream");
-                        return new AudioStreamOggVorbis() { ResourcePath = filePath };
+                        return AudioStreamOggVorbis.LoadFromFile(filePath);
 
                     default:
                         GGLogger.DebugLogToFile($"File extension {extension} is not supported.");

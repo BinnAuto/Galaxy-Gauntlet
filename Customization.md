@@ -15,7 +15,7 @@ The Archipelago item icons can similarly be customized by adding a file at ``cus
 As of version 0.1.2, the game's background, logo, and gameplay HUD images can be replaced by adding files at ``custom/images/background.png``, ``custom/images/title.png`` and ``custom/images/hud.png`` respectively. These images take up the full screen area, so it is recommended to import images with the same size as the game window, 900x600 pixels.
 
 ## Music
-Galaxy Gauntlet does not come with its own music. However, it does support loading custom MP3** files from the folders in ``custom/music``. The game will randomly select a file to play, and then automatically play another random file once that file is completed. The different subfolders indicate which screens will play the contained music files:
+Galaxy Gauntlet does not come with its own music. However, it does support loading custom audio** files from the folders in ``custom/music``. The game will randomly select a file to play, and then automatically play another random file once that file is completed. The different subfolders indicate which screens will play the contained music files:
 
  - ``game`` - Files in this folder will only be played when the player is in a level. The selected song will loop until the player leaves the level.
  - ``level_select`` - Files in this folder will only be played when the player is on the level select screen.
@@ -23,7 +23,7 @@ Galaxy Gauntlet does not come with its own music. However, it does support loadi
  - Music files in the root ``custom/music`` folder are added to all three music pools.
 
 ## Sound Effects
-Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load MP3** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; in which case Galaxy Gauntlet will randomly pick one to play when needed. 
+Similar to music, Galaxy Gauntlet does not have its own sound effects, but it can load audio** files. Custom sound effect files can be put in the ``custom/audio`` folder. Sound effects can be designated by the file name's prefix, and multiple files can exist in the folder that share the same prefix; in which case Galaxy Gauntlet will randomly pick one to play when needed. 
 
 A wide variety of events can play sound effects. These events and their related prefixes are listed in the table below. If an event has multiple prefixes, they are listed in order of precedence.
 
@@ -71,4 +71,4 @@ Take the Red Bomb sound effects at the top of the table as an example of a dynam
 ## Remarks
 **The Chip's Challenge sprite sheet does not have transparency, which would make a majority of the map look green if it were imported directly into Galaxy Gauntlet. Remove this green background in an image editor to make the sprites appear correctly. It is a goal in a future version of Galaxy Gauntlet to handle this issue automatically.*
 
-***There is limited support for loading WAV files, but only under specific conditions. Because of this, there is no guarantee that these files will be played correctly. It is a goal in a future version of Galaxy Gauntlet to fully support WAV files.*
+*\*\*.mp3 (and .wav and .ogg as of v0.1.3) audio files are supported.*

@@ -62,7 +62,7 @@ public partial class MusicPlayer : Node
 		GGLogger.DebugLogToFile("Searching for audio file to play...");
 
 		List<string> files = [];
-		string[] acceptedFileExtensions = [".mp3", ".wav"];//, ".ogg"];
+		string[] acceptedFileExtensions = [".mp3", ".wav", ".ogg"];
         foreach (string extension in acceptedFileExtensions)
 		{
 			var audioFiles = Directory.GetFiles(SourceFolder, $"*{extension}").ToList();
@@ -104,29 +104,23 @@ public partial class MusicPlayer : Node
 			{
 				case ".mp3":
                     GGLogger.DebugLogToFile("Building MP3 stream");
-                    return new AudioStreamMP3() { 
-						Data = fileBytes
-						, Loop = LoopMusic
-					};
+					var mp3Stream = AudioStreamMP3.LoadFromFile(filePath);
+					mp3Stream.Loop = LoopMusic;
+					return mp3Stream;
 
 				case ".wav":
                     GGLogger.DebugLogToFile("Building WAV stream");
-					return new AudioStreamWav()
-					{
-						Data = fileBytes,
-						Format = AudioStreamWav.FormatEnum.Format16Bits,
-						LoopMode = LoopMusic
-							? AudioStreamWav.LoopModeEnum.Forward
-							: AudioStreamWav.LoopModeEnum.Disabled,
-						MixRate = GalaxyGauntlet.Common.Global.GetWAVSampleRate(filePath)
-					};
+					var wavStream = AudioStreamWav.LoadFromFile(filePath);
+					wavStream.LoopMode = LoopMusic
+						? AudioStreamWav.LoopModeEnum.Forward
+						: AudioStreamWav.LoopModeEnum.Disabled;
+					return wavStream;
 
 				case ".ogg":
 					GGLogger.DebugLogToFile("Building Ogg Vorbis stream");
-					return new AudioStreamOggVorbis() { 
-						ResourcePath = filePath 
-						, Loop = LoopMusic
-                    };
+					var oggStream = AudioStreamOggVorbis.LoadFromFile(filePath);
+					oggStream.Loop = LoopMusic;
+					return oggStream;
 
 				default:
 					GGLogger.DebugLogToFile($"File extension {extension} is not supported.");
