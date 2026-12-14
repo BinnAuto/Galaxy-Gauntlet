@@ -170,6 +170,10 @@ public partial class GameplayScreen : Node
 
 		var currentTile = GameData.Map.GetTile2(GameData.Level.PlayerCoordinate);
 		HintLabel.Visible = (currentTile is HintTile2);
+		if(currentTile is HintTile2)
+		{
+			GameData.Archipelago.SendHintFromHintPanel();
+		}
 	}
 
 

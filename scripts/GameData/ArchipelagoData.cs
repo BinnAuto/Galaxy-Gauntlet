@@ -10,7 +10,6 @@ using System.Linq;
 using System.Net.WebSockets;
 using System.Text.Json;
 using System.Threading.Tasks;
-using static Godot.HttpRequest;
 using DeathLinkData = Archipelago.MultiClient.Net.BounceFeatures.DeathLink.DeathLink;
 
 namespace GalaxyGauntlet.scripts
@@ -474,6 +473,26 @@ namespace GalaxyGauntlet.scripts
 			}
 			GGLogger.DebugLogToFile($"Returning slot data value {value}");
 			return (T)value;
+		}
+
+
+		public void SendHintFromHintPanel()
+		{
+			if(GameData.GameMode != GameMode.Archipelago)
+			{
+				return;
+			}
+
+			int levelIndex = GameData.Level.CurrentLevelIndex;
+			Vector2I playerCoordinate = GameData.Level.PlayerCoordinate;
+			var locationIDs = ScoutedItems.Keys.ToArray();
+            RandomNumberGenerator rng = new()
+            {
+				// Some arbitrary seed creation. I don't know if this guarantees anything tbh
+                Seed = ulong.Parse($"{levelIndex}{playerCoordinate.X}{playerCoordinate.Y}{levelIndex}")
+            };
+			int locationIndex = rng.RandiRange(0, locationIDs.Length - 1);
+			Session.Hints.CreateHints(HintStatus.Unspecified, locationIDs[locationIndex]);
 		}
 
 
