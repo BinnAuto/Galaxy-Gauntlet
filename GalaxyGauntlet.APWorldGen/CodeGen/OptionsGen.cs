@@ -115,7 +115,14 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "    range_start = 0",
                 "    range_end = 100",
                 "    default = 0",
-                ""
+                "",
+                "class ShuffleEnemySprites(Toggle):",
+                "    \"\"\"",
+                "    If active, enemy sprites will be randomized to look like other enemies. The original enemy's",
+                "    behavior will not change.",
+                "    \"\"\"",
+                "    display_name = \"Shuffle Enemy Sprites\"",
+                "",
             ];
             fileLines.AddRange([
                 "@dataclass",
@@ -129,7 +136,8 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    {GGConstants.Archipelago.SlotDataKeys.DeathLinkReceiveProbability}: DeathLinkReceiveProbability",
                 $"    {GGConstants.Archipelago.SlotDataKeys.CruelTimeItems}: CruelTimeItems",
                 $"    {GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay}: ChipLocationDisplayOption",
-                $"    {GGConstants.Archipelago.SlotDataKeys.MaximumChipLocationsPerLevel}: MaximumChipLocationsPerLevel"
+                $"    {GGConstants.Archipelago.SlotDataKeys.MaximumChipLocationsPerLevel}: MaximumChipLocationsPerLevel",
+                $"    {GGConstants.Archipelago.SlotDataKeys.ShuffleEnemySprites}: ShuffleEnemySprites"
             ]);
 
             WriteFileContents("options.py", fileLines);

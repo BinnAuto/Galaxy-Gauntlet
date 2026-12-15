@@ -105,6 +105,13 @@ class DeathLinkReceiveProbability(Range):
     range_end = 100
     default = 0
 
+class ShuffleEnemySprites(Toggle):
+    """
+    If active, enemy sprites will be randomized to look like other enemies. The original enemy's
+    behavior will not change.
+    """
+    display_name = "Shuffle Enemy Sprites"
+
 @dataclass
 class ChipsChallengeOptions(PerGameCommonOptions):
     player_sprite: PlayerSpriteOption
@@ -117,3 +124,4 @@ class ChipsChallengeOptions(PerGameCommonOptions):
     cruel_time_items: CruelTimeItems
     chip_location_display: ChipLocationDisplayOption
     maximum_chip_locations_per_level: MaximumChipLocationsPerLevel
+    shuffle_enemy_sprites: ShuffleEnemySprites

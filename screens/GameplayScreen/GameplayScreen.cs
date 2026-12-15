@@ -122,7 +122,7 @@ public partial class GameplayScreen : Node
 				OnPlayerDeath();
 			}
 			CheckForDispatchMessages();
-        }
+		}
 	}
 
 	#endregion
@@ -418,7 +418,7 @@ public partial class GameplayScreen : Node
 		if(GameData.Level.DispatchMessages.Count == 0)
 		{
 			GameData.Level.AcceptingPlayerInput = true;
-            return;
+			return;
 		}
 
 		if(DialogWindow2.Visible)
@@ -433,7 +433,7 @@ public partial class GameplayScreen : Node
 		DialogWindow2.OKButtonPressed += () =>
 		{
 			GameData.Level.DispatchMessages.RemoveAt(0);
-            DialogWindow2.HideDialog();
-        };
+			DialogWindow2.HideDialog();
+		};
 	}
 }

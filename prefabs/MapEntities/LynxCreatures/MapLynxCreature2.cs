@@ -63,6 +63,72 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
 	public Vector2I TDir = Vector2I.Zero;
 
 
+	public override int SpriteFrameIndex
+	{
+		get
+		{
+			int mappedEntityId = GameData.Archipelago.GetMappedEnemyID(EntityID);
+
+            return mappedEntityId switch
+            {
+                GGConstants.ByteCodes.Entities.Ball => GGConstants.SpriteFrameIndexes.Ball,
+                GGConstants.ByteCodes.Entities.Blob => GGConstants.SpriteFrameIndexes.Blob,
+                GGConstants.ByteCodes.Entities.BlueTank => Orientation switch
+                {
+                    EntityOrientation.North => GGConstants.SpriteFrameIndexes.BlueTank_N,
+                    EntityOrientation.East => GGConstants.SpriteFrameIndexes.BlueTank_E,
+                    EntityOrientation.South => GGConstants.SpriteFrameIndexes.BlueTank_S,
+                    EntityOrientation.West => GGConstants.SpriteFrameIndexes.BlueTank_W,
+                    _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                },
+                GGConstants.ByteCodes.Entities.Bug => Orientation switch
+                {
+                    EntityOrientation.North => GGConstants.SpriteFrameIndexes.Bug_N,
+                    EntityOrientation.East => GGConstants.SpriteFrameIndexes.Bug_E,
+                    EntityOrientation.South => GGConstants.SpriteFrameIndexes.Bug_S,
+                    EntityOrientation.West => GGConstants.SpriteFrameIndexes.Bug_W,
+                    _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                },
+                GGConstants.ByteCodes.Entities.Fireball => Orientation switch
+                {
+                    EntityOrientation.North => GGConstants.SpriteFrameIndexes.Fireball_N,
+                    EntityOrientation.East => GGConstants.SpriteFrameIndexes.Fireball_E,
+                    EntityOrientation.South => GGConstants.SpriteFrameIndexes.Fireball_S,
+                    EntityOrientation.West => GGConstants.SpriteFrameIndexes.Fireball_W,
+                    _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                },
+                GGConstants.ByteCodes.Entities.Glider => Orientation switch
+                {
+                    EntityOrientation.North => GGConstants.SpriteFrameIndexes.Glider_N,
+                    EntityOrientation.East => GGConstants.SpriteFrameIndexes.Glider_E,
+                    EntityOrientation.South => GGConstants.SpriteFrameIndexes.Glider_S,
+                    EntityOrientation.West => GGConstants.SpriteFrameIndexes.Glider_W,
+                    _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                },
+                GGConstants.ByteCodes.Entities.Paramecium => Orientation switch
+                {
+                    EntityOrientation.North => GGConstants.SpriteFrameIndexes.Paramecium_N,
+                    EntityOrientation.East => GGConstants.SpriteFrameIndexes.Paramecium_E,
+                    EntityOrientation.South => GGConstants.SpriteFrameIndexes.Paramecium_S,
+                    EntityOrientation.West => GGConstants.SpriteFrameIndexes.Paramecium_W,
+                    _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                },
+                GGConstants.ByteCodes.Entities.RedBomb => GGConstants.SpriteFrameIndexes.RedBomb,
+                GGConstants.ByteCodes.Entities.Teeth => Orientation switch
+                {
+                    EntityOrientation.North => GGConstants.SpriteFrameIndexes.Teeth_N,
+                    EntityOrientation.East => GGConstants.SpriteFrameIndexes.Teeth_E,
+                    EntityOrientation.South => GGConstants.SpriteFrameIndexes.Teeth_N,
+                    EntityOrientation.West => GGConstants.SpriteFrameIndexes.Teeth_W,
+                    _ => GGConstants.SpriteFrameIndexes.DebugSprite
+                },
+                GGConstants.ByteCodes.Entities.Walker => GGConstants.SpriteFrameIndexes.Walker,
+                _ => GGConstants.SpriteFrameIndexes.DebugSprite,
+            };
+        }
+	}
+
+
 	#region Child Nodes
 
 	private Button FocusButton;
@@ -96,6 +162,26 @@ public partial class MapLynxCreature2(Vector2I coordinate) : MapObject2(coordina
         catch (Exception error)
         {
             GGLogger.LogException($"Error occurred while readying {nameof(MapLynxCreature2)} prefab", error);
+        }
+    }
+
+
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+
+		// Walker sprite rotation logic
+		int mappedEntityId = GameData.Archipelago.GetMappedEnemyID(EntityID);
+		if(mappedEntityId == GGConstants.ByteCodes.Entities.Walker)
+		{
+            Sprite.RotationDegrees = Orientation switch
+            {
+                EntityOrientation.East => 0,
+                EntityOrientation.South => 90,
+                EntityOrientation.West => 180,
+                EntityOrientation.North => 270,
+                _ => 0
+            };
         }
     }
 

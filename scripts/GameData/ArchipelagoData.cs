@@ -119,6 +119,7 @@ namespace GalaxyGauntlet.scripts
 		private DeathLinkService DeathLinkService = null;
 		private List<string> ItemsReceived = [];
 		private List<long> LocationsChecked = [];
+		private Dictionary<int, int> EnemySpriteMapping = [];
 		private Dictionary<string, object> SlotData = [];
 		private Dictionary<long, ScoutedItemInfo> ScoutedItems = [];
 
@@ -393,12 +394,24 @@ namespace GalaxyGauntlet.scripts
             BuildFileIgnoreList();
             GetPlayerSprite();
             ConfigureDeathLink();
+			ShuffleEnemySprites();
             long cruelTimeItems = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.CruelTimeItems, 0);
             EnableCruelTimeItems = (cruelTimeItems == 1);
             ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
             string apWorldVersion = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.APWorldVersion, "0.1.0 or earlier");
             GGLogger.LogToFile($"AP World version {apWorldVersion}");
         }
+
+
+		public int GetMappedEnemyID(int entityID)
+		{
+			if(false == EnemySpriteMapping.ContainsKey(entityID))
+			{
+				return entityID;
+			}
+
+			return EnemySpriteMapping[entityID];
+		}
 
 
 		private void BuildFileIgnoreList()
@@ -437,6 +450,43 @@ namespace GalaxyGauntlet.scripts
 			DeathLinkReceiveProbability = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.DeathLinkReceiveProbability, 0);
 			DeathLinkSendProbability = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.DeathLinkSendProbability, 0);
 		}
+
+
+		private void ShuffleEnemySprites()
+        {
+			EnemySpriteMapping = [];
+            long shuffleEnemySprites = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ShuffleEnemySprites, 0);
+			List<int> enemyEntityIDs = [
+				GGConstants.ByteCodes.Entities.Ball,
+				GGConstants.ByteCodes.Entities.Bug,
+				GGConstants.ByteCodes.Entities.BlueTank,
+				GGConstants.ByteCodes.Entities.Glider,
+				GGConstants.ByteCodes.Entities.Fireball,
+				GGConstants.ByteCodes.Entities.Teeth,
+				GGConstants.ByteCodes.Entities.Paramecium,
+				GGConstants.ByteCodes.Entities.Walker
+			];
+			List<int> shuffledEnemyIDs = [.. enemyEntityIDs];
+            if (shuffleEnemySprites == 1)
+            {
+                RandomNumberGenerator rng = new()
+                {
+                    Seed = Session.RoomState.Seed.Hash()
+                };
+
+				int n = shuffledEnemyIDs.Count;
+				while(n > 1)
+				{
+					n--;
+					int k = rng.RandiRange(0, n);
+					(shuffledEnemyIDs[k], shuffledEnemyIDs[n]) = (shuffledEnemyIDs[n], shuffledEnemyIDs[k]);
+				}
+            }
+			for(int i = 0; i < enemyEntityIDs.Count; i++)
+			{
+				EnemySpriteMapping[enemyEntityIDs[i]] = shuffledEnemyIDs[i];
+			}
+        }
 
 
 		private async Task ScoutAPLocations()
