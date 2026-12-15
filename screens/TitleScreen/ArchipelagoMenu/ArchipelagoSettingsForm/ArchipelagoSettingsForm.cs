@@ -38,6 +38,8 @@ public partial class ArchipelagoSettingsForm : Node2D
 
 	private OptionButton CruelTimeItemsInput;
 
+	private CheckButton ShuffleEnemySpritesInput;
+
 	private RichTextLabel HelpText;
 
 	private DialogWindow2 DialogWindow2;
@@ -125,11 +127,15 @@ public partial class ArchipelagoSettingsForm : Node2D
 			DLReceiveProbabilityInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.DeathlinkReceiveProb);
 			DLReceiveProbabilityInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
-			CruelTimeItemsInput = (OptionButton)formContainer.GetNode(nameof(CruelTimeItemsInput));
+			CruelTimeItemsInput = (OptionButton)formContainer.GetNode("Row0/CruelTimeItems/CruelTimeItemsInput");
 			CruelTimeItemsInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.CruelTimeItems);
 			CruelTimeItemsInput.FocusExited += OnRemoveHelpText;
 
-			HelpText = (RichTextLabel)GetNode(nameof(HelpText));
+			ShuffleEnemySpritesInput = (CheckButton)formContainer.GetNode("Row0/ShuffleEnemySpritesInput");
+			ShuffleEnemySpritesInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.ShuffleEnemySprites);
+			ShuffleEnemySpritesInput.FocusExited += OnRemoveHelpText;
+
+            HelpText = (RichTextLabel)GetNode(nameof(HelpText));
 			HelpText.BbcodeEnabled = true;
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
@@ -299,6 +305,8 @@ public partial class ArchipelagoSettingsForm : Node2D
 			int cruelTimeItemsIndex = CruelTimeItemsInput.Selected;
 			string cruelTimeItems = CruelTimeItemsInput.GetItemText(cruelTimeItemsIndex);
 
+			bool shuffleEnemySprites = ShuffleEnemySpritesInput.ButtonPressed;
+
 			#endregion
 
 			#region Write file
@@ -318,6 +326,7 @@ public partial class ArchipelagoSettingsForm : Node2D
 				$"  death_link_send_probability: {deathLinkSendProbability}",
 				$"  death_link_receive_probability: {deathLinkReceiveProbability}",
 				$"  cruel_time_items: {cruelTimeItems.ToLower()}",
+				$"  shuffle_enemy_sprites: {shuffleEnemySprites}",
 
 				// TODO Regular Archipelago settings
 				$"  progression_balancing: normal",

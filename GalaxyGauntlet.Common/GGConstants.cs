@@ -129,6 +129,13 @@ namespace GalaxyGauntlet.Common
                 string.Empty,
                 "If enabled, Time Bonus and Time Penalty items will affect the timer on levels without a time limit."
             ]);
+
+
+            public static readonly string ShuffleEnemySprites = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Shuffle Enemy Sprites[/color][/b]",
+                string.Empty,
+                "If enabled, enemies will be disguised as other enemies. This is visual only and does not affect the enemy's behavior."
+            ]);
         }
 
 

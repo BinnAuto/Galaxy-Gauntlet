@@ -338,7 +338,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 focus_neighbor_top = NodePath("../../../FillerModifiers/AsItems/Input")
 focus_neighbor_right = NodePath("../../ReceiveProbability/Input")
-focus_neighbor_bottom = NodePath("../../../CruelTimeItemsInput")
+focus_neighbor_bottom = NodePath("../../../Row0/CruelTimeItems/CruelTimeItemsInput")
 focus_next = NodePath("../../ReceiveProbability/Input")
 focus_previous = NodePath("../../../FillerModifiers/AsTraps/Input")
 suffix = "%"
@@ -358,8 +358,8 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 focus_neighbor_left = NodePath("../../SendProbability/Input")
 focus_neighbor_top = NodePath("../../../FillerModifiers/AsTraps/Input")
-focus_neighbor_bottom = NodePath("../../../CruelTimeItemsInput")
-focus_next = NodePath("../../../CruelTimeItemsInput")
+focus_neighbor_bottom = NodePath("../../../Row0/CruelTimeItems/CruelTimeItemsInput")
+focus_next = NodePath("../../../Row0/CruelTimeItems/CruelTimeItemsInput")
 focus_previous = NodePath("../../SendProbability/Input")
 suffix = "%"
 
@@ -369,18 +369,25 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 metadata/_edit_use_anchors_ = true
 
-[node name="CruelTimeItems" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=2064828747]
+[node name="Row0" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=338180998]
+layout_mode = 2
+
+[node name="CruelTimeItems" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/Row0" unique_id=551565727]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CruelTimeItems" type="Label" parent="Form/ScrollContainer/FormContainer/Row0/CruelTimeItems" unique_id=2064828747]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Cruel Time Items"
 metadata/_edit_use_anchors_ = true
 
-[node name="CruelTimeItemsInput" type="OptionButton" parent="Form/ScrollContainer/FormContainer" unique_id=145188875]
+[node name="CruelTimeItemsInput" type="OptionButton" parent="Form/ScrollContainer/FormContainer/Row0/CruelTimeItems" unique_id=145188875]
 layout_mode = 2
-focus_neighbor_top = NodePath("../DeathLink/SendProbability/Input")
-focus_next = NodePath("../Names/SlotName/Input")
-focus_previous = NodePath("../DeathLink/ReceiveProbability/Input")
+focus_neighbor_top = NodePath("../../../DeathLink/SendProbability/Input")
+focus_next = NodePath("../../../Names/SlotName/Input")
+focus_previous = NodePath("../../../DeathLink/ReceiveProbability/Input")
 selected = 0
 item_count = 3
 popup/item_0/text = "Random"
@@ -391,6 +398,12 @@ popup/item_1/icon = SubResource("AtlasTexture_25sbi")
 popup/item_1/id = 1
 popup/item_2/text = "Disabled"
 popup/item_2/id = 2
+
+[node name="ShuffleEnemySpritesInput" type="CheckButton" parent="Form/ScrollContainer/FormContainer/Row0" unique_id=164293454]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Shuffle Enemy Sprites"
 
 [node name="_blank06" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=558360153]
 layout_mode = 2
