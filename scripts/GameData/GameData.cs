@@ -348,12 +348,12 @@ namespace GalaxyGauntlet.scripts
 		{
 			switch (itemName)
 			{
-				case GGConstants.Archipelago.TrapNames.ConfusionTrap:
+				case GGConstants.Archipelago.TrapNames.Confusion:
 					RandomNumberGenerator rng = new();
 					Level.ConfusionTimer = rng.RandiRange(20, 40);
 					break;
 
-				case GGConstants.Archipelago.TrapNames.DispatchTrap:
+				case GGConstants.Archipelago.TrapNames.Dispatch:
 					Level.PopulateDispatchMessages();
 					break;
 
@@ -387,15 +387,15 @@ namespace GalaxyGauntlet.scripts
 					Level.Timer -= 10;
 					break;
 
-				case GGConstants.Archipelago.TrapNames.WalkerTrap:
+				case GGConstants.Archipelago.TrapNames.Walker:
 					Map.AddCreatureAtRandom(new LynxWalkerCreature2(Vector2I.Zero));
 					break;
 
-				case GGConstants.Archipelago.TrapNames.BlobTrap:
+				case GGConstants.Archipelago.TrapNames.Blob:
 					Map.AddCreatureAtRandom(new LynxBlobCreature2(Vector2I.Zero));
 					break;
 
-				case GGConstants.Archipelago.TrapNames.TeethTrap:
+				case GGConstants.Archipelago.TrapNames.Teeth:
 					Map.AddCreatureAtRandom(new LynxTeethCreature2(Vector2I.Zero));
 					break;
 
@@ -403,7 +403,7 @@ namespace GalaxyGauntlet.scripts
 					Level.MapViewportSize = Mathf.Min(15, Level.MapViewportSize + 6);
 					break;
 
-				case GGConstants.Archipelago.TrapNames.SmallMapTrap:
+				case GGConstants.Archipelago.TrapNames.SmallMap:
 					Level.MapViewportSize = Mathf.Max(5, Level.MapViewportSize - 4);
 					break;
 

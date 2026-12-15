@@ -9,7 +9,8 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             GGLogger.LogToFile("Creating options.py...");
             List<string> fileLines = [
                 "from dataclasses import dataclass",
-                "from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle",
+                "from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle, OptionCounter",
+                "from .items import extra_items, trap_items",
                 "",
                 "class PlayerSpriteOption(Choice):",
                 "    \"\"\"",
@@ -123,8 +124,28 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "    \"\"\"",
                 "    display_name = \"Shuffle Enemy Sprites\"",
                 "",
-            ];
-            fileLines.AddRange([
+                "class TrapDistribution(OptionCounter):",
+                "    internal_name = \"trap_distribution\"",
+                "    display_name = \"Trap Distribution\"",
+                "    min = 0",
+                "    max = 1000",
+                "    valid_keys = frozenset(trap_items.keys())",
+                "    default = {",
+                "        trap: 1",
+                "        for trap in trap_items.keys()",
+                "    }",
+                "",
+                "class ItemDistribution(OptionCounter):",
+                "    internal_name = \"item_distribution\"",
+                "    display_name = \"Item Distribution\"",
+                "    min = 0",
+                "    max = 1000",
+                "    valid_keys = frozenset(extra_items.keys())",
+                "    default = {",
+                "        item: 1",
+                "        for item in extra_items.keys()",
+                "    }",
+                "",
                 "@dataclass",
                 $"class {ClassPrefix}Options(PerGameCommonOptions):",
                 $"    {GGConstants.Archipelago.SlotDataKeys.PlayerSprite}: PlayerSpriteOption",
@@ -137,8 +158,10 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    {GGConstants.Archipelago.SlotDataKeys.CruelTimeItems}: CruelTimeItems",
                 $"    {GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay}: ChipLocationDisplayOption",
                 $"    {GGConstants.Archipelago.SlotDataKeys.MaximumChipLocationsPerLevel}: MaximumChipLocationsPerLevel",
-                $"    {GGConstants.Archipelago.SlotDataKeys.ShuffleEnemySprites}: ShuffleEnemySprites"
-            ]);
+                $"    {GGConstants.Archipelago.SlotDataKeys.ShuffleEnemySprites}: ShuffleEnemySprites",
+                $"    trap_distribution: TrapDistribution",
+                $"    item_distribution: ItemDistribution"
+            ];
 
             WriteFileContents("options.py", fileLines);
             GGLogger.LogToFile("File created");
