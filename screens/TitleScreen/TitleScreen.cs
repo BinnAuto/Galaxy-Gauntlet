@@ -3,11 +3,14 @@ using GalaxyGauntlet.scripts.SaveData;
 
 public partial class TitleScreen : Node2D
 {
+	[Export]
 	private TitleMenu2 TitleMenu;
 
-	private SettingsMenu2 SettingsMenu;
+    [Export]
+    private SettingsMenu2 SettingsMenu;
 
-	private ArchipelagoMenu2 ArchipelagoMenu;
+    [Export]
+    private ArchipelagoMenu2 ArchipelagoMenu;
 
 	private int ActiveMenuIndex = 0;
 
@@ -27,13 +30,10 @@ public partial class TitleScreen : Node2D
 			GameData.Initialize(DefaultScreenSize);
 			SetWindowSize();
 
-			TitleMenu = (TitleMenu2)GetNode(nameof(TitleMenu));
 			TitleMenu.OnMenuChange += OnSetMenuIndex;
 
-			SettingsMenu = (SettingsMenu2)GetNode(nameof(SettingsMenu));
 			SettingsMenu.OnMenuChange += OnSetMenuIndex;
 
-			ArchipelagoMenu = (ArchipelagoMenu2)GetNode(nameof(ArchipelagoMenu));
 			ArchipelagoMenu.OnMenuChange += OnSetMenuIndex;
 
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(TitleScreen)} scene.");

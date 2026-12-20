@@ -23,16 +23,14 @@ public partial class UISlider : Node2D
 	[Export]
 	private string ValueLabelSuffix = string.Empty;
 
-	#endregion
-
-
-	#region Child Nodes
-
+	[Export]
 	private Label TitleLabel;
 
-	private HSlider Slider;
+    [Export]
+    private HSlider Slider;
 
-	private Label ValueLabel;
+    [Export]
+    private Label ValueLabel;
 
 	#endregion
 
@@ -85,10 +83,8 @@ public partial class UISlider : Node2D
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(UISlider)} prefab...");
-			TitleLabel = (Label)GetNode(nameof(TitleLabel));
 			TitleLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString(LabelText);
 
-			Slider = (HSlider)GetNode(nameof(Slider));
 			Slider.MinValue = Minimum;
 			Slider.MaxValue = Maximum;
 			Slider.Step = Step;
@@ -96,7 +92,6 @@ public partial class UISlider : Node2D
 			Slider.DragStarted += OnDragStart;
 			Slider.DragEnded += OnDragEnded;
 
-			ValueLabel = (Label)GetNode(nameof(ValueLabel));
 			ValueLabel.Text = $"{Slider.Value}";
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(UISlider)} prefab.");
 		}

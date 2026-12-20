@@ -7,8 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://bwojv6t5j1nxu" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoMenu.tscn" id="7_mqb86"]
 [ext_resource type="PackedScene" uid="uid://v3ubcpqlnx7o" path="res://prefabs/SettingsMenu/SettingsMenu.tscn" id="7_uow2s"]
 
-[node name="TitleScreen" type="Node2D" unique_id=2080773549]
+[node name="TitleScreen" type="Node2D" unique_id=2080773549 node_paths=PackedStringArray("TitleMenu", "SettingsMenu", "ArchipelagoMenu")]
 script = ExtResource("1_3uaeq")
+TitleMenu = NodePath("TitleMenu")
+SettingsMenu = NodePath("SettingsMenu")
+ArchipelagoMenu = NodePath("ArchipelagoMenu")
 
 [node name="Background" parent="." unique_id=2060105820 instance=ExtResource("2_dvbc1")]
 

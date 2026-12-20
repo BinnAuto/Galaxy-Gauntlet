@@ -8,29 +8,50 @@ public partial class GameplayScreen : Node
 {
 	private bool DebugMode = false;
 
+	[Export]
+	private Sprite2D HudSprite;
+
+    [Export]
 	private MapDisplay2 MapDisplay2;
 
-	private DialogWindow2 DialogWindow2;
+    [Export]
+    private DialogWindow2 DialogWindow2;
 
-	private Label LevelName;
+    [Export]
+    private Label LevelName;
 
-	private Label StepOffset;
+    [Export]
+    private Label StepOffset;
 
-	private RichTextLabel HintLabel;
+    [Export]
+    private RichTextLabel HintLabel;
 
-	private Node2D DebugDisplay;
+    [Export]
+    private Node2D DebugDisplay;
 
-	private Label ChipTick;
+    [Export]
+    private Label ChipTick;
 
-	private Label GameTick;
+    [Export]
+    private Label GameTick;
 
-	private Sprite2D AcceptingInput;
+    [Export]
+    private Sprite2D AcceptingInput;
 
-	private DigitDisplay ChipCountDisplay;
+	[Export]
+	private AnimatedSprite2D ChipIcon;
 
-	private DigitDisplay TimerDisplay;
+    [Export]
+    private DigitDisplay ChipCountDisplay;
 
-	private PauseScreen PauseScreen;
+	[Export]
+	private AnimatedSprite2D TimerIcon;
+
+    [Export]
+    private DigitDisplay TimerDisplay;
+
+    [Export]
+    private PauseScreen PauseScreen;
 
 
 	#region Godot Overrides
@@ -40,34 +61,17 @@ public partial class GameplayScreen : Node
 		try
 		{
 			GGLogger.LogToFile($"Readying {nameof(GameplayScreen)} scene...");
-			MapDisplay2 = (MapDisplay2)GetNode(nameof(MapDisplay2));
-
-			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
-
-			LevelName = (Label)GetNode(nameof(LevelName));
-
-			var hud = GetNode("HUD");
-			Sprite2D HudSprite = (Sprite2D)GetNode(nameof(HudSprite));
+			
 			HudSprite.Texture = GameData.CustomContent.HudTexture;
 
-			StepOffset = (Label)hud.GetNode(nameof(StepOffset));
-
-			HintLabel = (RichTextLabel)hud.GetNode(nameof(HintLabel));
 			HintLabel.Visible = false;
 
-			AnimatedSprite2D ChipIcon = (AnimatedSprite2D)hud.GetNode(nameof(ChipIcon));
 			ChipIcon.SpriteFrames = GameData.CustomContent.SpriteFrames;
 			ChipIcon.Frame = GGConstants.SpriteFrameIndexes.Chip;
 
-			ChipCountDisplay = (DigitDisplay)hud.GetNode(nameof(ChipCountDisplay));
-
-			AnimatedSprite2D TimerIcon = (AnimatedSprite2D)hud.GetNode(nameof(TimerIcon));
 			TimerIcon.SpriteFrames = GameData.CustomContent.SpriteFrames;
 			TimerIcon.Frame = GGConstants.SpriteFrameIndexes.TimeToggle;
 			
-			TimerDisplay = (DigitDisplay)hud.GetNode(nameof(TimerDisplay));
-
-			PauseScreen = (PauseScreen)GetNode(nameof(PauseScreen));
 			PauseScreen.OnExit += async () => await OnExit();
 			PauseScreen.OnRestart += RestartLevel;
 
@@ -76,10 +80,6 @@ public partial class GameplayScreen : Node
 			GameData.Level.Timer = GameData.Map.TimeLimit + 0.99999;
 			UpdateLabels();
 
-			DebugDisplay = (Node2D)GetNode(nameof(DebugDisplay));
-			ChipTick = (Label)DebugDisplay.GetNode(nameof(ChipTick));
-			GameTick = (Label)DebugDisplay.GetNode(nameof(GameTick));
-			AcceptingInput = (Sprite2D)DebugDisplay.GetNode(nameof(AcceptingInput));
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(GameplayScreen)} scene.");
 		}
 		catch (Exception e)

@@ -27,8 +27,29 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0, 0, 0, 0.8627451)
 
-[node name="ArchipelagoSettingsForm" type="Node2D" unique_id=1241673755]
+[node name="ArchipelagoSettingsForm" type="Node2D" unique_id=1241673755 node_paths=PackedStringArray("CreateButton", "OutputButton", "CancelButton", "SlotNameInput", "GameNameInput", "ScoreGoalInput", "LevelCompletionGoalInput", "AddAlphabetItemsInput", "AccessibleMenusInput", "AlphabetGoalInput", "ChipLocationsPerLevelInput", "ChipLocationDisplayInput", "PlayerSpriteInput", "PropOfFillerAsItemsInput", "PropOfFillerAsTrapsInput", "DLSendProbabilityInput", "DLReceiveProbabilityInput", "CruelTimeItemsInput", "ShuffleEnemySpritesInput", "HelpText", "DialogWindow2")]
 script = ExtResource("1_jre0s")
+CreateButton = NodePath("CreateButton")
+OutputButton = NodePath("OutputButton")
+CancelButton = NodePath("CancelButton")
+SlotNameInput = NodePath("Form/ScrollContainer/FormContainer/Names/SlotName/Input")
+GameNameInput = NodePath("Form/ScrollContainer/FormContainer/Names/GameName/Input")
+ScoreGoalInput = NodePath("Form/ScrollContainer/FormContainer/Goals/ScoreGoal/Input")
+LevelCompletionGoalInput = NodePath("Form/ScrollContainer/FormContainer/Goals/LevelCompletionGoal/Input")
+AddAlphabetItemsInput = NodePath("Form/ScrollContainer/FormContainer/AlphabetRando/AddAlphabetItems/AddAlphabetItemsInput")
+AccessibleMenusInput = NodePath("Form/ScrollContainer/FormContainer/AlphabetRando/AccessibleAlphabetRando/AccessibleMenusInput")
+AlphabetGoalInput = NodePath("Form/ScrollContainer/FormContainer/AlphabetGoalInput")
+ChipLocationsPerLevelInput = NodePath("Form/ScrollContainer/FormContainer/ChipLocationsPerLevelInput")
+ChipLocationDisplayInput = NodePath("Form/ScrollContainer/FormContainer/DisplaySettings/ChipLocationDisplay/Input")
+PlayerSpriteInput = NodePath("Form/ScrollContainer/FormContainer/DisplaySettings/PlayerSprite/Input")
+PropOfFillerAsItemsInput = NodePath("Form/ScrollContainer/FormContainer/FillerModifiers/AsItems/Input")
+PropOfFillerAsTrapsInput = NodePath("Form/ScrollContainer/FormContainer/FillerModifiers/AsTraps/Input")
+DLSendProbabilityInput = NodePath("Form/ScrollContainer/FormContainer/DeathLink/SendProbability/Input")
+DLReceiveProbabilityInput = NodePath("Form/ScrollContainer/FormContainer/DeathLink/ReceiveProbability/Input")
+CruelTimeItemsInput = NodePath("Form/ScrollContainer/FormContainer/Row0/CruelTimeItems/CruelTimeItemsInput")
+ShuffleEnemySpritesInput = NodePath("Form/ScrollContainer/FormContainer/Row0/ShuffleEnemySpritesInput")
+HelpText = NodePath("HelpText")
+DialogWindow2 = NodePath("DialogWindow2")
 
 [node name="InputBlocker" type="Button" parent="." unique_id=1512608558]
 modulate = Color(1, 1, 1, 0)
@@ -147,7 +168,6 @@ focus_neighbor_bottom = NodePath("../../../Goals/LevelCompletionGoal/Input")
 focus_next = NodePath("../../../Goals/ScoreGoal/Input")
 focus_previous = NodePath("../../SlotName/Input")
 text = "Chip's Challenge"
-max_length = 16
 metadata/_edit_use_anchors_ = true
 
 [node name="_blank00" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1901325037]

@@ -5,12 +5,13 @@
 [ext_resource type="StyleBox" uid="uid://dhoqfgal04ahv" path="res://styles/button_hover_style.tres" id="3_fsmop"]
 [ext_resource type="StyleBox" uid="uid://b42mxcwhl5h20" path="res://styles/button_pressed_style.tres" id="3_tlk6o"]
 
-[node name="UIButton" type="Control" unique_id=1721704438]
+[node name="UIButton" type="Control" unique_id=1721704438 node_paths=PackedStringArray("Button")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 8.0
 offset_bottom = 8.0
 script = ExtResource("1_fsmop")
+Button = NodePath("Button")
 
 [node name="Button" type="Button" parent="." unique_id=153546846]
 layout_mode = 0

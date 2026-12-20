@@ -23,8 +23,23 @@ font_color = Color(1, 0.977, 0.31, 1)
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
-[node name="GameplayScreen" type="Node2D" unique_id=43287349]
+[node name="GameplayScreen" type="Node2D" unique_id=43287349 node_paths=PackedStringArray("HudSprite", "MapDisplay2", "DialogWindow2", "LevelName", "StepOffset", "HintLabel", "DebugDisplay", "ChipTick", "GameTick", "AcceptingInput", "ChipIcon", "ChipCountDisplay", "TimerIcon", "TimerDisplay", "PauseScreen")]
 script = ExtResource("1_ed854")
+HudSprite = NodePath("HudSprite")
+MapDisplay2 = NodePath("MapDisplay2")
+DialogWindow2 = NodePath("DialogWindow2")
+LevelName = NodePath("LevelName")
+StepOffset = NodePath("HUD/StepOffset")
+HintLabel = NodePath("HUD/HintLabel")
+DebugDisplay = NodePath("DebugDisplay")
+ChipTick = NodePath("DebugDisplay/ChipTick")
+GameTick = NodePath("DebugDisplay/GameTick")
+AcceptingInput = NodePath("DebugDisplay/AcceptingInput")
+ChipIcon = NodePath("HUD/ChipIcon")
+ChipCountDisplay = NodePath("HUD/ChipCountDisplay")
+TimerIcon = NodePath("HUD/TimerIcon")
+TimerDisplay = NodePath("HUD/TimerDisplay")
+PauseScreen = NodePath("PauseScreen")
 
 [node name="Background" parent="." unique_id=2060105820 instance=ExtResource("2_bhtuf")]
 

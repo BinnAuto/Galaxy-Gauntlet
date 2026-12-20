@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bk0qd6xu6kkxr" path="res://prefabs/DigitDisplay/DigitDisplay.cs" id="1_ymu52"]
 
-[node name="DigitDisplay" type="Node2D" unique_id=1030589051]
+[node name="DigitDisplay" type="Node2D" unique_id=1030589051 node_paths=PackedStringArray("Digits")]
 script = ExtResource("1_ymu52")
+Digits = [NodePath("Hundreds"), NodePath("Tens"), NodePath("Ones")]
 
 [node name="Hundreds" type="AnimatedSprite2D" parent="." unique_id=1272429532]
 texture_filter = 1

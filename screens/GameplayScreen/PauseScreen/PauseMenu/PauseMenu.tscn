@@ -12,8 +12,15 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0, 0, 0, 0.8627451)
 
-[node name="PauseMenu" type="Node2D" unique_id=1036248012]
+[node name="PauseMenu" type="Node2D" unique_id=1036248012 node_paths=PackedStringArray("PausedLabel", "ResumeButton", "RestartButton", "SettingsButton", "ExitButton", "DialogWindow2", "HelpText")]
 script = ExtResource("1_g5tsh")
+PausedLabel = NodePath("PausedLabel")
+ResumeButton = NodePath("ResumeButton")
+RestartButton = NodePath("RestartButton")
+SettingsButton = NodePath("SettingsButton")
+ExitButton = NodePath("ExitButton")
+DialogWindow2 = NodePath("DialogWindow2")
+HelpText = NodePath("HelpText")
 
 [node name="PausedLabel" type="Label" parent="." unique_id=1983746921]
 offset_left = 289.0

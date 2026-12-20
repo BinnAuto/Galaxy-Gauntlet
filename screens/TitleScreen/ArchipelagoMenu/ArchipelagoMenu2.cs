@@ -5,17 +5,23 @@ using System.Security.Cryptography;
 
 public partial class ArchipelagoMenu2 : Node2D
 {
+	[Export]
 	private DialogWindow2 DialogWindow2;
 
-	private ArchipelagoConnectForm ArchipelagoConnectForm;
+    [Export]
+    private ArchipelagoConnectForm ArchipelagoConnectForm;
 
-	private ArchipelagoSettingsForm ArchipelagoSettingsForm;
+    [Export]
+    private ArchipelagoSettingsForm ArchipelagoSettingsForm;
 
-	private UIButton BuildSettingsButton;
+    [Export]
+    private UIButton BuildSettingsButton;
 
-	private UIButton ConnectButton;
+    [Export]
+    private UIButton ConnectButton;
 
-	private UIButton BackButton;
+    [Export]
+    private UIButton BackButton;
 
 
 	#region Delegates and Events
@@ -35,24 +41,17 @@ public partial class ArchipelagoMenu2 : Node2D
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(ArchipelagoMenu2)} prefab...");
 
-			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
-
-			ArchipelagoConnectForm = (ArchipelagoConnectForm)GetNode(nameof(ArchipelagoConnectForm));
 			ArchipelagoConnectForm.Visible = false;
 			ArchipelagoConnectForm.Connected += OnArchipelagoConnected;
 			ArchipelagoConnectForm.Cancelled += OnArchipelagoCancel;
 
-			ArchipelagoSettingsForm = (ArchipelagoSettingsForm)GetNode(nameof(ArchipelagoSettingsForm));
 			ArchipelagoSettingsForm.Visible = false;
 			ArchipelagoSettingsForm.Cancelled += OnCloseArchipelagoSettings;
 
-			BuildSettingsButton = (UIButton)GetNode(nameof(BuildSettingsButton));
 			BuildSettingsButton.Pressed += OnBuildSettings;
 
-			ConnectButton = (UIButton)GetNode(nameof(ConnectButton));
 			ConnectButton.Pressed += OnConnect;
 
-			BackButton = (UIButton)GetNode(nameof(BackButton));
 			BackButton.Pressed += OnBack;
 
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(ArchipelagoMenu2)} prefab.");

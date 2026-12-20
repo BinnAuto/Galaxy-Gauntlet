@@ -8,11 +8,14 @@ public enum DialogButtonType
 
 public partial class DialogWindow2 : Node2D
 {
-	private Button InputBlocker;
+    [Export]
+    private Button InputBlocker;
 
-	private AcceptDialog OKDialog;
+    [Export]
+    private AcceptDialog OKDialog;
 
-	private ConfirmationDialog YesNoDialog;
+    [Export]
+    private ConfirmationDialog YesNoDialog;
 
 
 	#region Delegates and Events
@@ -34,14 +37,7 @@ public partial class DialogWindow2 : Node2D
 	{
 		try
 		{
-
 			GGLogger.DebugLogToFile($"Readying {nameof(DialogWindow2)} prefab.");
-			InputBlocker = (Button)GetNode(nameof(InputBlocker));
-
-			OKDialog = (AcceptDialog)GetNode(nameof(OKDialog));
-
-			YesNoDialog = (ConfirmationDialog)GetNode(nameof(YesNoDialog));
-
 			var normalButtonStyle = (StyleBox)GD.Load("res://styles/button_style.tres");
 			var hoveredButtonStyle = (StyleBox)GD.Load("res://styles/button_hover_style.tres");
 			var pressedButtonStyle = (StyleBox)GD.Load("res://styles/button_pressed_style.tres");
@@ -81,10 +77,11 @@ public partial class DialogWindow2 : Node2D
 			noButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
 			noButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
 			noButton.AddThemeColorOverride("font_color", Godot.Color.Color8(0, 0, 0, 255));
+            GGLogger.DebugLogToFile($"Successfully readied {nameof(DialogWindow2)} prefab.");
         }
         catch (Exception error)
         {
-            GGLogger.LogException($"Error occurred while readying {nameof(DialogWindow2)} scene", error);
+            GGLogger.LogException($"Error occurred while readying {nameof(DialogWindow2)} prefab", error);
         }
     }
 

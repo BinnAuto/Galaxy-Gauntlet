@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://bhyr1w6p0afqo" path="res://prefabs/DialogWindow2/DialogWindow2.cs" id="1_t0hj0"]
 [ext_resource type="StyleBox" uid="uid://c2aqfpbc0gmio" path="res://styles/dialog_window_content_style.tres" id="2_r0wbn"]
 
-[node name="DialogWindow2" type="Node2D" unique_id=1309426340]
+[node name="DialogWindow2" type="Node2D" unique_id=1309426340 node_paths=PackedStringArray("InputBlocker", "OKDialog", "YesNoDialog")]
 visible = false
 script = ExtResource("1_t0hj0")
+InputBlocker = NodePath("InputBlocker")
+OKDialog = NodePath("OKDialog")
+YesNoDialog = NodePath("YesNoDialog")
 
 [node name="InputBlocker" type="Button" parent="." unique_id=318729437]
 visible = false

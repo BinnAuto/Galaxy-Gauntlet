@@ -4,35 +4,50 @@ using System.Threading.Tasks;
 
 public partial class LevelSelect : Node2D
 {
+	[Export]
 	private GridContainer GridContainer;
 
-	private UIButton ReloadButton;
+    [Export]
+    private UIButton ReloadButton;
 
-	private UIButton BackButton;
+    [Export]
+    private UIButton BackButton;
 
-	private UIButton AlphabetGoalButton;
+    [Export]
+    private UIButton AlphabetGoalButton;
 
+    [Export]
     private DialogWindow2 DialogWindow2;
 
-	private LineEdit LevelSearch;
+    [Export]
+    private LineEdit LevelSearch;
 
-	private Button ButtonRef;
+    [Export]
+    private Button ButtonRef;
 
-	private Node2D ArchipelagoDisplay;
+    [Export]
+    private Node2D ArchipelagoDisplay;
 
-	private Label TotalScoreLabel;
+    [Export]
+    private Label TotalScoreLabel;
 
-	private Label TotalScore;
+    [Export]
+    private Label TotalScore;
 
+    [Export]
     private Label LevelsCompletedLabel;
 
+    [Export]
     private Label LevelsCompleted;
 
-	private Label UnlockedItems;
+    [Export]
+    private Label UnlockedItems;
 
-	private Label IncomingItems;
+    [Export]
+    private Label IncomingItems;
 
-	private CheckButton HideCompletedLevels;
+    [Export]
+    private CheckButton HideCompletedLevels;
 
 
     #region Godot Overrides
@@ -42,53 +57,32 @@ public partial class LevelSelect : Node2D
 		try
 		{
 			GGLogger.LogToFile($"Readying {nameof(LevelSelect)} scene...");
-			Node Control = GetNode(nameof(Control));
-			ScrollContainer ScrollContainer = (ScrollContainer)Control.GetNode(nameof(ScrollContainer));
-			GridContainer = (GridContainer)ScrollContainer.GetNode(nameof(GridContainer));
-
-			LevelSearch = (LineEdit)Control.GetNode(nameof(LevelSearch));
+			
 			LevelSearch.PlaceholderText = "🔍" + GameData.Archipelago.AlphabetRandoString(" Search levels");
 			LevelSearch.TextChanged += OnSearchLevels;
 
-            ButtonRef = (Button)GetNode(nameof(ButtonRef));
-
-			ReloadButton = (UIButton)GetNode(nameof(ReloadButton));
-			ReloadButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Reload Levels");
+            ReloadButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Reload Levels");
 			ReloadButton.Pressed += BuildButtonList;
 			
-			BackButton = (UIButton)GetNode(nameof(BackButton));
 			BackButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Back");
 			BackButton.Pressed += async () => await ConfirmToTitleScreen();
 
-			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 			DialogWindow2.Visible = false;
 
-			ArchipelagoDisplay = (Node2D)GetNode(nameof(ArchipelagoDisplay));
-
-			TotalScoreLabel = (Label)ArchipelagoDisplay.GetNode(nameof(TotalScoreLabel));
 			TotalScoreLabel.Text = GameData.Archipelago.AlphabetRandoString("Total Score");
 
-            TotalScore = (Label)ArchipelagoDisplay.GetNode(nameof(TotalScore));
+            LevelsCompletedLabel.Text = GameData.Archipelago.AlphabetRandoString("Levels Completed");
 
-			LevelsCompletedLabel = (Label)ArchipelagoDisplay.GetNode(nameof(LevelsCompletedLabel));
-			LevelsCompletedLabel.Text = GameData.Archipelago.AlphabetRandoString("Levels Completed");
-
-            LevelsCompleted = (Label)ArchipelagoDisplay.GetNode(nameof(LevelsCompleted));
-
-			AlphabetGoalButton = (UIButton)ArchipelagoDisplay.GetNode(nameof(AlphabetGoalButton));
-			AlphabetGoalButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("View Alphabet Goal");
+            AlphabetGoalButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("View Alphabet Goal");
 			AlphabetGoalButton.Pressed += OnShowAlphabetGoal;
 			AlphabetGoalButton.Visible = false == string.IsNullOrEmpty(GameData.Archipelago.AlphabetGoal);
 
-            HideCompletedLevels = (CheckButton)ArchipelagoDisplay.GetNode(nameof(HideCompletedLevels));
-			HideCompletedLevels.Text = GameData.Archipelago.AlphabetRandoString("Hide Completed Levels");
+            HideCompletedLevels.Text = GameData.Archipelago.AlphabetRandoString("Hide Completed Levels");
 			HideCompletedLevels.Toggled += OnHideCompletedLevels;
 			HideCompletedLevels.ButtonPressed = true;
 
-			UnlockedItems = (Label)ArchipelagoDisplay.GetNode("UnlockedItems/UnlockedItems");
 			UnlockedItems.Text = GameData.Archipelago.AlphabetRandoString("Unlocked Items");
 
-			IncomingItems = (Label)ArchipelagoDisplay.GetNode("IncomingItems/IncomingItems");
 			IncomingItems.Text = GameData.Archipelago.AlphabetRandoString("Incoming Items");
 
             BuildButtonList();

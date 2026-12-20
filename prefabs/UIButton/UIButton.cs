@@ -14,11 +14,7 @@ public partial class UIButton : Control
 	[Export]
 	public bool Enabled = true;
 
-	#endregion
-
-
-	#region Child Nodes
-
+	[Export]
 	private Button Button;
 
 	#endregion
@@ -48,7 +44,6 @@ public partial class UIButton : Control
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(UIButton)} prefab...");
-			Button = (Button)GetNode(nameof(Button));
 			SetButtonText(ButtonText);
 			Button.Pressed += OnButtonPressed;
 			Button.MouseEntered += OnButtonHovered;

@@ -5,9 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://cnyolcj4rfh3t" path="res://screens/GameplayScreen/PauseScreen/PauseMenu/PauseMenu.tscn" id="3_aqd2m"]
 [ext_resource type="PackedScene" uid="uid://v3ubcpqlnx7o" path="res://prefabs/SettingsMenu/SettingsMenu.tscn" id="3_ua5p7"]
 
-[node name="PauseScreen" type="Node2D" unique_id=1647767998]
+[node name="PauseScreen" type="Node2D" unique_id=1647767998 node_paths=PackedStringArray("PauseMenu", "SettingsMenu")]
 z_index = 100
 script = ExtResource("1_aqd2m")
+PauseMenu = NodePath("PauseMenu")
+SettingsMenu = NodePath("SettingsMenu")
 
 [node name="InputBlocker" type="Button" parent="." unique_id=139807376]
 modulate = Color(1, 1, 1, 0)

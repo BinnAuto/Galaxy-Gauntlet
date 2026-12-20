@@ -8,8 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://dc14hl73qasbl" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoSettingsForm/ArchipelagoSettingsForm.tscn" id="4_fhd0x"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="4_ue2up"]
 
-[node name="ArchipelagoMenu" type="Node2D" unique_id=1982779258]
+[node name="ArchipelagoMenu" type="Node2D" unique_id=1982779258 node_paths=PackedStringArray("DialogWindow2", "ArchipelagoConnectForm", "ArchipelagoSettingsForm", "BuildSettingsButton", "ConnectButton", "BackButton")]
 script = ExtResource("1_saha0")
+DialogWindow2 = NodePath("DialogWindow2")
+ArchipelagoConnectForm = NodePath("ArchipelagoConnectForm")
+ArchipelagoSettingsForm = NodePath("ArchipelagoSettingsForm")
+BuildSettingsButton = NodePath("BuildSettingsButton")
+ConnectButton = NodePath("ConnectButton")
+BackButton = NodePath("BackButton")
 
 [node name="ArchipelagoIcon" type="Sprite2D" parent="." unique_id=390054133]
 self_modulate = Color(1, 1, 1, 0.50980395)

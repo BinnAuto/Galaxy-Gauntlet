@@ -9,8 +9,16 @@
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
 
-[node name="TitleMenu" type="Node2D" unique_id=1382365126]
+[node name="TitleMenu" type="Node2D" unique_id=1382365126 node_paths=PackedStringArray("Version", "NewGameButton", "ContinueButton", "QuickPlayButton", "ArchipelagoButton", "SettingsButton", "ExitButton", "DialogWindow2")]
 script = ExtResource("1_d6b33")
+Version = NodePath("Version")
+NewGameButton = NodePath("NewGameButton")
+ContinueButton = NodePath("ContinueButton")
+QuickPlayButton = NodePath("QuickPlayButton")
+ArchipelagoButton = NodePath("ArchipelagoButton")
+SettingsButton = NodePath("SettingsButton")
+ExitButton = NodePath("ExitButton")
+DialogWindow2 = NodePath("DialogWindow2")
 
 [node name="TitleDisplay" parent="." unique_id=1036878921 instance=ExtResource("2_rfqyp")]
 

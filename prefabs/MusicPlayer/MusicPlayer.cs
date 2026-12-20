@@ -12,7 +12,7 @@ public partial class MusicPlayer : Node
 	[Export]
 	private bool LoopMusic = true;
 
-
+	[Export]
 	private AudioStreamPlayer2D Music;
 
 
@@ -22,7 +22,6 @@ public partial class MusicPlayer : Node
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(MusicPlayer)} prefab...");
-			Music = (AudioStreamPlayer2D)GetNode(nameof(Music));
 			if(false == LoopMusic)
 			{
 				Music.Finished += LoadMusic;

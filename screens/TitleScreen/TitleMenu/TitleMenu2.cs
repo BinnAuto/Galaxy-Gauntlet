@@ -6,21 +6,29 @@ using System.Security.Cryptography;
 
 public partial class TitleMenu2 : Node2D
 {
+	[Export]
 	private Label Version;
 
-	private UIButton NewGameButton;
+    [Export]
+    private UIButton NewGameButton;
 
-	private UIButton ContinueButton;
+    [Export]
+    private UIButton ContinueButton;
 
-	private UIButton QuickPlayButton;
+    [Export]
+    private UIButton QuickPlayButton;
 
-	private UIButton ArchipelagoButton;
+    [Export]
+    private UIButton ArchipelagoButton;
 
-	private UIButton SettingsButton;
+    [Export]
+    private UIButton SettingsButton;
 
-	private UIButton ExitButton;
+    [Export]
+    private UIButton ExitButton;
 
-	private DialogWindow2 DialogWindow2;
+    [Export]
+    private DialogWindow2 DialogWindow2;
 
 
 	#region Delegates and Events
@@ -40,29 +48,20 @@ public partial class TitleMenu2 : Node2D
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(TitleMenu2)} prefab...");
 
-			Version = (Label)GetNode(nameof(Version));
 			Version.Text = $"v{GGConstants.GameVersion.ToRawString()}";
 
-			NewGameButton = (UIButton)GetNode(nameof(NewGameButton));
 			NewGameButton.Pressed += OnNewGame;
 
-			ContinueButton = (UIButton)GetNode(nameof(ContinueButton));
 			ContinueButton.Pressed += OnContinueGame;
 			ContinueButton.Visible = false;
 
-			QuickPlayButton = (UIButton)GetNode(nameof(QuickPlayButton));
 			QuickPlayButton.Pressed += OnQuickPlay;
 
-			ArchipelagoButton = (UIButton)GetNode(nameof(ArchipelagoButton));
 			ArchipelagoButton.Pressed += OnArchipelago;
 
-			SettingsButton = (UIButton)GetNode(nameof(SettingsButton));
 			SettingsButton.Pressed += OnSettings;
 
-			ExitButton = (UIButton)GetNode(nameof(ExitButton));
 			ExitButton.Pressed += OnExit;
-
-			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(TitleMenu2)} prefab.");
 		}

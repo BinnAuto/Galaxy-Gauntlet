@@ -4,8 +4,16 @@
 [ext_resource type="Script" uid="uid://bcert83p1mrnt" path="res://screens/TitleScreen/ArchipelagoMenu/ArchipelagoConnectForm/ArchipelagoConnectForm.cs" id="1_3hfvw"]
 [ext_resource type="PackedScene" uid="uid://ctl3cqls4r1iw" path="res://prefabs/UIButton/UIButton.tscn" id="2_vuf2q"]
 
-[node name="ArchipelagoConnectForm" type="Node2D" unique_id=210946263]
+[node name="ArchipelagoConnectForm" type="Node2D" unique_id=210946263 node_paths=PackedStringArray("GameName", "Server", "Port", "SlotName", "Password", "ConnectButton", "CancelButton", "ErrorText")]
 script = ExtResource("1_3hfvw")
+GameName = NodePath("GameName/GameName")
+Server = NodePath("Server/Server")
+Port = NodePath("Port/Port")
+SlotName = NodePath("SlotName/SlotName")
+Password = NodePath("Password/Password")
+ConnectButton = NodePath("ConnectButton")
+CancelButton = NodePath("CancelButton")
+ErrorText = NodePath("ErrorText")
 
 [node name="InputBlocker" type="Button" parent="." unique_id=937363764]
 modulate = Color(1, 1, 1, 0)

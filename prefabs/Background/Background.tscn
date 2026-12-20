@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://dd3w2xk8oo7wk" path="res://prefabs/Background/Background.cs" id="1_dtjxq"]
 [ext_resource type="Texture2D" uid="uid://wdwnt3ql8cu8" path="res://images/background.png" id="2_c3fd5"]
 
-[node name="Background" type="Node2D" unique_id=2060105820]
+[node name="Background" type="Node2D" unique_id=2060105820 node_paths=PackedStringArray("Sprite")]
 script = ExtResource("1_dtjxq")
+Sprite = NodePath("Background")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1881359236]
+[node name="Background" type="Sprite2D" parent="." unique_id=1881359236]
 texture = ExtResource("2_c3fd5")
 centered = false

@@ -12,33 +12,47 @@ public partial class ItemDisplay : Node
 	[Export]
 	private DisplayMode DisplayMode;
 
+    [Export]
 	private AnimatedSprite2D RedKey;
 
-	private Label RedKeyCount;
+    [Export]
+    private Label RedKeyCount;
 
-	private AnimatedSprite2D BlueKey;
+    [Export]
+    private AnimatedSprite2D BlueKey;
 
-	private Label BlueKeyCount;
+    [Export]
+    private Label BlueKeyCount;
 
-	private AnimatedSprite2D YellowKey;
+    [Export]
+    private AnimatedSprite2D YellowKey;
 
-	private Label YellowKeyCount;
+    [Export]
+    private Label YellowKeyCount;
 
-	private AnimatedSprite2D GreenKey;
+    [Export]
+    private AnimatedSprite2D GreenKey;
 
-	private Label GreenKeyCount;
+    [Export]
+    private Label GreenKeyCount;
 
-	private AnimatedSprite2D IceSkates;
+    [Export]
+    private AnimatedSprite2D IceSkates;
 
-	private AnimatedSprite2D SuctionBoots;
+    [Export]
+    private AnimatedSprite2D SuctionBoots;
 
-	private AnimatedSprite2D FireBoots;
+    [Export]
+    private AnimatedSprite2D FireBoots;
 
-	private AnimatedSprite2D Flippers;
+    [Export]
+    private AnimatedSprite2D Flippers;
 
-	private AnimatedSprite2D SecretEye;
+    [Export]
+    private AnimatedSprite2D SecretEye;
 
-	private AnimatedSprite2D Helmet;
+    [Export]
+    private AnimatedSprite2D Helmet;
 
 	private Godot.Color UnlockedModulateColor = Godot.Color.Color8(255, 255, 255, 255);
 
@@ -52,65 +66,51 @@ public partial class ItemDisplay : Node
         try
         {
             GGLogger.DebugLogToFile($"Readying {nameof(ItemDisplay)} prefab...");
-            RedKey = (AnimatedSprite2D)GetNode(nameof(RedKey));
             RedKey.SpriteFrames = GameData.CustomContent.SpriteFrames;
             RedKey.Animation = "default";
             RedKey.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             RedKey.Frame = GGConstants.SpriteFrameIndexes.RedKey;
-            RedKeyCount = (Label)RedKey.GetNode("Count");
 
-            BlueKey = (AnimatedSprite2D)GetNode(nameof(BlueKey));
             BlueKey.SpriteFrames = GameData.CustomContent.SpriteFrames;
             BlueKey.Animation = "default";
             BlueKey.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             BlueKey.Frame = GGConstants.SpriteFrameIndexes.BlueKey;
-            BlueKeyCount = (Label)BlueKey.GetNode("Count");
 
-            YellowKey = (AnimatedSprite2D)GetNode(nameof(YellowKey));
             YellowKey.SpriteFrames = GameData.CustomContent.SpriteFrames;
             YellowKey.Animation = "default";
             YellowKey.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             YellowKey.Frame = GGConstants.SpriteFrameIndexes.YellowKey;
-            YellowKeyCount = (Label)YellowKey.GetNode("Count");
 
-            GreenKey = (AnimatedSprite2D)GetNode(nameof(GreenKey));
             GreenKey.SpriteFrames = GameData.CustomContent.SpriteFrames;
             GreenKey.Animation = "default";
             GreenKey.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             GreenKey.Frame = GGConstants.SpriteFrameIndexes.GreenKey;
-            GreenKeyCount = (Label)GreenKey.GetNode("Count");
 
-            IceSkates = (AnimatedSprite2D)GetNode(nameof(IceSkates));
             IceSkates.SpriteFrames = GameData.CustomContent.SpriteFrames;
             IceSkates.Animation = "default";
             IceSkates.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             IceSkates.Frame = GGConstants.SpriteFrameIndexes.IceSkates;
 
-            SuctionBoots = (AnimatedSprite2D)GetNode(nameof(SuctionBoots));
             SuctionBoots.SpriteFrames = GameData.CustomContent.SpriteFrames;
             SuctionBoots.Animation = "default";
             SuctionBoots.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             SuctionBoots.Frame = GGConstants.SpriteFrameIndexes.SuctionBoots;
 
-            FireBoots = (AnimatedSprite2D)GetNode(nameof(FireBoots));
             FireBoots.SpriteFrames = GameData.CustomContent.SpriteFrames;
             FireBoots.Animation = "default";
             FireBoots.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             FireBoots.Frame = GGConstants.SpriteFrameIndexes.FireBoots;
 
-            Flippers = (AnimatedSprite2D)GetNode(nameof(Flippers));
             Flippers.SpriteFrames = GameData.CustomContent.SpriteFrames;
             Flippers.Animation = "default";
             Flippers.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             Flippers.Frame = GGConstants.SpriteFrameIndexes.Flippers;
 
-            SecretEye = (AnimatedSprite2D)GetNode(nameof(SecretEye));
             SecretEye.SpriteFrames = GameData.CustomContent.SpriteFrames;
             SecretEye.Animation = "default";
             SecretEye.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
             SecretEye.Frame = GGConstants.SpriteFrameIndexes.SecretEye;
 
-            Helmet = (AnimatedSprite2D)GetNode(nameof(Helmet));
             Helmet.SpriteFrames = GameData.CustomContent.SpriteFrames;
             Helmet.Animation = "default";
             Helmet.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;

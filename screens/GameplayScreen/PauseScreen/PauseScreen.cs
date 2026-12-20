@@ -4,9 +4,11 @@ public partial class PauseScreen : Node2D
 {
 	#region Child Nodes
 
+	[Export]
 	private PauseMenu PauseMenu;
 
-	private SettingsMenu2 SettingsMenu;
+    [Export]
+    private SettingsMenu2 SettingsMenu;
 
 	#endregion
 
@@ -33,12 +35,10 @@ public partial class PauseScreen : Node2D
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(PauseScreen)} prefab...");
-			PauseMenu = (PauseMenu)GetNode(nameof(PauseMenu));
 			PauseMenu.OnMenuChange += OnSetMenuIndex;
 			PauseMenu.OnRestart += OnRestartLevel;
 			PauseMenu.OnExit += OnExitLevel;
 
-			SettingsMenu = (SettingsMenu2)GetNode(nameof(SettingsMenu));
 			SettingsMenu.OnMenuChange += OnSetMenuIndex;
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(PauseScreen)} prefab.");
 		}

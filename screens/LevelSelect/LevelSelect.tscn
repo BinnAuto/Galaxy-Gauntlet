@@ -29,8 +29,23 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mtpx"]
 bg_color = Color(0, 0, 0, 0.43137255)
 
-[node name="LevelSelect" type="Node2D" unique_id=1784930774]
+[node name="LevelSelect" type="Node2D" unique_id=1784930774 node_paths=PackedStringArray("GridContainer", "ReloadButton", "BackButton", "AlphabetGoalButton", "DialogWindow2", "LevelSearch", "ButtonRef", "ArchipelagoDisplay", "TotalScoreLabel", "TotalScore", "LevelsCompletedLabel", "LevelsCompleted", "UnlockedItems", "IncomingItems", "HideCompletedLevels")]
 script = ExtResource("1_b1i2e")
+GridContainer = NodePath("Control/ScrollContainer/GridContainer")
+ReloadButton = NodePath("ReloadButton")
+BackButton = NodePath("BackButton")
+AlphabetGoalButton = NodePath("ArchipelagoDisplay/AlphabetGoalButton")
+DialogWindow2 = NodePath("DialogWindow2")
+LevelSearch = NodePath("Control/LevelSearch")
+ButtonRef = NodePath("ButtonRef")
+ArchipelagoDisplay = NodePath("ArchipelagoDisplay")
+TotalScoreLabel = NodePath("ArchipelagoDisplay/TotalScoreLabel")
+TotalScore = NodePath("ArchipelagoDisplay/TotalScore")
+LevelsCompletedLabel = NodePath("ArchipelagoDisplay/LevelsCompletedLabel")
+LevelsCompleted = NodePath("ArchipelagoDisplay/LevelsCompleted")
+UnlockedItems = NodePath("ArchipelagoDisplay/UnlockedItems/UnlockedItems")
+IncomingItems = NodePath("ArchipelagoDisplay/IncomingItems/IncomingItems")
+HideCompletedLevels = NodePath("ArchipelagoDisplay/HideCompletedLevels")
 
 [node name="Background" parent="." unique_id=2060105820 instance=ExtResource("2_pidjh")]
 

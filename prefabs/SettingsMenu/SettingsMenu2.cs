@@ -4,29 +4,41 @@ public partial class SettingsMenu2 : Node2D
 {
 	#region Child Nodes
 
+	[Export]
 	private UIButton CancelButton;
 
-	private UIButton SaveButton;
+    [Export]
+    private UIButton SaveButton;
 
-	private UISlider WindowSize;
+    [Export]
+    private UISlider WindowSize;
 
-	private UISlider MasterVolume;
+    [Export]
+    private UISlider MasterVolume;
 
-	private UISlider MusicVolume;
+    [Export]
+    private UISlider MusicVolume;
 
-	private UISlider SoundEffectsVolume;
+    [Export]
+    private UISlider SoundEffectsVolume;
 
-	private CheckButton DebugLogging;
+    [Export]
+    private CheckButton DebugLogging;
 
-	private UIButton SFXTestButton;
+    [Export]
+    private UIButton SFXTestButton;
 
-	private UIButton ReloadCustomContentButton;
+    [Export]
+    private UIButton ReloadCustomContentButton;
 
-	private Label ReloadCustomContentLabel;
+    [Export]
+    private Label ReloadCustomContentLabel;
 
+    [Export]
     private AudioStreamPlayer2D SFXPlayer;
 
-	private DialogWindow2 DialogWindow2;
+    [Export]
+    private DialogWindow2 DialogWindow2;
 
 	#endregion
 
@@ -56,52 +68,37 @@ public partial class SettingsMenu2 : Node2D
 			GGLogger.DebugLogToFile($"Readying {nameof(SettingsMenu2)} prefab...");
 			GameData.LoadSettings();
 
-			CancelButton = (UIButton)GetNode(nameof(CancelButton));
 			CancelButton.Pressed += OnCancel;
 
-			SaveButton = (UIButton)GetNode(nameof(SaveButton));
 			SaveButton.Pressed += OnSave;
 
-			MasterVolume = (UISlider)GetNode(nameof(MasterVolume));
 			MasterVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Master Volume");
 			MasterVolume.Value = GameData.MasterVolume;
 			MasterVolume.DragStarted += () => { _processMasterVolume = true; };
 			MasterVolume.DragEnded += () => { _processMasterVolume = false; };
 			MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, MasterVolume.Value); };
 
-			MusicVolume = (UISlider)GetNode(nameof(MusicVolume));
-            MusicVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Music Volume");
+			MusicVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Music Volume");
             MusicVolume.Value = GameData.MusicVolume;
 			MusicVolume.DragStarted += () => { _processMusicVolume = true; };
 			MusicVolume.DragEnded += () => { _processMusicVolume = false; };
 			MusicVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume.Value); };
 
-			SoundEffectsVolume = (UISlider)GetNode(nameof(SoundEffectsVolume));
-            SoundEffectsVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Sound Effects Volume");
+			SoundEffectsVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Sound Effects Volume");
             SoundEffectsVolume.Value = GameData.SFXVolume;
 			SoundEffectsVolume.DragStarted += () => { _processSoundEffectsVolume = true; };
 			SoundEffectsVolume.DragEnded += () => { _processSoundEffectsVolume = false; };
 			SoundEffectsVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.SoundEffects, SoundEffectsVolume.Value); };
 
-			SFXTestButton = (UIButton)GetNode(nameof(SFXTestButton));
 			SFXTestButton.Pressed += OnSFXTest;
 
-			ReloadCustomContentButton = (UIButton)GetNode(nameof(ReloadCustomContentButton));
 			ReloadCustomContentButton.Pressed += OnReloadCustomContent;
 
-			ReloadCustomContentLabel = (Label)GetNode(nameof(ReloadCustomContentLabel));
-
-            WindowSize = (UISlider)GetNode(nameof(WindowSize));
-            WindowSize.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Window Size");
+			WindowSize.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Window Size");
             WindowSize.Value = GameData.WindowMagnifier;
 
-			DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
 			DebugLogging.Text = GameData.Archipelago.InaccessibleAlphabetRandoString("Debug Logging");
 			DebugLogging.ButtonPressed = GGLogger.IsInDebugMode;
-
-			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
-
-			SFXPlayer = (AudioStreamPlayer2D)GetNode(nameof(SFXPlayer));
 
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(SettingsMenu2)} prefab.");
 		}

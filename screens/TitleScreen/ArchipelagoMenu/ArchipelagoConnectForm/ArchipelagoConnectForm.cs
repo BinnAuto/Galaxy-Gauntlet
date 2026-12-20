@@ -5,21 +5,29 @@ public partial class ArchipelagoConnectForm : Node2D
 {
 	#region Child Nodes
 
+	[Export]
 	LineEdit GameName;
 
-	LineEdit Server;
+    [Export]
+    LineEdit Server;
 
-	LineEdit Port;
+    [Export]
+    LineEdit Port;
 
-	LineEdit SlotName;
+    [Export]
+    LineEdit SlotName;
 
-	LineEdit Password;
+    [Export]
+    LineEdit Password;
 
-	UIButton ConnectButton;
+    [Export]
+    UIButton ConnectButton;
 
-	UIButton CancelButton;
+    [Export]
+    UIButton CancelButton;
 
-	Label ErrorText;
+    [Export]
+    Label ErrorText;
 
 	#endregion
 
@@ -42,11 +50,6 @@ public partial class ArchipelagoConnectForm : Node2D
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(ArchipelagoConnectForm)} prefab...");
-			GameName = (LineEdit)GetNode(nameof(GameName) + "/" + nameof(GameName));
-			Server = (LineEdit)GetNode(nameof(Server) + "/" + nameof(Server));
-			Port = (LineEdit)GetNode(nameof(Port) + "/" + nameof(Port));
-			SlotName = (LineEdit)GetNode(nameof(SlotName) + "/" + nameof(SlotName));
-			Password = (LineEdit)GetNode(nameof(Password) + "/" + nameof(Password));
 
 			GameData.LoadSettings();
 			GameName.Text = GameData.Archipelago.GameName;
@@ -55,13 +58,10 @@ public partial class ArchipelagoConnectForm : Node2D
 			SlotName.Text = GameData.Archipelago.SlotName;
 			Password.Text = GameData.Archipelago.Password;
 		
-			ConnectButton = (UIButton)GetNode(nameof(ConnectButton));
 			ConnectButton.Pressed += async () => { await OnConnect(); };
 
-			CancelButton = (UIButton)GetNode(nameof(CancelButton));
 			CancelButton.Pressed += OnCancel;
 
-			ErrorText = (Label)GetNode(nameof(ErrorText));
 			GGLogger.DebugLogToFile($"Successfully readied {nameof(ArchipelagoConnectForm)} prefab.");
         }
         catch (Exception error)

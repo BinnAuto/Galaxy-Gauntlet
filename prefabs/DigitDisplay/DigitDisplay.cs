@@ -2,12 +2,10 @@ using GalaxyGauntlet.scripts;
 
 public partial class DigitDisplay : Node2D
 {
-	#region Child Nodes
-	
+	[Export]
 	private AnimatedSprite2D[] Digits = new AnimatedSprite2D[3];
 	
-	#endregion
-	
+
 	public int? CurrentValue { get; private set; } = null;
 		
 	#region Godot Overrides
@@ -17,18 +15,11 @@ public partial class DigitDisplay : Node2D
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(DigitDisplay)} prefab...");
-			Digits[0] = (AnimatedSprite2D)GetNode("Hundreds");
-			Digits[0].SpriteFrames = GameData.CustomContent.SpriteFrames;
-			Digits[0].Animation = "digits";
-
-			Digits[1] = (AnimatedSprite2D)GetNode("Tens");
-            Digits[1].SpriteFrames = GameData.CustomContent.SpriteFrames;
-            Digits[1].Animation = "digits";
-
-            Digits[2] = (AnimatedSprite2D)GetNode("Ones");
-            Digits[2].SpriteFrames = GameData.CustomContent.SpriteFrames;
-            Digits[2].Animation = "digits";
-
+			for(int i = 0; i < Digits.Length; i++)
+			{
+				Digits[i].SpriteFrames = GameData.CustomContent.SpriteFrames;
+				Digits[i].Animation = "digits";
+			}
             GGLogger.DebugLogToFile($"Successfully readied {nameof(DigitDisplay)} prefab.");
         }
         catch (Exception error)

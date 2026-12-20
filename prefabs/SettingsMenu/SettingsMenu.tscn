@@ -6,8 +6,20 @@
 [ext_resource type="PackedScene" uid="uid://cpgjpqlraxdut" path="res://prefabs/MusicPlayer/MusicPlayer.tscn" id="4_prd03"]
 [ext_resource type="PackedScene" uid="uid://ck1puqwe4jrxo" path="res://prefabs/DialogWindow2/DialogWindow2.tscn" id="5_n01ia"]
 
-[node name="SettingsMenu" type="Node2D" unique_id=734651977]
+[node name="SettingsMenu" type="Node2D" unique_id=734651977 node_paths=PackedStringArray("CancelButton", "SaveButton", "WindowSize", "MasterVolume", "MusicVolume", "SoundEffectsVolume", "DebugLogging", "SFXTestButton", "ReloadCustomContentButton", "ReloadCustomContentLabel", "SFXPlayer", "DialogWindow2")]
 script = ExtResource("1_wlkdg")
+CancelButton = NodePath("CancelButton")
+SaveButton = NodePath("SaveButton")
+WindowSize = NodePath("WindowSize")
+MasterVolume = NodePath("MasterVolume")
+MusicVolume = NodePath("MusicVolume")
+SoundEffectsVolume = NodePath("SoundEffectsVolume")
+DebugLogging = NodePath("DebugLogging")
+SFXTestButton = NodePath("SFXTestButton")
+ReloadCustomContentButton = NodePath("ReloadCustomContentButton")
+ReloadCustomContentLabel = NodePath("ReloadCustomContentLabel")
+SFXPlayer = NodePath("SFXPlayer")
+DialogWindow2 = NodePath("DialogWindow2")
 
 [node name="CancelButton" parent="." unique_id=1721704438 instance=ExtResource("2_xuvnv")]
 offset_left = 17.0

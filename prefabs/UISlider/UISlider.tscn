@@ -12,8 +12,11 @@ font_size = 20
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[node name="UiSlider" type="Node2D" unique_id=1952294329]
+[node name="UiSlider" type="Node2D" unique_id=1952294329 node_paths=PackedStringArray("TitleLabel", "Slider", "ValueLabel")]
 script = ExtResource("1_e8fp1")
+TitleLabel = NodePath("TitleLabel")
+Slider = NodePath("Slider")
+ValueLabel = NodePath("ValueLabel")
 
 [node name="TitleLabel" type="Label" parent="." unique_id=15817271]
 offset_left = 17.0

@@ -3,8 +3,22 @@
 [ext_resource type="Script" uid="uid://d4ffrpmd3qlvl" path="res://prefabs/ItemDisplay/ItemDisplay.cs" id="1_i4om0"]
 [ext_resource type="SpriteFrames" uid="uid://dj5tkm4mtwdun" path="res://sprite_frames/tile_sprites.tres" id="2_uxser"]
 
-[node name="ItemDisplay" type="Node2D" unique_id=266836377]
+[node name="ItemDisplay" type="Node2D" unique_id=266836377 node_paths=PackedStringArray("RedKey", "RedKeyCount", "BlueKey", "BlueKeyCount", "YellowKey", "YellowKeyCount", "GreenKey", "GreenKeyCount", "IceSkates", "SuctionBoots", "FireBoots", "Flippers", "SecretEye", "Helmet")]
 script = ExtResource("1_i4om0")
+RedKey = NodePath("RedKey")
+RedKeyCount = NodePath("RedKey/Count")
+BlueKey = NodePath("BlueKey")
+BlueKeyCount = NodePath("BlueKey/Count")
+YellowKey = NodePath("YellowKey")
+YellowKeyCount = NodePath("YellowKey/Count")
+GreenKey = NodePath("GreenKey")
+GreenKeyCount = NodePath("GreenKey/Count")
+IceSkates = NodePath("IceSkates")
+SuctionBoots = NodePath("SuctionBoots")
+FireBoots = NodePath("FireBoots")
+Flippers = NodePath("Flippers")
+SecretEye = NodePath("SecretEye")
+Helmet = NodePath("Helmet")
 
 [node name="Panel" type="Panel" parent="." unique_id=1358949461]
 offset_right = 171.0
