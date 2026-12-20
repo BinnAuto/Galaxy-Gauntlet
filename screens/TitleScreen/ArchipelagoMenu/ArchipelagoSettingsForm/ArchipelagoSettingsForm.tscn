@@ -147,7 +147,6 @@ focus_neighbor_bottom = NodePath("../../../Goals/LevelCompletionGoal/Input")
 focus_next = NodePath("../../../Goals/ScoreGoal/Input")
 focus_previous = NodePath("../../SlotName/Input")
 text = "Chip's Challenge"
-max_length = 16
 metadata/_edit_use_anchors_ = true
 
 [node name="_blank00" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1901325037]

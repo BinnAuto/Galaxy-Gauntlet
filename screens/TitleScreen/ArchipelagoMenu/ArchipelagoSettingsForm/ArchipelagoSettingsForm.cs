@@ -316,7 +316,7 @@ public partial class ArchipelagoSettingsForm : Node2D
 			string playerSprite = PlayerSpriteInput.GetItemText(playerSpriteIndex);
 
 			int propFillerAsItems = (int)PropOfFillerAsItemsInput.Value;
-			propFillerAsItems = Math.Max(Math.Min(chipsLocationPerLevel, 100), 0);
+			propFillerAsItems = Math.Max(Math.Min(propFillerAsItems, 100), 0);
 
 			int propFillerAsTraps = (int)PropOfFillerAsTrapsInput.Value;
 			propFillerAsTraps = Math.Max(Math.Min(propFillerAsTraps, 100), 0);
