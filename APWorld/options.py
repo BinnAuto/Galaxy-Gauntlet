@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle
+from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle, OptionCounter, FreeText
+from .items import extra_items, trap_items
 
 class PlayerSpriteOption(Choice):
     """
@@ -107,10 +108,56 @@ class DeathLinkReceiveProbability(Range):
 
 class ShuffleEnemySprites(Toggle):
     """
-    If active, enemy sprites will be randomized to look like other enemies. The original enemy's
-    behavior will not change.
+    If active, enemy sprites will be randomized to look like other enemies. The original enemy's behavior
+    will not change.
     """
     display_name = "Shuffle Enemy Sprites"
+
+class TrapDistribution(OptionCounter):
+    internal_name = "trap_distribution"
+    display_name = "Trap Distribution"
+    min = 0
+    max = 1000
+    valid_keys = frozenset(trap_items.keys())
+    default = {
+        trap: 1
+        for trap in trap_items.keys()
+    }
+
+class ItemDistribution(OptionCounter):
+    internal_name = "item_distribution"
+    display_name = "Item Distribution"
+    min = 0
+    max = 1000
+    valid_keys = frozenset(extra_items.keys())
+    default = {
+        item: 1
+        for item in extra_items.keys()
+    }
+
+class AddAlphabetItems(Toggle):
+    """
+    Adds the 26 latin letters to the item pool. Letters will not appear 
+    in game until the corresponding letter items are collected. Alphabet
+    items can be added without specifying an alphabet goal.
+    """
+    display_name = "Add Alphabet Items"
+    default = False
+
+class AlphabetGoal(FreeText):
+    """
+    Sets the goal phrase for Alphabet Rando. If a value is set, this overrides 'add_alphabet_items' to true.    Set this to an empty string ("") to disable the goal.
+    """
+    display_name = "Alphabet Goal"
+    default = ""
+
+class AccessibleAlphabetRando(Toggle):
+    """
+    The Alphabet Rando affects ALL letters that appear on screen. Enable this setting to have non-game objects
+    always show all letters.
+    """
+    display_name = "Accessible Alphabet Rando"
+    default = True
 
 @dataclass
 class ChipsChallengeOptions(PerGameCommonOptions):
@@ -125,3 +172,8 @@ class ChipsChallengeOptions(PerGameCommonOptions):
     chip_location_display: ChipLocationDisplayOption
     maximum_chip_locations_per_level: MaximumChipLocationsPerLevel
     shuffle_enemy_sprites: ShuffleEnemySprites
+    trap_distribution: TrapDistribution
+    item_distribution: ItemDistribution
+    add_alphabet_items: AddAlphabetItems
+    alphabet_goal: AlphabetGoal
+    accessible_alphabet_rando: AccessibleAlphabetRando
