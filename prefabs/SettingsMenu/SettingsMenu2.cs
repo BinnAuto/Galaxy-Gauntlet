@@ -63,19 +63,22 @@ public partial class SettingsMenu2 : Node2D
 			SaveButton.Pressed += OnSave;
 
 			MasterVolume = (UISlider)GetNode(nameof(MasterVolume));
+			MasterVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Master Volume");
 			MasterVolume.Value = GameData.MasterVolume;
 			MasterVolume.DragStarted += () => { _processMasterVolume = true; };
 			MasterVolume.DragEnded += () => { _processMasterVolume = false; };
 			MasterVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Master, MasterVolume.Value); };
 
 			MusicVolume = (UISlider)GetNode(nameof(MusicVolume));
-			MusicVolume.Value = GameData.MusicVolume;
+            MusicVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Music Volume");
+            MusicVolume.Value = GameData.MusicVolume;
 			MusicVolume.DragStarted += () => { _processMusicVolume = true; };
 			MusicVolume.DragEnded += () => { _processMusicVolume = false; };
 			MusicVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.Music, MusicVolume.Value); };
 
 			SoundEffectsVolume = (UISlider)GetNode(nameof(SoundEffectsVolume));
-			SoundEffectsVolume.Value = GameData.SFXVolume;
+            SoundEffectsVolume.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Sound Effects Volume");
+            SoundEffectsVolume.Value = GameData.SFXVolume;
 			SoundEffectsVolume.DragStarted += () => { _processSoundEffectsVolume = true; };
 			SoundEffectsVolume.DragEnded += () => { _processSoundEffectsVolume = false; };
 			SoundEffectsVolume.ValueChanged += () => { GalaxyGauntlet.Common.Global.SetBusVolume(GGConstants.AudioBuses.SoundEffects, SoundEffectsVolume.Value); };
@@ -89,9 +92,11 @@ public partial class SettingsMenu2 : Node2D
 			ReloadCustomContentLabel = (Label)GetNode(nameof(ReloadCustomContentLabel));
 
             WindowSize = (UISlider)GetNode(nameof(WindowSize));
-			WindowSize.Value = GameData.WindowMagnifier;
+            WindowSize.LabelText = GameData.Archipelago.InaccessibleAlphabetRandoString("Window Size");
+            WindowSize.Value = GameData.WindowMagnifier;
 
 			DebugLogging = (CheckButton)GetNode(nameof(DebugLogging));
+			DebugLogging.Text = GameData.Archipelago.InaccessibleAlphabetRandoString("Debug Logging");
 			DebugLogging.ButtonPressed = GGLogger.IsInDebugMode;
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
@@ -185,16 +190,16 @@ public partial class SettingsMenu2 : Node2D
 
 	private void OnReloadCustomContent()
 	{
-		ReloadCustomContentLabel.Text = "Loading content...";
+		ReloadCustomContentLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString("Loading content...");
 		try
 		{
 			GameData.CustomContent.ReloadCustomContent();
-			ReloadCustomContentLabel.Text = "Custom content reloaded!";
+			ReloadCustomContentLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString("Custom content reloaded!");
 		}
 		catch(Exception error)
 		{
 			GGLogger.LogException("Error occurred while reloading custom content", error);
-			ReloadCustomContentLabel.Text = "Error";
+			ReloadCustomContentLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString("Error");
 		}
 	}
 

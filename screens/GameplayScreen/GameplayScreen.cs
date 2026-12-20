@@ -72,7 +72,7 @@ public partial class GameplayScreen : Node
 			PauseScreen.OnRestart += RestartLevel;
 
 			GameData.LoadCurrentLevel();
-			HintLabel.Text = GameData.Level.Hint;
+			HintLabel.Text = GameData.Archipelago.AlphabetRandoString(GameData.Level.Hint);
 			GameData.Level.Timer = GameData.Map.TimeLimit + 0.99999;
 			UpdateLabels();
 
@@ -127,6 +127,7 @@ public partial class GameplayScreen : Node
 
 	#endregion
 
+
 	private void UpdateDebugUI()
 	{
 		if(false == DebugMode)
@@ -146,7 +147,7 @@ public partial class GameplayScreen : Node
 
 	private void UpdateLabels()
 	{
-		LevelName.Text = GameData.Level.Name;
+		LevelName.Text = GameData.Archipelago.AlphabetRandoString(GameData.Level.Name);
 
 		int chipsRemaining = Mathf.Max(GameData.Level.ChipsRequired - GameData.Level.ChipsCollected, 0);
 		ChipCountDisplay.SetValue(chipsRemaining);
@@ -172,6 +173,7 @@ public partial class GameplayScreen : Node
 		HintLabel.Visible = (currentTile is HintTile2);
 		if(currentTile is HintTile2)
 		{
+			HintLabel.Text = GameData.Archipelago.AlphabetRandoString(GameData.Level.Hint);
 			GameData.Archipelago.SendHintFromHintPanel();
 		}
 	}
@@ -184,7 +186,6 @@ public partial class GameplayScreen : Node
 			return;
 		}
 
-		// TODO: Set timer display
 		if(GameData.Level.TimerEnabled)
 		{
 			GameData.Level.Timer -= delta;
@@ -205,6 +206,10 @@ public partial class GameplayScreen : Node
 	private void CheckForInitialPlayerInput()
 	{
 		if(GameData.Level.ProcessMobs || !GameData.Level.AcceptingPlayerInput)
+		{
+			return;
+		}
+		if(false == string.IsNullOrEmpty(GameData.Level.DeathMessage))
 		{
 			return;
 		}
@@ -326,7 +331,6 @@ public partial class GameplayScreen : Node
 		MapDisplay2.ClearChildren();
 		GameData.Level.RestartCount++;
 		GameData.LoadCurrentLevel();
-		GameData.Level.Timer = GameData.Map.TimeLimit + 0.999999;
 	}
 
 

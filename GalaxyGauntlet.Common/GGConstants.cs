@@ -66,10 +66,31 @@ namespace GalaxyGauntlet.Common
                 string.Empty,
                 "Sets the minimum score needed to release the game. To disable the score goal, set this value to 0."
             ]);
+
             public static readonly string LevelCompletionGoal = string.Join("\r\n", [
                 "[b][color=\"deep_sky_blue\"]Level Completion Goal[/color][/b]",
                 string.Empty,
                 "Sets the number of levels to complete before the game can be released. To disable the level goal, set this value to 0."
+            ]);
+
+            public static readonly string AddAlphabetItems = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Add Alphabet Items[/color][/b]",
+                string.Empty,
+                "Enables Alphabet Randomizer, which hides individual letters from the screen until they are collected as Archipelago items.",
+                "Alphabet items can be added without setting an Alphabet Goal."
+            ]);
+
+            public static readonly string AccessibleMenus = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Accessible Alphabet Randomizer Menus[/color][/b]",
+                string.Empty,
+                "If enabled, letters in menus or functional buttons will always be displayed. Enjoy Alphabet Rando without blank menus!"
+            ]);
+
+            public static readonly string AlphabetGoal = string.Join("\r\n", [
+                "[b][color=\"deep_sky_blue\"]Alphabet Goal[/color][/b]",
+                string.Empty,
+                "Sets the goal phrase for Alphabet Randomizer. The goal is reached when the needed letter items are received.",
+                "If this goal is set, Add Alphabet Items will be enabled."
             ]);
 
             public static readonly string ChipLocationsPerLevel = string.Join("\r\n", [
@@ -384,6 +405,9 @@ namespace GalaxyGauntlet.Common
                 public const string ChipLocationDisplay = "chip_location_display";
                 public const string MaximumChipLocationsPerLevel = "maximum_chip_locations_per_level";
                 public const string ShuffleEnemySprites = "shuffle_enemy_sprites";
+                public const string AddAlphabetItems = "add_alphabet_items";
+                public const string AlphabetGoal = "alphabet_goal";
+                public const string AccessibleAlphabetRando = "accessible_alphabet_rando";
             }
 
 

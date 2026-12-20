@@ -207,6 +207,57 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 metadata/_edit_use_anchors_ = true
 
+[node name="AlphabetRando" type="HBoxContainer" parent="Form/ScrollContainer/FormContainer" unique_id=44022014]
+layout_mode = 2
+
+[node name="AddAlphabetItems" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/AlphabetRando" unique_id=1527354231]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AddAlphabetItemsInput" type="CheckButton" parent="Form/ScrollContainer/FormContainer/AlphabetRando/AddAlphabetItems" unique_id=1073281594]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Add Alphabet Items"
+
+[node name="AccessibleAlphabetRando" type="VBoxContainer" parent="Form/ScrollContainer/FormContainer/AlphabetRando" unique_id=321603270]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AccessibleMenusInput" type="CheckButton" parent="Form/ScrollContainer/FormContainer/AlphabetRando/AccessibleAlphabetRando" unique_id=901238711]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Accessible Menus"
+
+[node name="_blank08" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=549591395]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="AlphabetGoal" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=936777827]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Alphabet Goal"
+metadata/_edit_use_anchors_ = true
+
+[node name="AlphabetGoalInput" type="LineEdit" parent="Form/ScrollContainer/FormContainer" unique_id=280951639]
+layout_mode = 2
+focus_neighbor_right = NodePath("../../GameName/Input")
+focus_neighbor_bottom = NodePath("../../../Goals/ScoreGoal/Input")
+focus_next = NodePath("../../GameName/Input")
+focus_previous = NodePath("../../../DeathLink/ReceiveProbability/Input")
+max_length = 16
+metadata/_edit_use_anchors_ = true
+
+[node name="_blank07" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=785820460]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+metadata/_edit_use_anchors_ = true
+
 [node name="ChipLocationsPerLevel" type="Label" parent="Form/ScrollContainer/FormContainer" unique_id=1220023027]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)

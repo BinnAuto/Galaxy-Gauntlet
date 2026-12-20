@@ -1,3 +1,5 @@
+using GalaxyGauntlet.scripts;
+
 [Tool]
 public partial class UIButton : Control
 {
@@ -91,7 +93,7 @@ public partial class UIButton : Control
 	{
 		ButtonText = text;
 		Button.Size = new(50, 1);
-		Button.Text = ButtonText;
+		Button.Text = GameData.Archipelago.InaccessibleAlphabetRandoString(ButtonText);
 	}
 
 

@@ -1,10 +1,12 @@
+using GalaxyGauntlet.scripts;
+
 [Tool]
 public partial class UISlider : Node2D
 {
 	#region Exposed to Editor
 
 	[Export]
-	private string LabelText = "_slider_";
+    public string LabelText = "_slider_";
 
 	[Export]
 	private double InitialValue = 50;
@@ -84,7 +86,7 @@ public partial class UISlider : Node2D
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(UISlider)} prefab...");
 			TitleLabel = (Label)GetNode(nameof(TitleLabel));
-			TitleLabel.Text = LabelText;
+			TitleLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString(LabelText);
 
 			Slider = (HSlider)GetNode(nameof(Slider));
 			Slider.MinValue = Minimum;
@@ -109,7 +111,7 @@ public partial class UISlider : Node2D
 	{
 		if(Engine.IsEditorHint())
 		{
-			TitleLabel.Text = LabelText;
+			TitleLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString(LabelText);
 			Slider.Value = Mathf.Min(Maximum, Mathf.Max(InitialValue, Minimum));
 		}
 		OnSliderChange(Slider.Value);

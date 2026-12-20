@@ -74,6 +74,14 @@ offset_bottom = 183.0
 theme_override_font_sizes/font_size = 25
 label_settings = SubResource("LabelSettings_7mtpx")
 
+[node name="AlphabetGoalButton" parent="ArchipelagoDisplay" unique_id=1721704438 instance=ExtResource("7_yl72h")]
+offset_left = 1.0
+offset_top = 198.0
+offset_right = 9.0
+offset_bottom = 206.0
+ButtonText = "View Alphabet Goal"
+FontSize = 20
+
 [node name="HideCompletedLevels" type="CheckButton" parent="ArchipelagoDisplay" unique_id=528855044]
 offset_left = 610.0
 offset_top = 15.0
@@ -159,7 +167,7 @@ theme_override_styles/normal = ExtResource("2_aqbcw")
 theme_override_styles/pressed = ExtResource("3_1aba1")
 theme_override_styles/hover = ExtResource("4_xa088")
 
-[node name="ReloadButton" parent="." unique_id=1721704438 instance=ExtResource("7_yl72h")]
+[node name="ReloadButton" parent="." unique_id=1425899500 instance=ExtResource("7_yl72h")]
 offset_left = 674.0
 offset_top = 519.0
 offset_right = 682.0

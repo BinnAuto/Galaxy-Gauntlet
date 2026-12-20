@@ -15,7 +15,7 @@ border_color = Color(0, 0, 0, 0.8627451)
 [node name="PauseMenu" type="Node2D" unique_id=1036248012]
 script = ExtResource("1_g5tsh")
 
-[node name="Label" type="Label" parent="." unique_id=1983746921]
+[node name="PausedLabel" type="Label" parent="." unique_id=1983746921]
 offset_left = 289.0
 offset_top = 53.0
 offset_right = 617.0

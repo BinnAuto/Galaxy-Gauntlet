@@ -93,6 +93,7 @@ namespace GalaxyGauntlet.scripts
 			Hint = string.Empty;
 			ProcessMobs = false;
 			TimerEnabled = false;
+			Timer = 0;
 			IsPaused = false;
 			AcceptingPlayerInput = true;
 			ConfusionTimer = 0;

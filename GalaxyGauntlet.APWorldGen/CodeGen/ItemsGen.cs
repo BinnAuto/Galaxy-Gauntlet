@@ -39,6 +39,19 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    \"{GGConstants.Archipelago.ItemNames.BigMap}\": 13",
                 "}",
                 "",
+                "letter_items:dict[str, int] = {"
+            ];
+
+            string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for(int i = 0; i < letters.Length; i++)
+            {
+                fileLines.Add($"    \"Letter {letters[i]}\": {20 + i},");
+            }
+            fileLines[^1] = fileLines[^1].Substring(0, fileLines[^1].Length - 1);
+
+            fileLines.AddRange([
+                "}",
+                "",
                 "trap_items:dict[str, int] = {",
                 $"    \"{GGConstants.Archipelago.TrapNames.TimePenalty}\": 100,",
                 $"    \"{GGConstants.Archipelago.TrapNames.Teeth}\": 101,",
@@ -49,7 +62,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    \"{GGConstants.Archipelago.TrapNames.Dispatch}\": 106",
                 "}",
                 "",
-                "item_name_to_id:dict[str, int] = { key: value for key, value in {**level_names, **game_items, **extra_items, **trap_items, **{\"Filler\": 1}}.items() }",
+                "item_name_to_id:dict[str, int] = { key: value for key, value in {**level_names, **game_items, **extra_items, **letter_items, **trap_items, **{\"Filler\": 1}}.items() }",
                 "",
                 $"def create_item(world:{ClassPrefix}World, item_name:str, classification:ItemClassification, item_id:int) -> {ClassPrefix}Item:",
                 "    item_from_table = all_items.get(item_name)",
@@ -85,6 +98,22 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"        cc_item: {ClassPrefix}Item = {ClassPrefix}Item(extra_item, ItemClassification.useful, item_name_to_id[extra_item], world.player)",
                 "        all_items[extra_item] = cc_item",
                 "        item_name_to_id[cc_item.name] = cc_item.code",
+                "",
+                "    ## Add alphabet rando items",
+                "    if world.options.alphabet_goal != \"\":",
+                "        for letter_item in letter_items.keys():",
+                $"            cc_item: {ClassPrefix}Item = {ClassPrefix}Item(letter_item, ItemClassification.progression ,item_name_to_id[letter_item], world.player)",
+                "            all_items[letter_item] = cc_item",
+                "            item_name_to_id[cc_item.name] = cc_item.code",
+                "            item = world.create_item(letter_item)",
+                "            items.append(item)",
+                "    elif world.options.add_alphabet_items:",
+                "        for letter_item in letter_items.keys():",
+                $"            cc_item: {ClassPrefix}Item = {ClassPrefix}Item(letter_item, ItemClassification.useful ,item_name_to_id[letter_item], world.player)",
+                "            all_items[letter_item] = cc_item",
+                "            item_name_to_id[cc_item.name] = cc_item.code",
+                "            item = world.create_item(letter_item)",
+                "            items.append(item)",
                 "",
                 "    ## Add trap items",
                 "    for trap_item in trap_items.keys():",
@@ -138,7 +167,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "            items += [world.create_filler() for _ in range(filler_item_count)]",
                 "",
                 "    world.multiworld.itempool += items"
-            ];
+            ]);
 
             WriteFileContents("items.py", fileLines);
             GGLogger.LogToFile("File created");

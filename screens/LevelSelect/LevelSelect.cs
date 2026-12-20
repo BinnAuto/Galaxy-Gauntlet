@@ -10,7 +10,9 @@ public partial class LevelSelect : Node2D
 
 	private UIButton BackButton;
 
-	private DialogWindow2 DialogWindow2;
+	private UIButton AlphabetGoalButton;
+
+    private DialogWindow2 DialogWindow2;
 
 	private LineEdit LevelSearch;
 
@@ -18,9 +20,17 @@ public partial class LevelSelect : Node2D
 
 	private Node2D ArchipelagoDisplay;
 
+	private Label TotalScoreLabel;
+
 	private Label TotalScore;
 
-	private Label LevelsCompleted;
+    private Label LevelsCompletedLabel;
+
+    private Label LevelsCompleted;
+
+	private Label UnlockedItems;
+
+	private Label IncomingItems;
 
 	private CheckButton HideCompletedLevels;
 
@@ -37,14 +47,17 @@ public partial class LevelSelect : Node2D
 			GridContainer = (GridContainer)ScrollContainer.GetNode(nameof(GridContainer));
 
 			LevelSearch = (LineEdit)Control.GetNode(nameof(LevelSearch));
+			LevelSearch.PlaceholderText = "🔍" + GameData.Archipelago.AlphabetRandoString(" Search levels");
 			LevelSearch.TextChanged += OnSearchLevels;
 
             ButtonRef = (Button)GetNode(nameof(ButtonRef));
 
 			ReloadButton = (UIButton)GetNode(nameof(ReloadButton));
+			ReloadButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Reload Levels");
 			ReloadButton.Pressed += BuildButtonList;
 			
 			BackButton = (UIButton)GetNode(nameof(BackButton));
+			BackButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Back");
 			BackButton.Pressed += async () => await ConfirmToTitleScreen();
 
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
@@ -52,13 +65,31 @@ public partial class LevelSelect : Node2D
 
 			ArchipelagoDisplay = (Node2D)GetNode(nameof(ArchipelagoDisplay));
 
-			TotalScore = (Label)ArchipelagoDisplay.GetNode(nameof(TotalScore));
+			TotalScoreLabel = (Label)ArchipelagoDisplay.GetNode(nameof(TotalScoreLabel));
+			TotalScoreLabel.Text = GameData.Archipelago.AlphabetRandoString("Total Score");
 
-			LevelsCompleted = (Label)ArchipelagoDisplay.GetNode(nameof(LevelsCompleted));
+            TotalScore = (Label)ArchipelagoDisplay.GetNode(nameof(TotalScore));
 
-			HideCompletedLevels = (CheckButton)ArchipelagoDisplay.GetNode(nameof(HideCompletedLevels));
+			LevelsCompletedLabel = (Label)ArchipelagoDisplay.GetNode(nameof(LevelsCompletedLabel));
+			LevelsCompletedLabel.Text = GameData.Archipelago.AlphabetRandoString("Levels Completed");
+
+            LevelsCompleted = (Label)ArchipelagoDisplay.GetNode(nameof(LevelsCompleted));
+
+			AlphabetGoalButton = (UIButton)ArchipelagoDisplay.GetNode(nameof(AlphabetGoalButton));
+			AlphabetGoalButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("View Alphabet Goal");
+			AlphabetGoalButton.Pressed += OnShowAlphabetGoal;
+			AlphabetGoalButton.Visible = false == string.IsNullOrEmpty(GameData.Archipelago.AlphabetGoal);
+
+            HideCompletedLevels = (CheckButton)ArchipelagoDisplay.GetNode(nameof(HideCompletedLevels));
+			HideCompletedLevels.Text = GameData.Archipelago.AlphabetRandoString("Hide Completed Levels");
 			HideCompletedLevels.Toggled += OnHideCompletedLevels;
 			HideCompletedLevels.ButtonPressed = true;
+
+			UnlockedItems = (Label)ArchipelagoDisplay.GetNode("UnlockedItems/UnlockedItems");
+			UnlockedItems.Text = GameData.Archipelago.AlphabetRandoString("Unlocked Items");
+
+			IncomingItems = (Label)ArchipelagoDisplay.GetNode("IncomingItems/IncomingItems");
+			IncomingItems.Text = GameData.Archipelago.AlphabetRandoString("Incoming Items");
 
             BuildButtonList();
 
@@ -152,7 +183,7 @@ public partial class LevelSelect : Node2D
 						continue;
 					}
 
-					button.Text = levelName;
+					button.Text = GameData.Archipelago.AlphabetRandoString(levelName);
 					button.Pressed += () => OnLevelSelect(tempLevel);
 
                     // Complete texture
@@ -207,6 +238,19 @@ public partial class LevelSelect : Node2D
 	private void OnHideCompletedLevels(bool _)
 	{
 		FilterLevels();
+	}
+
+
+	private void OnShowAlphabetGoal()
+	{
+		DialogWindow2.ClearAllButtonEvents();
+		bool realAccessibleRando = GameData.Archipelago.AccessibleAlphabetRando;
+		GameData.Archipelago.AccessibleAlphabetRando = false;
+		int alphabetGoalChars = GameData.Archipelago.AlphabetGoal.Replace(" ", string.Empty).Length;
+		int currentValueChars = GameData.Archipelago.AlphabetRandoString(GameData.Archipelago.AlphabetGoal).Replace(" ", string.Empty).Length;
+        DialogWindow2.ShowDialog($"{GameData.Archipelago.AlphabetGoal} ({currentValueChars} / {alphabetGoalChars})", DialogButtonType.OK);
+		GameData.Archipelago.AccessibleAlphabetRando = realAccessibleRando;
+		DialogWindow2.OKButtonPressed += DialogWindow2.HideDialog;
 	}
 
 

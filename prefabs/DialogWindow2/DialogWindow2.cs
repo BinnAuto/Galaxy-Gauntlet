@@ -1,3 +1,5 @@
+using GalaxyGauntlet.scripts;
+
 public enum DialogButtonType
 {
 	OK,
@@ -51,13 +53,13 @@ public partial class DialogWindow2 : Node2D
 			OKDialog.GetLabel().HorizontalAlignment = HorizontalAlignment.Center;
 			OKDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
 			var okLabel = OKDialog.GetLabel();
-			okLabel.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			okLabel.AddThemeColorOverride("font_color", Godot.Color.Color8(0, 0, 0, 255));
 			okLabel.HorizontalAlignment = HorizontalAlignment.Center;
 			var okButton = OKDialog.GetOkButton();
 			okButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
 			okButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
 			okButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
-			okButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			okButton.AddThemeColorOverride("font_color", Godot.Color.Color8(0, 0, 0, 255));
 
             YesNoDialog.DialogCloseOnEscape = false;
 			YesNoDialog.Confirmed += OnYesButtonPressed;
@@ -67,18 +69,18 @@ public partial class DialogWindow2 : Node2D
 			YesNoDialog.GetLabel().VerticalAlignment = VerticalAlignment.Center;
 			YesNoDialog.AddThemeStyleboxOverride("panel", windowStyle);
             var yesNoText = YesNoDialog.GetLabel();
-			yesNoText.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			yesNoText.AddThemeColorOverride("font_color", Godot.Color.Color8(0, 0, 0, 255));
 			yesNoText.HorizontalAlignment = HorizontalAlignment.Center;
 			var yesButton = YesNoDialog.GetOkButton();
 			yesButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
 			yesButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
 			yesButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
-			yesButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			yesButton.AddThemeColorOverride("font_color", Godot.Color.Color8(0, 0, 0, 255));
 			var noButton = YesNoDialog.GetCancelButton();
 			noButton.AddThemeStyleboxOverride("normal", normalButtonStyle);
 			noButton.AddThemeStyleboxOverride("hover", hoveredButtonStyle);
 			noButton.AddThemeStyleboxOverride("pressed", pressedButtonStyle);
-			noButton.AddThemeColorOverride("font_color", Color.Color8(0, 0, 0, 255));
+			noButton.AddThemeColorOverride("font_color", Godot.Color.Color8(0, 0, 0, 255));
         }
         catch (Exception error)
         {
@@ -128,6 +130,8 @@ public partial class DialogWindow2 : Node2D
 		GGLogger.DebugLogToFile("Displaying dialog window.");
 		GGLogger.DebugLogToFile($"Dialog content: {content}");
 		InputBlocker.Visible = true;
+		title = GameData.Archipelago.InaccessibleAlphabetRandoString(title);
+		content = GameData.Archipelago.InaccessibleAlphabetRandoString(content);
 		switch (dialogButtonType)
 		{
 			case DialogButtonType.OK:
@@ -135,7 +139,8 @@ public partial class DialogWindow2 : Node2D
 				OKDialog.DialogText = content;
 				OKDialog.Show();
 				OKDialog.MoveToCenter();
-				OKDialog.GetOkButton().ReleaseFocus();
+                OKDialog.OkButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("OK");
+                OKDialog.GetOkButton().ReleaseFocus();
 				break;
 
 			case DialogButtonType.YesNo:
@@ -143,8 +148,10 @@ public partial class DialogWindow2 : Node2D
 				YesNoDialog.DialogText = content;
 				YesNoDialog.Show();
 				YesNoDialog.MoveToCenter();
+				YesNoDialog.OkButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Yes");
 				YesNoDialog.GetOkButton().ReleaseFocus();
-				YesNoDialog.GetCancelButton().ReleaseFocus();
+                YesNoDialog.CancelButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("No");
+                YesNoDialog.GetCancelButton().ReleaseFocus();
 				break;
 		}
 		Visible = true;

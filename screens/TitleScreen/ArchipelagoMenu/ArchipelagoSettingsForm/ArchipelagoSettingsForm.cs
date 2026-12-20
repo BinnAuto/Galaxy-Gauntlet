@@ -22,7 +22,13 @@ public partial class ArchipelagoSettingsForm : Node2D
 
 	private SpinBox LevelCompletionGoalInput;
 
-	private SpinBox ChipLocationsPerLevelInput;
+	private CheckButton AddAlphabetItemsInput;
+
+	private CheckButton AccessibleMenusInput;
+
+	private LineEdit AlphabetGoalInput;
+
+    private SpinBox ChipLocationsPerLevelInput;
 
 	private OptionButton ChipLocationDisplayInput;
 
@@ -97,7 +103,19 @@ public partial class ArchipelagoSettingsForm : Node2D
 			LevelCompletionGoalInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.LevelCompletionGoal);
 			LevelCompletionGoalInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
-			ChipLocationsPerLevelInput = (SpinBox)formContainer.GetNode(nameof(ChipLocationsPerLevelInput));
+			AddAlphabetItemsInput = (CheckButton)formContainer.GetNode("AlphabetRando/AddAlphabetItems/AddAlphabetItemsInput");
+			AddAlphabetItemsInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.AddAlphabetItems);
+			AddAlphabetItemsInput.FocusExited += OnRemoveHelpText;
+
+			AccessibleMenusInput = (CheckButton)formContainer.GetNode("AlphabetRando/AccessibleAlphabetRando/AccessibleMenusInput");
+			AccessibleMenusInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.AccessibleMenus);
+			AccessibleMenusInput.FocusExited += OnRemoveHelpText;
+
+			AlphabetGoalInput = (LineEdit)formContainer.GetNode(nameof(AlphabetGoalInput));
+			AlphabetGoalInput.FocusEntered += () => OnSetHelpText(GGConstants.HelpText.AlphabetGoal);
+			AlphabetGoalInput.FocusExited += OnRemoveHelpText;
+
+            ChipLocationsPerLevelInput = (SpinBox)formContainer.GetNode(nameof(ChipLocationsPerLevelInput));
 			ChipLocationsPerLevelInput.GetLineEdit().FocusEntered += () => OnSetHelpText(GGConstants.HelpText.ChipLocationsPerLevel);
 			ChipLocationsPerLevelInput.GetLineEdit().FocusExited += OnRemoveHelpText;
 
@@ -281,6 +299,13 @@ public partial class ArchipelagoSettingsForm : Node2D
 			int levelCompletionGoal = (int)LevelCompletionGoalInput.Value;
 			levelCompletionGoal = Math.Max(levelCompletionGoal, 0);
 
+			bool alphabetRandomizerEnabled = AddAlphabetItemsInput.ButtonPressed;
+
+			bool accessibleAlphabetMenus = AccessibleMenusInput.ButtonPressed;
+
+			string alphabetGoal = AlphabetGoalInput.Text;
+			alphabetRandomizerEnabled |= (false == string.IsNullOrEmpty(alphabetGoal));
+
 			int chipsLocationPerLevel = (int)ChipLocationsPerLevelInput.Value;
 			chipsLocationPerLevel = Math.Max(Math.Min(chipsLocationPerLevel, 15), 0);
 
@@ -320,7 +345,10 @@ public partial class ArchipelagoSettingsForm : Node2D
 				$"  level_completion_goal: {levelCompletionGoal}",
 				$"  maximum_chip_locations_per_level: {chipsLocationPerLevel}",
 				$"  chip_location_display: {chipLocationDisplay.ToLower()}",
-				$"  player_sprite: {playerSprite.ToLower()}",
+				$"  add_alphabet_items: {alphabetRandomizerEnabled}",
+                $"  alphabet_goal: \"{alphabetGoal.Replace("\"", "\\\"")}\"",
+				$"  accessible_alphabet_rando: {accessibleAlphabetMenus}",
+                $"  player_sprite: {playerSprite.ToLower()}",
 				$"  proportion_of_filler_as_useful_items: {propFillerAsItems}",
 				$"  proportion_of_filler_as_traps: {propFillerAsTraps}",
 				$"  death_link_send_probability: {deathLinkSendProbability}",

@@ -90,6 +90,18 @@ namespace GalaxyGauntlet.scripts
 		/// </summary>
 		public bool EnableCruelTimeItems = false;
 
+		public bool AddAlphabetItems = false;
+
+		/// <summary>
+		/// Temporary flag used to show important text in full.
+		/// </summary>
+		public bool DisableAlphabetRando = false;
+
+		/// <summary>
+		/// Are menu objects exempt from the Alphabet Rando effect?
+		/// </summary>
+		public bool AccessibleAlphabetRando = false;
+
 		/// <summary>
 		/// Determines how a chip should display ingame if it is an Archipelago location.
 		/// </summary>
@@ -154,10 +166,20 @@ namespace GalaxyGauntlet.scripts
 			get
 			{
 				long result = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.LevelCompletionGoal, 0);
-				if(result == 0 && ScoreGoal == 0)
+				if(result == 0 && ScoreGoal == 0 && string.IsNullOrEmpty(AlphabetGoal))
 				{
 					result = TotalLevelCount;
 				}
+				return result;
+			}
+		}
+
+
+		public string AlphabetGoal
+		{
+			get
+			{
+				string result = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.AlphabetGoal, string.Empty);
 				return result;
 			}
 		}
@@ -397,7 +419,11 @@ namespace GalaxyGauntlet.scripts
 			ShuffleEnemySprites();
             long cruelTimeItems = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.CruelTimeItems, 0);
             EnableCruelTimeItems = (cruelTimeItems == 1);
-            ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
+			long addAlphabetItems = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.AddAlphabetItems, 0);
+			AddAlphabetItems = (addAlphabetItems == 1);
+			long accessibleAlphabetRando = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.AccessibleAlphabetRando, 1);
+			AccessibleAlphabetRando = (accessibleAlphabetRando == 1);
+			ChipLocationDisplay = GetSlotDataKeyOrDefault<long>(GGConstants.Archipelago.SlotDataKeys.ChipLocationDisplay, GGConstants.Archipelago.ChipLocationDisplayIndexes.True);
             string apWorldVersion = GetSlotDataKeyOrDefault(GGConstants.Archipelago.SlotDataKeys.APWorldVersion, "0.1.0 or earlier");
             GGLogger.LogToFile($"AP World version {apWorldVersion}");
         }
@@ -567,6 +593,11 @@ namespace GalaxyGauntlet.scripts
 				return;
 			}
 
+			if(false == string.IsNullOrEmpty(AlphabetGoal) && AlphabetRandoString(AlphabetGoal) != AlphabetGoal)
+			{
+				return;
+			}
+
 			ReleaseGame();
 		}
 
@@ -579,6 +610,68 @@ namespace GalaxyGauntlet.scripts
 		{
 			GGLogger.LogToAll("Releasing Archipelago game.");
 			Session.SetGoalAchieved();
+		}
+
+
+		public string InaccessibleAlphabetRandoString(string input)
+		{
+			if(AccessibleAlphabetRando)
+			{
+				return input;
+			}
+
+			return AlphabetRandoString(input);
+		}
+
+
+		/// <summary>
+		/// Processes an input string according to the current state of the alphabet randomizer.
+		/// This will remove letters that have not yet been received by the player. If the
+		/// alphabet randomizer is not enabled, or the player is not playing in Archipelago mode, 
+		/// then the original input string will be returned.
+		/// </summary>
+		public string AlphabetRandoString(string input)
+		{
+			if(GameData.GameMode != GameMode.Archipelago)
+			{
+				return input;
+			}
+
+			if (DisableAlphabetRando)
+			{
+				return input;
+			}
+
+			if(false == AddAlphabetItems && string.IsNullOrEmpty(AlphabetGoal))
+			{
+				return input;
+			}
+
+			string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+			string uppercase = input.ToUpper();
+			string result = string.Empty;
+			Dictionary<char, bool> itemReceivedCache = [];
+			for(int i = 0; i < uppercase.Length; i++)
+			{
+				char letter = uppercase[i];
+				if(false == letters.Contains(letter))
+				{
+					// Add special characters, punctuation, and numbers by default
+					result += input[i];
+					continue;
+				}
+
+				if(false == itemReceivedCache.ContainsKey(letter))
+				{
+					string letterItem = $"Letter {letter}";
+					itemReceivedCache[letter] = PlayerReceivedItem(letterItem);
+                }
+
+				result += (itemReceivedCache[letter])
+					? input[i]
+					: "  ";
+			}
+			return result;
 		}
 
 

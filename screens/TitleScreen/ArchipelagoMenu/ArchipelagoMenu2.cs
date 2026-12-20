@@ -90,8 +90,10 @@ public partial class ArchipelagoMenu2 : Node2D
 		if(string.IsNullOrEmpty(apLevelHash))
 		{
 			DialogWindow2.ClearAllButtonEvents();
-			DialogWindow2.ShowDialog("The current level set cannot be determined to match the given AP world.\nWARNING: This could cause incorrect items to be sent to the server.\nDo you want to continue?", DialogButtonType.YesNo);
-			DialogWindow2.YesButtonPressed += ToLevelSelect;
+			GameData.Archipelago.DisableAlphabetRando = true;
+            DialogWindow2.ShowDialog("The current level set cannot be determined to match the given AP world.\nWARNING: This could cause incorrect items to be sent to the server.\nDo you want to continue?", DialogButtonType.YesNo);
+            GameData.Archipelago.DisableAlphabetRando = false;
+            DialogWindow2.YesButtonPressed += ToLevelSelect;
 			DialogWindow2.NoButtonPressed += async () =>
 			{
 				await GameData.Archipelago.DisconnectFromServer();
@@ -109,7 +111,9 @@ public partial class ArchipelagoMenu2 : Node2D
 		}
 
 		DialogWindow2.ClearAllButtonEvents();
-		DialogWindow2.ShowDialog("The current level set does not seem to match the set used to generate this AP world.\nWARNING: This could cause incorrect items to be sent to the server.\nDo you want to continue?", DialogButtonType.YesNo);
+        GameData.Archipelago.DisableAlphabetRando = true;
+        DialogWindow2.ShowDialog("The current level set does not seem to match the set used to generate this AP world.\nWARNING: This could cause incorrect items to be sent to the server.\nDo you want to continue?", DialogButtonType.YesNo);
+        GameData.Archipelago.DisableAlphabetRando = false;
 		DialogWindow2.YesButtonPressed += ToLevelSelect;
 		DialogWindow2.NoButtonPressed += async () =>
 		{

@@ -271,7 +271,8 @@ namespace GalaxyGauntlet.scripts
 			string mapPath = Level.LevelSet[Level.CurrentLevelIndex];
 			LevelLoader.LoadLevel(mapPath);
 			Map.Rerender = true;
-		}
+            Level.Timer = Map.TimeLimit + 0.999999;
+        }
 
 
 		public static void OnLevelComplete()

@@ -9,7 +9,7 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
             GGLogger.LogToFile("Creating options.py...");
             List<string> fileLines = [
                 "from dataclasses import dataclass",
-                "from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle, OptionCounter",
+                "from Options import Choice, DeathLink, PerGameCommonOptions, Range, Toggle, OptionCounter, FreeText",
                 "from .items import extra_items, trap_items",
                 "",
                 "class PlayerSpriteOption(Choice):",
@@ -119,8 +119,8 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "",
                 "class ShuffleEnemySprites(Toggle):",
                 "    \"\"\"",
-                "    If active, enemy sprites will be randomized to look like other enemies. The original enemy's",
-                "    behavior will not change.",
+                "    If active, enemy sprites will be randomized to look like other enemies. The original enemy's behavior",
+                "    will not change.",
                 "    \"\"\"",
                 "    display_name = \"Shuffle Enemy Sprites\"",
                 "",
@@ -146,6 +146,31 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 "        for item in extra_items.keys()",
                 "    }",
                 "",
+                "class AddAlphabetItems(Toggle):",
+                "    \"\"\"",
+                "    Adds the 26 latin letters to the item pool. Letters will not appear ",
+                "    in game until the corresponding letter items are collected. Alphabet",
+                "    items can be added without specifying an alphabet goal.",
+                "    \"\"\"",
+                "    display_name = \"Add Alphabet Items\"",
+                "    default = False",
+                "",
+                "class AlphabetGoal(FreeText):",
+                "    \"\"\"",
+                "    Sets the goal phrase for Alphabet Rando. If a value is set, this overrides 'add_alphabet_items' to true." +
+                "    Set this to an empty string (\"\") to disable the goal.",
+                "    \"\"\"",
+                "    display_name = \"Alphabet Goal\"",
+                "    default = \"\"",
+                "",
+                "class AccessibleAlphabetRando(Toggle):",
+                "    \"\"\"",
+                "    The Alphabet Rando affects ALL letters that appear on screen. Enable this setting to have non-game objects",
+                "    always show all letters.",
+                "    \"\"\"",
+                "    display_name = \"Accessible Alphabet Rando\"",
+                "    default = True",
+                "",
                 "@dataclass",
                 $"class {ClassPrefix}Options(PerGameCommonOptions):",
                 $"    {GGConstants.Archipelago.SlotDataKeys.PlayerSprite}: PlayerSpriteOption",
@@ -160,7 +185,10 @@ namespace GalaxyGauntlet.APWorldGen.CodeGen
                 $"    {GGConstants.Archipelago.SlotDataKeys.MaximumChipLocationsPerLevel}: MaximumChipLocationsPerLevel",
                 $"    {GGConstants.Archipelago.SlotDataKeys.ShuffleEnemySprites}: ShuffleEnemySprites",
                 $"    trap_distribution: TrapDistribution",
-                $"    item_distribution: ItemDistribution"
+                $"    item_distribution: ItemDistribution",
+                $"    {GGConstants.Archipelago.SlotDataKeys.AddAlphabetItems}: AddAlphabetItems",
+                $"    {GGConstants.Archipelago.SlotDataKeys.AlphabetGoal}: AlphabetGoal",
+                $"    {GGConstants.Archipelago.SlotDataKeys.AccessibleAlphabetRando}: AccessibleAlphabetRando"
             ];
 
             WriteFileContents("options.py", fileLines);

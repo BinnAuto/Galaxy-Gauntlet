@@ -3,6 +3,9 @@ using GalaxyGauntlet.scripts;
 public partial class PauseMenu : Node2D
 {
 	#region Child Nodes
+
+	private Label PausedLabel;
+
 	private UIButton ResumeButton;
 
 	private UIButton RestartButton;
@@ -42,6 +45,8 @@ public partial class PauseMenu : Node2D
 		try
 		{
 			GGLogger.DebugLogToFile($"Readying {nameof(PauseMenu)} prefab...");
+			PausedLabel = (Label)GetNode(nameof(PausedLabel));
+
 			ResumeButton = (UIButton)GetNode(nameof(ResumeButton));
 			ResumeButton.Pressed += OnResumeButton;
 			ResumeButton.Hovered += () => OnSetHelpText("Return to the game");
@@ -62,6 +67,8 @@ public partial class PauseMenu : Node2D
 			ExitButton.Hovered += () => OnSetHelpText("Exit the current level");
 			ExitButton.MouseExited += OnRemoveHelpText;
 
+			SetText();
+
 			DialogWindow2 = (DialogWindow2)GetNode(nameof(DialogWindow2));
 
 			HelpText = (RichTextLabel)GetNode(nameof(HelpText));
@@ -74,6 +81,16 @@ public partial class PauseMenu : Node2D
 	}
 
 	#endregion
+
+
+	public void SetText()
+	{
+		PausedLabel.Text = GameData.Archipelago.InaccessibleAlphabetRandoString("PAUSED");
+		ResumeButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Resume");
+		RestartButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Restart");
+		SettingsButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Settings");
+		ExitButton.ButtonText = GameData.Archipelago.InaccessibleAlphabetRandoString("Exit");
+	}
 
 
 	#region Event Handlers
@@ -107,7 +124,7 @@ public partial class PauseMenu : Node2D
 
 	private void OnSetHelpText(string content)
 	{
-		HelpText.Text = content;
+		HelpText.Text = GameData.Archipelago.InaccessibleAlphabetRandoString(content);
 	}
 
 

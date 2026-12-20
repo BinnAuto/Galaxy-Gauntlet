@@ -28,11 +28,10 @@ public partial class TrapTile2(Vector2I coordinate) : MapTile2(coordinate)
 		var creature = GameData.Map.GetCreature(Coordinate);
 		if(creature is null)
 		{
-			GD.Print($"Creature not found at {Coordinate}");
 			return;
 		}
 
-		GD.Print($"Releasing {creature.MapObjectName} {creature.Coordinate}");
+		GGLogger.DebugLogToAll($"Releasing {creature.MapObjectName} {creature.Coordinate}");
 		creature.CreatureState |= CreatureStateFlags.Released;
 	}
 }
